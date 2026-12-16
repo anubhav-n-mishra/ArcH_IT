@@ -1,0 +1,204 @@
+.board {
+  padding: 20px;
+  margin: 18px 0;
+}
+.board .seg {
+  margin-top: 16px;
+}
+.board p {
+  margin-top: 13px;
+  font-size: 14px;
+}
+.graph {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(3, 1fr);
+  height: 320px;
+  background: radial-gradient(#2c2a3b 1px, #0e0e16 1px);
+  background-size: 14px 14px;
+  margin: 15px 0;
+  border-radius: 13px;
+  place-items: center;
+  isolation: isolate;
+  overflow: hidden;
+}
+.graph svg:first-child:not(.lucide) {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  inset: 0;
+  z-index: -1;
+}
+.graph svg > path:not(.lucide path) {
+  stroke: #ab87ff;
+  stroke-width: 1.6;
+  fill: none;
+  stroke-dasharray: 5 2;
+  animation: dash 1.3s linear infinite;
+}
+@keyframes dash {
+  to {
+    stroke-dashoffset: -21;
+  }
+}
+.graph path.broken {
+  opacity: 0.22;
+  animation: none !important;
+}
+.graph button {
+  width: 67%;
+  height: 46%;
+  border: 1px solid #494261;
+  border-radius: 9px;
+  overflow-wrap: anywhere;
+  font-size: clamp(10px, 1.1vw, 13px);
+  color: #e5daff;
+  display: grid;
+  place-items: center;
+  padding: 2px;
+  overflow: auto;
+  line-height: 1.1;
+}
+.graph button.node {
+  background: #2a2145;
+}
+.graph button.slot {
+  border-style: dashed;
+  color: #746e90;
+}
+.graph button.slot:disabled {
+  visibility: hidden;
+}
+.graph button.chosen,
+.graph button:hover {
+  border-color: var(--lav);
+  background: #45366e;
+}
+.graph button.failed {
+  background: #56232d;
+  border-color: #ff697d;
+}
+.graph button.lost {
+  background: #272631;
+  color: #9591a5;
+}
+.board form {
+  flex-wrap: wrap;
+}
+.board form input {
+  min-width: 110px;
+  flex: 1;
+}
+.board .experiment {
+  color: #c6b4ff;
+}
+.board .fault {
+  color: #fdb38f;
+}
+@media (max-width: 550px) {
+  .board {
+    padding: 14px;
+  }
+  .graph {
+    height: 285px;
+  }
+  .graph button {
+    width: 70%;
+  }
+}
+.timeline,
+.replicas,
+.hash {
+  margin: 23px 0;
+  display: grid;
+  gap: 7px;
+  font-size: 12px;
+  color: var(--muted);
+}
+.timeline > div {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+.timeline > div > span {
+  width: 55px;
+}
+.timeline > div > div {
+  flex: 1;
+  background: #252532;
+  height: 10px;
+  border-radius: 4px;
+  position: relative;
+}
+.timeline i {
+  height: 100%;
+  position: absolute;
+  background: #8987a7;
+  border-radius: 4px;
+  transform-origin: left;
+  animation: grow 0.4s both;
+}
+.timeline .clash {
+  background: #fe947f;
+}
+.timeline .won,
+.replicas .read {
+  background: var(--teal);
+  color: #152627;
+}
+@keyframes grow {
+  from {
+    transform: scaleX(0);
+  }
+}
+.timeline small,
+.replicas small {
+  font-size: 12px;
+  display: block;
+  margin-top: 5px;
+}
+.replicas {
+  grid-template-columns: repeat(auto-fit, minmax(0, 1fr));
+  text-align: center;
+}
+.replicas i {
+  display: block;
+  padding: 7px 0;
+  margin: 5px 0;
+  background: #252632;
+  font-style: normal;
+  border-radius: 6px;
+}
+.replicas .write {
+  background: var(--lav);
+  color: #1e1a34;
+}
+.replicas small {
+  grid-column: 1/-1;
+}
+.hash {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.hash > div {
+  width: 112px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+}
+.hash b {
+  background: var(--surface);
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  width: 72%;
+  aspect-ratio: 1;
+  font-size: 17px;
+  color: var(--lav);
+}
+.hash li {
+  line-height: 2;
+}

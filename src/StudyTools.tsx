@@ -1,0 +1,357 @@
+import { useEffect, useState } from 'react'
+import {
+  ArrowRight,
+  ArrowLeft,
+  BookOpen,
+  Bookmark,
+  Brain,
+  Check,
+  Download,
+  NotebookPen,
+  RotateCcw,
+  Upload,
+  ChevronRight,
+} from 'lucide-react'
+import { grade, validate, type Progress } from './core'
+import { chapters, lessons, link, update, useProgress, byId } from './store'
+import { Note } from './Lesson'
+import { ProgressBox, BookmarkBtn } from './Home'
+import { labData } from './models'
+import { layouts } from './boards'
+export function Flashcards() {
+  const p = useProgress()
+  const [unit, select] = useState('-1')
+  const [now, setNow] = useState(Date.now)
+  const [show, flip] = useState(false)
+  const [seen, set] = useState<string[]>([])
+  useEffect(() => {
+    const timer = setInterval(() => setNow(Date.now()), 15000)
+    return () => clearInterval(timer)
+  }, [])
+  const list = lessons.filter((l) => unit === '-1' || unit === String(l.unit))
+  const due = list.filter((l) => p.cards[l.id]?.due <= now)
+  const queue = [...due, ...list.filter((l) => !p.cards[l.id])]
+  const [reviewOnly, toggle] = useState(false)
+  const l = queue.find((item) => !reviewOnly || p.cards[item.id])
+  const next = Math.min(...list.map((x) => p.cards[x.id]?.due ?? Infinity))
+  function judge(known: boolean) {
+    if (!l) return
+    const time = Date.now()
+    update(
+      { cards: { ...p.cards, [l.id]: grade(p.cards[l.id], known, time) } },
+      true,
+    )
+    setNow(time)
+    flip(false)
+    set([...seen, l.id])
+  }
+  function reset() {
+    flip(false)
+    set([])
+    setNow(Date.now())
+  }
+  return (
+    <div className="narrow">
+      <div className="pageHead">
+        <div className="eyebrow">
+          <Brain size={17} />
+          Spaced repetition
+        </div>
+        <h1>Flashcards</h1>
+        <p>
+          Answer from memory before you flip. Missed cards return in ten
+          minutes. Correct answers return after 1, 3, 7, 14, 30 and 60 days.
+        </p>
+      </div>
+      <div className="flex between filters">
+        <select
+          aria-label="Flashcard module"
+          value={unit}
+          onChange={(e) => {
+            select(e.target.value)
+            reset()
+          }}
+        >
+          <option value="-1">All modules</option>
+          {chapters.map((c, i) => (
+            <option value={i} key={i}>
+              {c.title}
+            </option>
+          ))}
+        </select>
+        <div className="seg">
+          <button
+            aria-pressed={!reviewOnly}
+            onClick={() => {
+              toggle(false)
+              reset()
+            }}
+          >
+            All cards
+          </button>
+          <button
+            aria-pressed={reviewOnly}
+            onClick={() => {
+              toggle(true)
+              reset()
+            }}
+          >
+            Due ({due.length})
+          </button>
+        </div>
+      </div>
+      {l ? (
+        <>
+          <button className="panel card" onClick={() => flip(!show)}>
+            <span className="eyebrow">
+              {show ? 'Answer' : chapters[l.unit].title}
+            </span>
+            <strong>{show ? l.answer : l.question}</strong>
+            {show && <span>{l.why}</span>}
+            <small>
+              <RotateCcw size={16} />
+              {show ? 'See question' : 'Flip card'}
+            </small>
+          </button>
+          <div className="flex between filters">
+            <a className="text-link" href={link(l.id)}>
+              <BookOpen size={16} /> View lesson
+            </a>
+            {show ? (
+              <div className="flex">
+                <button className="secondary" onClick={() => judge(false)}>
+                  Again
+                </button>
+                <button className="primary small" onClick={() => judge(true)}>
+                  Got it <Check size={16} />
+                </button>
+              </div>
+            ) : (
+              <span>{seen.length} reviewed</span>
+            )}
+          </div>
+        </>
+      ) : (
+        <div className="panel block">
+          <h2>Nothing waiting</h2>
+          <p>
+            {isFinite(next)
+              ? 'Next review · ' + new Date(next).toLocaleString()
+              : 'Complete a lesson to put it in your review queue.'}
+          </p>
+          <button
+            className="secondary"
+            onClick={() => {
+              toggle(false)
+              reset()
+            }}
+          >
+            Check all cards
+          </button>
+        </div>
+      )}
+    </div>
+  )
+}
+export function Notebook() {
+  const p = useProgress()
+  const [tab, choose] = useState(0)
+  const [q, search] = useState('')
+  const items = lessons.filter(
+    (l) =>
+      (tab ? p.saved.includes(l.id) : p.notes[l.id] !== undefined) &&
+      (l.title + ' ' + (p.notes[l.id] ?? ''))
+        .toLowerCase()
+        .includes(q.toLowerCase()),
+  )
+  return (
+    <div className="narrow">
+      <div className="pageHead">
+        <div className="eyebrow">
+          <NotebookPen size={17} />
+          Study library
+        </div>
+        <h1>Notebook</h1>
+      </div>
+      <div className="flex between filters">
+        <div className="seg">
+          <button aria-pressed={!tab} onClick={() => choose(0)}>
+            Notes
+          </button>
+          <button aria-pressed={!!tab} onClick={() => choose(1)}>
+            Bookmarks
+          </button>
+        </div>
+        <input
+          className="field"
+          aria-label="Search notebook"
+          placeholder="Search notebook"
+          value={q}
+          onChange={(e) => search(e.target.value)}
+        />
+      </div>
+      {items.map((l) => (
+        <div className="panel block" key={l.id}>
+          <div className="flex between">
+            <a className="text-link" href={link(l.id)}>
+              {l.title}
+              <ChevronRight size={16} />
+            </a>
+            <BookmarkBtn id={l.id} />
+          </div>
+          {!tab && <Note l={l} />}
+        </div>
+      ))}
+      {!items.length && (
+        <div className="panel empty">
+          <Bookmark size={30} />
+          <h2>
+            {q
+              ? 'No matches'
+              : tab
+                ? 'Save a lesson'
+                : 'A place for your ideas'}
+          </h2>
+          <p>
+            {q
+              ? 'Try another word.'
+              : tab
+                ? 'Use the bookmark beside a lesson to keep it here.'
+                : 'Write in any lesson’s notes area and it will appear here.'}
+          </p>
+          <a className="text-link" href="#/">
+            Browse lessons <ArrowRight size={17} />
+          </a>
+        </div>
+      )}
+    </div>
+  )
+}
+function backup(p: Progress) {
+  const url = URL.createObjectURL(
+    new Blob([JSON.stringify(p, null, 2)], { type: 'application/json' }),
+  )
+  const a = document.createElement('a')
+  a.href = url
+  a.download = 'stacktrail-progress.json'
+  a.click()
+  setTimeout(() => URL.revokeObjectURL(url), 5000)
+}
+export function Profile({
+  offline,
+  install,
+}: {
+  offline: boolean
+  install?: () => void
+}) {
+  const p = useProgress()
+  const [msg, set] = useState('')
+  async function restore(file: File) {
+    try {
+      const v = validate(JSON.parse(await file.text()))
+      if (
+        [
+          ...v.done,
+          ...v.saved,
+          ...Object.keys(v.notes),
+          ...Object.keys(v.cards),
+        ].some((id) => !byId(id)) ||
+        v.labWins.some((id) => !labData.some((l) => l.id === id)) ||
+        Object.keys(v.boards).some((id) => !Object.hasOwn(layouts, id))
+      )
+        throw Error()
+      if (
+        confirm(
+          'Replace your current notes, progress and settings with this backup?',
+        )
+      ) {
+        update(v)
+        set('Backup imported.')
+      }
+    } catch {
+      set('Could not read this backup. Choose a StackTrail JSON export.')
+    }
+  }
+  return (
+    <div className="narrow">
+      <a href="#/" className="back">
+        <ArrowLeft />
+        Course
+      </a>
+      <div className="pageHead">
+        <h1>Study settings</h1>
+      </div>
+      <ProgressBox detail />
+      <section className="panel block">
+        <h3>Learning activity</h3>
+        <p>
+          {p.days.length} study days · {p.challenges.length} daily challenges ·{' '}
+          {p.saved.length} bookmarks
+        </p>
+        <a href="#/flashcards" className="text-link">
+          {lessons.filter((l) => p.cards[l.id]?.due <= Date.now()).length} cards
+          due <ArrowRight size={16} />
+        </a>
+      </section>
+      <section className="panel block">
+        <h3>App settings</h3>
+        <label className="flex motion">
+          <input
+            type="checkbox"
+            checked={p.motion}
+            onChange={() => update({ motion: !p.motion })}
+          />
+          Enable animations
+        </label>
+        <h3>{offline ? 'Available offline' : 'Offline copy not ready'}</h3>
+        <p>
+          {offline
+            ? 'Lessons and tools are saved in this browser. YouTube and external links still require internet.'
+            : 'Open the production build online over HTTPS or localhost to download the offline copy.'}
+        </p>
+        {install ? (
+          <button className="secondary" onClick={install}>
+            Install StackTrail
+          </button>
+        ) : (
+          <p>
+            To install, use your browser’s Install app or Add to Home Screen
+            menu where available.
+          </p>
+        )}
+      </section>
+      <section className="panel block">
+        <h3>Back up your study data</h3>
+        <p>
+          Progress and notes stay in this browser. Export a copy before changing
+          devices or clearing site data.
+        </p>
+        <div className="flex filters">
+          <button onClick={() => backup(p)} className="secondary">
+            <Download size={16} />
+            Export JSON
+          </button>
+          <button
+            className="secondary"
+            onClick={() => document.getElementById('restore')?.click()}
+          >
+            <Upload size={16} />
+            Import JSON
+          </button>
+          <input
+            hidden
+            type="file"
+            accept=".json"
+            id="restore"
+            onChange={(e) => {
+              const f = e.target.files?.[0]
+              if (f) restore(f)
+              e.target.value = ''
+            }}
+          />
+        </div>
+        <p role="status">{msg}</p>
+      </section>
+    </div>
+  )
+}
