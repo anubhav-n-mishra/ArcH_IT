@@ -2,13 +2,16 @@ import { chromium } from 'playwright-core'
 import { preview } from 'vite'
 import assert from 'node:assert/strict'
 import { mkdirSync, readdirSync, readFileSync } from 'node:fs'
-import { parseCases, choices } from '../src/matrixModel.ts'
+import { parseCases, choices, buildingBlocks } from '../src/matrixModel.ts'
+import { experiments } from '../src/comparisons.ts'
 
 // Run against a built app in a disposable profile. No external services are required.
+const narrow = process.argv.includes('--narrow')
+const port = narrow ? 4197 : 4196
 const server = await preview({
-  preview: { port: 4196, host: '127.0.0.1', strictPort: true },
+  preview: { port, host: '127.0.0.1', strictPort: true },
 })
-const base = 'http://127.0.0.1:4196/'
+const base = 'http://127.0.0.1:' + port + '/'
 const browser = await chromium.launch({
   channel: process.env.BROWSER_CHANNEL || 'msedge',
   headless: true,
@@ -24,7 +27,8 @@ page.setDefaultTimeout(5000)
 page.on('pageerror', (e) => errors.push(e.message))
 const shot = async (name) => {
   await page.evaluate(() => document.fonts.ready)
-  await page.screenshot({ path: dir + name + '.png', animations: 'disabled' })
+  // Preserve the timeline playhead. Disabling animations advances even paused CSS.
+  await page.screenshot({ path: dir + name + '.png' })
 }
 const go = async (path, waitFor = 'main') => {
   await page.goto(base + '#/' + path)
@@ -86,10 +90,30 @@ try {
   await context.setOffline(true)
   await page.reload()
   await go('matrix/m17-10', '.queueLab')
+  const playPosition = () =>
+    page
+      .locator('.track .advance')
+      .evaluate((el) => el.getAnimations()[0].currentTime)
+  const controlsTop = async () =>
+    (await page.locator('.transport').boundingBox()).y
   await button('Play').click()
+  const top = await controlsTop()
+  await page.waitForTimeout(730)
   await button('Pause').click()
+  await page.waitForTimeout(120)
+  const paused = await playPosition()
+  assert(paused > 0)
+  await page.waitForTimeout(300)
+  assert.equal(await playPosition(), paused)
+  await button('Play').click()
+  await page.waitForTimeout(150)
+  assert((await playPosition()) > paused)
+  await page
+    .getByText('Step 2 of 3', { exact: true })
+    .waitFor({ timeout: 15000 })
+  assert.equal(await controlsTop(), top)
   await button('Step').click()
-  await button('Step').click()
+  assert.equal(await controlsTop(), top)
   await button('Replay').click()
   await button('Pause').click()
   const tick = async (times) => {
@@ -169,6 +193,7 @@ try {
   await page.locator('.choice').first().click()
   await page.locator('.solution summary').click()
   await page.locator('.decision').scrollIntoViewIfNeeded()
+  await page.waitForTimeout(400)
   await shot('feedback')
   await go('interviews/q5', '.response')
   await button('Start 35 min mock').click()
@@ -249,6 +274,32 @@ try {
     await page.locator('.queueLab output').innerText(),
     /Manual work saves 52 hours/,
   )
+  for (const [id, e] of Object.entries(experiments)) {
+    await go('matrix/' + id, '[data-topic="' + id + '"] .comparison')
+    const slider = page.locator('.comparison input')
+    const [min, start, max] = e.range
+    for (const [key, n] of [
+      ['Home', min],
+      ['End', max],
+      ['Reset', start],
+    ]) {
+      if (key === 'Reset') await button('Reset example').click()
+      else await slider.press(key)
+      assert.equal(await slider.inputValue(), String(n), id)
+      assert.equal(
+        await page.locator('.comparison output').textContent(),
+        e.explain(n, ...e.measure(n)),
+        id,
+      )
+      await checkSize(id + ' ' + key)
+    }
+    if (id === 'm17-6') {
+      await page.locator('.comparison').scrollIntoViewIfNeeded()
+      await page.waitForTimeout(420)
+      await shot('comparison')
+    }
+  }
+  console.log('Interactive comparisons passed', Object.keys(experiments).length)
   await go('playground/hld', '.canvas')
   await button('Fit diagram').click()
   assert(
@@ -356,7 +407,9 @@ try {
   await page.setViewportSize({ width: 720, height: 450 })
   await go('matrix/m01-1', '.walk')
   await checkSize('200% equivalent viewport')
-  await page.setViewportSize({ width: 1440, height: 900 })
+  await page.setViewportSize(
+    narrow ? { width: 320, height: 640 } : { width: 1440, height: 900 },
+  )
   // Exercise the actual rendered controls for every ID, including never-visited packs.
   await context.setOffline(true)
   await page.reload()
@@ -373,7 +426,7 @@ try {
       for (const c of cases) {
         const options = choices(c)
         await page.evaluate(
-          async ({ c, options }) => {
+          async ({ c, options, prior }) => {
             const check = (ok, label) => {
               if (!ok) throw Error(c.id + ' ' + label)
             }
@@ -391,10 +444,18 @@ try {
             await wait(() => get('.transfer'))
             check(get('.lessonLead').textContent === c.intro, 'introduction')
             check(get('.problem').textContent === c.problem, 'example')
+            for (const id of prior) {
+              check(
+                get('.basics a[href="#/matrix/' + id + '"]'),
+                'prerequisite ' + id,
+              )
+            }
             for (let i = 0; i < 3; i++) {
               get('.stations button:nth-of-type(' + (i + 1) + ')').click()
               await wait(
-                () => get('.frame p').textContent === c.steps[i].detail,
+                () =>
+                  get('.frame [aria-hidden=false] p').textContent ===
+                  c.steps[i].detail,
               )
             }
             get('.sequence summary').click()
@@ -437,8 +498,20 @@ try {
               get('.walk').scrollWidth <= get('.walk').clientWidth + 1,
               'overflow',
             )
+            check(
+              document.documentElement.scrollWidth <= innerWidth + 1,
+              'document overflow',
+            )
+            for (const button of document.querySelectorAll(
+              selector + '.choice, ' + selector + '.stations button',
+            )) {
+              check(
+                button.scrollWidth <= button.clientWidth + 1,
+                'clipped choice or step ' + button.textContent,
+              )
+            }
           },
-          { c, options },
+          { c, options, prior: buildingBlocks(c.id) },
         )
         count++
       }
@@ -446,7 +519,11 @@ try {
     }
     assert.equal(count, 545)
     assert.deepEqual(errors, [])
-    console.log('All 545 topics passed in the offline browser.')
+    console.log(
+      'All 545 topics passed in the offline browser at',
+      page.viewportSize().width,
+      'px.',
+    )
   }
 } finally {
   await browser.close()

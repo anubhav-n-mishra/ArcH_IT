@@ -20,6 +20,7 @@ import {
   ChevronLeft,
 } from 'lucide-react'
 import { topics } from './catalog'
+import { experiments } from './comparisons'
 import { Terms } from './Reader'
 import { useMotion } from './store'
 import {
@@ -52,23 +53,16 @@ function Walkthrough({ lesson: c }: { lesson: Case }) {
   const motion = useMotion()
   const last = at === c.steps.length - 1
   useEffect(() => {
-    if (!playing) return
-    if (!motion || last) {
-      play(false)
-      return
-    }
-    const readingTime = Math.max(
-      5500,
-      c.steps[at].detail.split(/\s+/).length * 330,
-    )
-    const timer = setTimeout(() => show(at + 1), readingTime)
-    return () => clearTimeout(timer)
-  }, [playing, motion, at, last, c])
+    if (!motion || last) play(false)
+  }, [motion, last])
   const jump = (step: number) => {
     play(false)
     show(step)
   }
-  const active = c.steps[at]
+  const readingTime = Math.max(
+    5500,
+    c.steps[at].detail.split(/\s+/).length * 330,
+  )
   return (
     <section className="walk" aria-label="Animated walkthrough">
       <div className="walkTop">
@@ -79,8 +73,22 @@ function Walkthrough({ lesson: c }: { lesson: Case }) {
       </div>
       <p className="problem">{c.problem}</p>
       <div className="stations">
-        <div className="track">
+        <div className="track" aria-hidden>
           <i style={{ width: at * 50 + '%' }} />
+          {motion && !last && (
+            <span
+              key={at}
+              className="advance"
+              style={{
+                left: at * 50 + '%',
+                animationDuration: readingTime + 'ms',
+                animationPlayState: playing ? 'running' : 'paused',
+              }}
+              onAnimationEnd={() => {
+                if (playing) show(at + 1)
+              }}
+            />
+          )}
         </div>
         {c.steps.map(({ label }, i) => {
           const Icon = [Layers, GitBranch, Flag][i]
@@ -97,21 +105,24 @@ function Walkthrough({ lesson: c }: { lesson: Case }) {
           )
         })}
       </div>
-      <div className="frame" aria-live="polite">
-        <div key={at}>
-          {c.id === 'm01-1' && (
-            <strong>
-              {
-                [
-                  'Mira applies · 1 seat open',
-                  'Eligibility confirmed · 1 seat claimed',
-                  'Receipt issued · 0 seats left',
-                ][at]
-              }
-            </strong>
-          )}
-          <p>{active.detail}</p>
-        </div>
+      <div className="frame" aria-live="polite" aria-atomic="true">
+        {/* The same grid cell sizes all steps, keeping playback controls still. */}
+        {c.steps.map(({ detail }, i) => (
+          <div key={i} aria-hidden={i !== at}>
+            {c.id === 'm01-1' && (
+              <strong>
+                {
+                  [
+                    'Mira applies · 1 seat open',
+                    'Eligibility confirmed · 1 seat claimed',
+                    'Receipt issued · 0 seats left',
+                  ][i]
+                }
+              </strong>
+            )}
+            <p>{detail}</p>
+          </div>
+        ))}
       </div>
       <div className="transport">
         {motion && (
@@ -280,6 +291,50 @@ function Decision({ lesson: c, hint }: { lesson: Case; hint: string }) {
           </p>
         </details>
       )}
+    </section>
+  )
+}
+
+function Comparison({ id }: { id: string }) {
+  const example = experiments[id]
+  const [min, start, max] = example.range
+  const [value, adjust] = useState(start)
+  const amounts = example.measure(value)
+  const scale = Math.max(
+    ...example.measure(min),
+    ...example.measure(max),
+    ...amounts,
+  )
+  return (
+    <section className="queueLab comparison">
+      <h3>Test the numbers</h3>
+      <p>{example.prompt}</p>
+      <label>
+        {example.control} · {value}
+        <input
+          type="range"
+          min={min}
+          max={max}
+          value={value}
+          onChange={(e) => adjust(Number(e.target.value))}
+        />
+      </label>
+      {amounts.map((amount, i) => (
+        <div key={i}>
+          {example.labels[i]} ·{' '}
+          <b>
+            {Number(amount.toFixed(5))} {example.unit}
+          </b>
+          <div
+            className={i === 0 ? 'costBar' : 'costBar auto'}
+            style={{ width: (100 * amount) / scale + '%' }}
+          />
+        </div>
+      ))}
+      <output>{example.explain(value, ...amounts)}</output>
+      <button className="text-link" onClick={() => adjust(start)}>
+        Reset example
+      </button>
     </section>
   )
 }
@@ -566,9 +621,11 @@ export function MatrixLesson({
           return (
             <div key={id}>
               <a className="text-link" href={'#/matrix/' + id}>
-                {related.name} →
+                {related.name} · {related.domain.title} →
               </a>
-              <p>{related.body}</p>
+              <p>
+                <Terms>{related.body}</Terms>
+              </p>
             </div>
           )
         })}
@@ -590,6 +647,7 @@ export function MatrixLesson({
           ))}
         </ol>
       </details>
+      {experiments[c.id] && <Comparison id={c.id} />}
       {c.id === 'm17-2' && <Percentiles />}
       {c.id === 'm17-10' && <QueueLab />}
       {c.id === 'm46-10' && <BreakEven />}
