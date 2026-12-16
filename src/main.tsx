@@ -21,6 +21,7 @@ import {
   coffee,
   sponsors,
   useProgress,
+  useMotion,
   link,
   storageWarning,
   update,
@@ -33,6 +34,8 @@ import { FloatingDefinition, GlossaryPage } from './Reader'
 import { questions, topics } from './catalog'
 import { Playground } from './Playground'
 import './arc.css'
+import './navigation.css'
+import './matrix.css'
 const nav = [
   ['Learn', '', 'book-alt'],
   ['Matrix', 'matrix', 'grid-alt'],
@@ -56,12 +59,19 @@ function Finder({ close }: { close: () => void }) {
       group: chapters[l.unit].title,
     })),
     ...topics
-      .filter((t) => word && t.name.toLowerCase().includes(word))
+      .filter(
+        (t) => word && (t.name.toLowerCase().includes(word) || t.id === word),
+      )
+      .sort(
+        (a, b) =>
+          Number(b.name.toLowerCase() === word) -
+          Number(a.name.toLowerCase() === word),
+      )
       .slice(0, 10)
       .map((t) => ({
         title: t.name,
         url: '#/matrix/' + t.id,
-        group: t.domain.title,
+        group: 'Matrix · ' + t.domain.title,
       })),
     ...questions
       .filter(
@@ -79,7 +89,11 @@ function Finder({ close }: { close: () => void }) {
       url: '#/glossary?' + encodeURIComponent(query),
       group: 'Technical terms',
     },
-  ]
+  ].sort(
+    (a, b) =>
+      Number(b.title.toLowerCase() === word) -
+      Number(a.title.toLowerCase() === word),
+  )
   return (
     <dialog
       ref={dialog}
@@ -138,14 +152,16 @@ function App() {
   const [path, navigate] = useState(location.hash)
   const [page, id] = path.split('?')[0].replace(/^#\/?/, '').split('/')
   const p = useProgress()
-  const [more, expand] = useState(false)
+  const menu = useRef<HTMLDialogElement>(null)
+  const motion = useMotion()
+  const book = page === 'matrix' || page === 'interviews'
   const [search, setSearch] = useState(false)
   const [offline, ready] = useState(false)
   const [online, setOnline] = useState(navigator.onLine)
   const [canInstall, enable] = useState(Boolean(promptEvent))
   useEffect(() => {
     function route() {
-      expand(false)
+      menu.current?.close()
       navigate(location.hash)
       setSearch(false)
       window.scrollTo(0, 0)
@@ -170,55 +186,56 @@ function App() {
     }
   }, [])
   useEffect(() => {
-    document.documentElement.classList.toggle('still', !p.motion)
-  }, [p.motion])
+    document.documentElement.classList.toggle('still', !motion)
+  }, [motion])
   useEffect(() => {
     document.documentElement.classList.toggle('dark', p.dark)
   }, [p.dark])
-  const route =
-    page === 'matrix' || page === 'interviews' ? (
-      <Practice key={page} id={id} interviews={page === 'interviews'} />
-    ) : page === 'glossary' ? (
-      <GlossaryPage key={path} id={id} />
-    ) : page === 'start' ? (
-      <Start key={id} id={id} />
-    ) : page === 'playground' ? (
-      <Playground key={id} id={id} />
-    ) : page === 'labs' ? (
-      <Labs key={id} id={id} />
-    ) : page === 'lesson' ? (
-      <Lesson key={id} id={id} />
-    ) : page === 'challenge' ? (
-      <Challenge />
-    ) : page === 'flashcards' ? (
-      <Flashcards />
-    ) : page === 'notebook' ? (
-      <Notebook />
-    ) : page === 'progress' ? (
-      <Profile
-        offline={offline}
-        install={
-          canInstall
-            ? async () => {
-                await promptEvent?.prompt()
-                promptEvent = undefined
-                enable(false)
-              }
-            : undefined
-        }
-      />
-    ) : (
-      <Home />
-    )
+  const route = book ? (
+    <Practice key={page} id={id} interviews={page === 'interviews'} />
+  ) : page === 'glossary' ? (
+    <GlossaryPage key={path} id={id} />
+  ) : page === 'start' ? (
+    <Start key={id} id={id} />
+  ) : page === 'playground' ? (
+    <Playground key={id} id={id} />
+  ) : page === 'labs' ? (
+    <Labs key={id} id={id} />
+  ) : page === 'lesson' ? (
+    <Lesson key={id} id={id} />
+  ) : page === 'challenge' ? (
+    <Challenge />
+  ) : page === 'flashcards' ? (
+    <Flashcards />
+  ) : page === 'notebook' ? (
+    <Notebook />
+  ) : page === 'progress' ? (
+    <Profile
+      offline={offline}
+      install={
+        canInstall
+          ? async () => {
+              await promptEvent?.prompt()
+              promptEvent = undefined
+              enable(false)
+            }
+          : undefined
+      }
+    />
+  ) : (
+    <Home />
+  )
   return (
     <>
       <header className="top">
         <div className="wrap flex">
           <a className="brand" href="#/">
             <img alt="" src="/mark.svg" />
-            ArcH IT
+            <span>
+              ArcH <b>IT</b>
+            </span>
           </a>
-          <nav className={more ? 'expanded' : ''}>
+          <nav aria-label="Main">
             {nav.map(([name, path, icon]) => (
               <a
                 key={name}
@@ -236,12 +253,24 @@ function App() {
             ))}
             <button
               className="more"
-              aria-expanded={more}
-              onClick={() => expand(!more)}
+              aria-haspopup="dialog"
+              data-active={nav.slice(3).some(([, path]) => path === page)}
+              onClick={() => menu.current?.showModal()}
             >
-              <ChevronDown size={16} />
-              {more ? 'Less' : 'More'}
+              <i aria-hidden className="fi-rr-cubes" /> More
             </button>
+            <a
+              className="coffee"
+              href={coffee}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Buy Me a Coffee"
+              title="Buy Me a Coffee"
+            >
+              <Coffee size={18} aria-hidden />
+              <span>Buy Me a Coffee</span>
+              <span>Coffee</span>
+            </a>
           </nav>
           <div className="tools flex">
             <button
@@ -271,7 +300,7 @@ function App() {
             >
               <img
                 alt="Your profile"
-                src={p.motion ? '/avatar.gif' : '/avatar.png'}
+                src={motion ? '/avatar.gif' : '/avatar.png'}
               />
               <ChevronDown size={15} />
             </a>
@@ -289,7 +318,40 @@ function App() {
           before you leave.
         </div>
       )}
-      <main className="wrap">{route}</main>
+      <dialog
+        ref={menu}
+        className="moreDialog"
+        aria-label="More destinations"
+        onClick={(event) => {
+          if (event.target === event.currentTarget) menu.current?.close()
+        }}
+      >
+        <section>
+          <div className="flex between">
+            <h2>More</h2>
+            <button
+              className="icon"
+              aria-label="Close menu"
+              onClick={() => menu.current?.close()}
+            >
+              <X size={20} />
+            </button>
+          </div>
+          {nav.slice(3).map(([name, destination, icon]) => (
+            <a
+              key={destination}
+              href={'#/' + destination}
+              onClick={() => menu.current?.close()}
+              aria-current={page === destination ? 'page' : undefined}
+            >
+              <i aria-hidden className={'fi-rr-' + icon} />
+              {name}
+              <ArrowRight size={16} />
+            </a>
+          ))}
+        </section>
+      </dialog>
+      <main className={book ? 'wrap readingRoom' : 'wrap'}>{route}</main>
       <footer className="wrap">
         <span>
           ArcH IT · Built by{' '}

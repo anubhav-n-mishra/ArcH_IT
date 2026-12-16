@@ -1006,35 +1006,6 @@ footer {
   scroll-margin-top: 12px;
 }
 @media (max-width: 640px) {
-  nav {
-    overflow: visible;
-    display: grid;
-    grid-template-columns: repeat(5, 1fr);
-    gap: 0;
-    height: auto;
-    padding: 0;
-  }
-  nav a,
-  .more {
-    height: 52px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-direction: column;
-    gap: 6px;
-    font-size: clamp(10px, 2.85vw, 13px);
-  }
-  nav:not(.expanded) a:nth-child(n + 5) {
-    display: none;
-  }
-  .more {
-    grid-column: 5;
-    grid-row: 1;
-    color: var(--muted);
-  }
-  nav.expanded .more svg {
-    transform: rotate(180deg);
-  }
   .hero .pause,
   .hero .swap {
     top: 14px;

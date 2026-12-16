@@ -1,4 +1,4 @@
-import { useState, useRef } from 'react'
+import { useState, useRef, useEffect } from 'react'
 import {
   block,
   defaults,
@@ -10,7 +10,7 @@ import {
   type Kind,
   type Block,
 } from './simulator'
-import { useProgress, update, byId, link } from './store'
+import { useProgress, update, byId, link, useMotion } from './store'
 import { questions, domains } from './catalog'
 import { CopyPrompt } from './Reader'
 import { Download, Plus, Trash2, Undo2 } from 'lucide-react'
@@ -67,6 +67,9 @@ function download(text: string, ext: string) {
 }
 const count = (v: number) => Math.round(v).toLocaleString('en-US')
 function Traffic({ drawing: d }: { drawing: Drawing }) {
+  const [second, seek] = useState(0)
+  const [playing, play] = useState(false)
+  const motion = useMotion()
   const [rate, setRate] = useState(600),
     [scenario, choose] = useState('Steady'),
     [target, setTarget] = useState(-1),
@@ -89,6 +92,15 @@ function Traffic({ drawing: d }: { drawing: Drawing }) {
           ...line.map((l) => Math.max(l.demand, l.dropped, l.finished)),
         )
       : 1
+  useEffect(() => {
+    if (!motion || !line || second === 59) {
+      play(false)
+      return
+    }
+    if (!playing) return
+    const timer = setTimeout(() => seek(second + 1), 220)
+    return () => clearTimeout(timer)
+  }, [motion, playing, second, !!line])
   const worst = stats
     ?.slice()
     .sort((a, b) => b.dropped - a.dropped || b.peak - a.peak)[0]
@@ -227,7 +239,52 @@ function Traffic({ drawing: d }: { drawing: Drawing }) {
                 fill="none"
               />
             ))}
+            <line
+              x1={second * 12.15}
+              x2={second * 12.15}
+              y1={0}
+              y2={124}
+              stroke="var(--teal)"
+              strokeWidth={2}
+            />
           </svg>
+          <div className="playhead">
+            {motion && (
+              <button
+                className="secondary"
+                onClick={() => {
+                  if (second === 59) seek(0)
+                  play(!playing)
+                }}
+              >
+                {playing
+                  ? 'Pause trace'
+                  : second === 59
+                    ? 'Replay trace'
+                    : 'Play trace'}
+              </button>
+            )}
+            <input
+              aria-label="Simulation second"
+              type="range"
+              min={0}
+              max={59}
+              value={second}
+              onChange={(e) => {
+                play(false)
+                seek(+e.target.value)
+              }}
+            />
+            <span>
+              {second}–{second + 1} s
+            </span>
+            <p>
+              Arrivals {count(line[second].demand)} · Finished{' '}
+              {count(line[second].finished)} · Waiting{' '}
+              {count(line[second].waiting)} · Dropped{' '}
+              {count(line[second].dropped)}
+            </p>
+          </div>
           <div className="toolbar legend">
             <span>0–60 s · peak {count(peak)}/s</span>
             <b>┄ Incoming {count(line.reduce((a, b) => a + b.demand, 0))}</b>
@@ -305,6 +362,7 @@ export function Playground({ id }: { id?: string }) {
   const [selected, pick] = useState(d.blocks[0]?.id ?? -1),
     [history, past] = useState<Drawing[]>([])
   const svg = useRef<SVGSVGElement>(null)
+  const [fit, fitView] = useState(false)
   const drag = useRef<{
     id: number
     x: number
@@ -483,6 +541,13 @@ export function Playground({ id }: { id?: string }) {
           <button onClick={() => download(JSON.stringify(d, null, 2), 'json')}>
             Save JSON
           </button>
+          <button
+            className="fitToggle"
+            aria-pressed={fit}
+            onClick={() => fitView(!fit)}
+          >
+            {fit ? 'Actual size' : 'Fit diagram'}
+          </button>
           <label className="file">
             Import JSON
             <input
@@ -506,7 +571,12 @@ export function Playground({ id }: { id?: string }) {
           </label>
         </div>
         <div className="workspace">
-          <div className="canvas scroll">
+          <div
+            className={'canvas scroll' + (fit ? ' fit' : '')}
+            role="region"
+            aria-label="Architecture drawing"
+            tabIndex={0}
+          >
             <svg
               viewBox="0 0 850 540"
               ref={svg}
@@ -607,6 +677,35 @@ export function Playground({ id }: { id?: string }) {
                 <g
                   key={b.id}
                   transform={'translate(' + b.x + ' ' + b.y + ')'}
+                  tabIndex={0}
+                  role="button"
+                  aria-label={b.name + ', select or move with arrow keys'}
+                  aria-pressed={b.id === selected}
+                  onKeyDown={(e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                      e.preventDefault()
+                      pick(b.id)
+                      return
+                    }
+                    const dx =
+                      Number(e.key === 'ArrowRight') -
+                      Number(e.key === 'ArrowLeft')
+                    const dy =
+                      Number(e.key === 'ArrowDown') -
+                      Number(e.key === 'ArrowUp')
+                    if (!dx && !dy) return
+                    e.preventDefault()
+                    pick(b.id)
+                    const x = Math.max(0, Math.min(680, b.x + dx * 10))
+                    const y = Math.max(0, Math.min(430, b.y + dy * 10))
+                    if (b.x !== x || b.y !== y)
+                      save({
+                        ...d,
+                        blocks: d.blocks.map((item) =>
+                          item.id === b.id ? { ...b, x, y } : item,
+                        ),
+                      })
+                  }}
                   style={{ cursor: 'grab', touchAction: 'none' }}
                   onPointerDown={(e) => {
                     e.currentTarget.setPointerCapture(e.pointerId)

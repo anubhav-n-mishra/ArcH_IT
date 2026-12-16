@@ -2,7 +2,8 @@ import { topics, questions } from './catalog'
 const matrixCards = topics.map((t) => ({
   id: t.id,
   unit: -2,
-  question: 'Explain ' + t.name + ' with one concrete example.',
+  question:
+    'Explain ' + t.name + ' with an example from ' + t.domain.title + '.',
   answer: t.body,
   why: t.domain.exercise,
 }))
@@ -120,7 +121,7 @@ export function Flashcards() {
                   ? 'Universal 46'
                   : chapters[l.unit].title}
             </span>
-            <strong>{show ? l.answer : l.question}</strong>
+            <strong key={String(show)}>{show ? l.answer : l.question}</strong>
             {show && <span>{l.why}</span>}
             <small>
               <RotateCcw size={16} />
@@ -180,7 +181,9 @@ export function Notebook() {
         question = questions.find((q) => q.id === id)
       return {
         body,
-        name: topic?.name || question?.question || id,
+        name: topic
+          ? topic.name + ' · ' + topic.domain.title
+          : question?.question || id,
         url: (topic ? '#/matrix/' : '#/interviews/') + id,
       }
     })
@@ -236,7 +239,18 @@ export function Notebook() {
             </div>
           ))
         ) : (
-          <p>Your matrix and interview answers will appear here.</p>
+          <div className="panel empty">
+            <NotebookPen />
+            <h2>{q ? 'No matching drafts' : 'Your practice drafts'}</h2>
+            <p>
+              {q
+                ? 'Try another search.'
+                : 'Write a response in Matrix or Interviews to see it here.'}
+            </p>
+            <a className="text-link" href="#/matrix">
+              Open Matrix <ArrowRight size={16} />
+            </a>
+          </div>
         )
       ) : (
         items.map((l) => (
@@ -317,7 +331,7 @@ export function Profile({
         set('Backup imported.')
       }
     } catch {
-      set('Could not read this backup. Choose a ArcH IT JSON export.')
+      set('Could not read this backup. Choose an ArcH IT JSON export.')
     }
   }
   return (
@@ -351,6 +365,10 @@ export function Profile({
           />
           Enable animations
         </label>
+        <p>
+          Your device’s reduced-motion preference also pauses animations. Step
+          controls remain available.
+        </p>
         <h3>{offline ? 'Available offline' : 'Offline copy not ready'}</h3>
         <p>
           {offline

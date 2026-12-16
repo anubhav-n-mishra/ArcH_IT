@@ -1,8 +1,24 @@
-import { useEffect, useState } from 'react'
+import {
+  memo,
+  useMemo,
+  Suspense,
+  useEffect,
+  useLayoutEffect,
+  useRef,
+  useState,
+} from 'react'
+import { LessonBoundary, MatrixLesson } from './MatrixLesson'
 import { topics, domains, questions, answers } from './catalog'
 import { useProgress, update, byId, link } from './store'
 import { CopyPrompt, Terms } from './Reader'
-import { Check, ChevronRight, Shuffle } from 'lucide-react'
+import {
+  Check,
+  ChevronRight,
+  Shuffle,
+  ListFilter,
+  X,
+  Search,
+} from 'lucide-react'
 
 function Response({
   id,
@@ -116,6 +132,63 @@ function Timer({ id }: { id: string }) {
     </button>
   )
 }
+const interviewRows = questions.map((x, position) => ({
+  position,
+  id: x.id,
+  name: x.question,
+  group: x.company,
+  tag: x.kind,
+  extra: x.answer,
+}))
+const matrixRows = topics.map((x, position) => ({
+  position,
+  id: x.id,
+  name: x.name,
+  group: x.domain.title,
+  tag: x.priority,
+  extra: x.body,
+}))
+
+const CatalogRows = memo(function CatalogRows({
+  items,
+  path,
+  topicId,
+  interviews,
+  practicedIds,
+}: {
+  items: typeof matrixRows
+  path: string
+  topicId?: string
+  interviews: boolean
+  practicedIds: Set<string>
+}) {
+  return (
+    <>
+      {items.map((r, i) => (
+        <div key={r.id}>
+          {!interviews && items[i - 1]?.group !== r.group && <h4>{r.group}</h4>}
+          <a
+            href={path + r.id}
+            aria-current={r.id === topicId ? 'page' : undefined}
+          >
+            <span>
+              <small>
+                {interviews ? r.group + ' · ' : ''}
+                {r.tag}
+              </small>
+              {r.name}
+            </span>
+            {practicedIds.has(r.id) ? (
+              <Check size={16} />
+            ) : (
+              <ChevronRight size={16} />
+            )}
+          </a>
+        </div>
+      ))}
+    </>
+  )
+})
 export function Practice({
   id,
   interviews = false,
@@ -128,112 +201,176 @@ export function Practice({
     [group, select] = useState(''),
     [tag, filter] = useState(''),
     [openOnly, only] = useState(false)
+  const [browsing, browse] = useState(false)
+  const list = useRef<HTMLDivElement>(null)
+  const pane = useRef<HTMLElement>(null)
+  const toggle = useRef<HTMLButtonElement>(null)
+  const initialScroll = useRef(0)
+  const readingAt = useRef(0)
+  function closePicker() {
+    browse(false)
+    toggle.current?.focus({ preventScroll: true })
+    requestAnimationFrame(() => window.scrollTo(0, readingAt.current))
+  }
+  const topicId = id || (!interviews ? topics[0].id : undefined)
+  const opened = useRef(topicId)
   const q = questions.find((x) => x.id === id),
-    t = topics.find((x) => x.id === id)
+    t = topics.find((x) => x.id === topicId)
   const path = interviews ? '#/interviews/' : '#/matrix/'
-  const rows = interviews
-    ? questions.map((x) => ({
-        id: x.id,
-        name: x.question,
-        group: x.company,
-        tag: x.kind,
-        extra: x.answer,
-      }))
-    : topics.map((x) => ({
-        id: x.id,
-        name: x.name,
-        group: x.domain.title,
-        tag: x.priority,
-        extra: x.body,
-      }))
-  const items = rows.filter(
-    (x) =>
-      (!group || x.group === group) &&
-      (!tag || x.tag === tag) &&
-      (!openOnly || !p.mastered.includes(x.id)) &&
-      [x.group, x.tag, x.name, x.extra]
-        .join(' ')
-        .toLowerCase()
-        .includes(query.toLowerCase().trim()),
+  const rows = interviews ? interviewRows : matrixRows
+  const practicedIds = useMemo(() => new Set(p.mastered), [p.mastered])
+  const needle = query.trim().toLowerCase()
+  const items = useMemo(
+    () =>
+      rows.filter(
+        (x) =>
+          (!group || x.group === group) &&
+          (!tag || x.tag === tag) &&
+          (!openOnly || !practicedIds.has(x.id)) &&
+          [x.group, x.tag, x.name, x.extra, x.id]
+            .join(' ')
+            .toLowerCase()
+            .includes(needle),
+      ),
+    [rows, group, tag, openOnly, practicedIds, needle],
   )
-  const current = items.find((x) => x.id === id)
-  const next = items[items.indexOf(current!) + 1]
+
+  const selected = rows.findIndex((x) => x.id === topicId)
+  const next = items.find((x) => x.position > selected)
   const active = interviews ? q : t
-  useEffect(() => {
-    if (!active) return
-    const item = document.querySelector<HTMLElement>(
-      '.listItems [aria-current]',
-    )
-    if (item && item.parentElement) {
-      const scroll = item.closest('.listItems')!
-      scroll.scrollTop +=
-        item.getBoundingClientRect().top -
-        scroll.getBoundingClientRect().top -
-        65
+  const practiced = rows.filter((x) => practicedIds.has(x.id)).length
+  useLayoutEffect(() => {
+    browse(false)
+    if (pane.current && opened.current !== topicId) {
+      opened.current = topicId
+      pane.current.focus({ preventScroll: true })
+      pane.current.scrollTop = 0
     }
-    if (innerWidth <= 840)
-      document.querySelector('.library .practice')?.scrollIntoView()
-  }, [id])
+  }, [topicId])
+  useLayoutEffect(() => {
+    const holder = list.current
+    if (!holder) return
+    if (browsing) {
+      holder.scrollTop = initialScroll.current
+      holder
+        .closest('aside')
+        ?.querySelector('input')
+        ?.focus({ preventScroll: true })
+    }
+    const row = holder.querySelector<HTMLElement>('[aria-current]')
+    if (row && holder.clientHeight) {
+      const bounds = holder.getBoundingClientRect(),
+        box = row.getBoundingClientRect()
+      if (box.top < bounds.top) holder.scrollTop += box.top - bounds.top
+      else if (box.bottom > bounds.bottom)
+        holder.scrollTop += box.bottom - bounds.bottom
+    }
+  }, [topicId, browsing])
+  const noun = interviews ? 'questions' : 'topics'
   return (
     <>
-      <div className="pageHead">
-        <div className="eyebrow">
-          {rows.filter((x) => p.mastered.includes(x.id)).length} / {rows.length}{' '}
-          practiced
-        </div>
+      <div className="shelfHead">
         <h1>{interviews ? 'Interview practice' : 'Universal 46'}</h1>
-        <p>
-          {interviews
-            ? 'Practice across 21 companies with 153 dated reports, 18 undated prompts and six original challenges. Answers are independent examples.'
-            : '545 short field notes across 46 domains. Choose a topic, try the domain exercise, then explain your decision.'}
-        </p>
-      </div>
-      <div className="toolbar">
-        <input
-          className="field"
-          type="search"
-          aria-label="Search practice"
-          placeholder={interviews ? 'Search questions…' : 'Search topics…'}
-          value={query}
-          onChange={(e) => search(e.target.value)}
-        />
-        <Picker
-          label={interviews ? 'All companies' : 'All domains'}
-          options={
-            interviews
-              ? [...new Set(questions.map((x) => x.company))].sort()
-              : domains.map((x) => x.title)
-          }
-          value={group}
-          set={select}
-        />
-        <Picker
-          label={interviews ? 'All formats' : 'All priorities'}
-          options={[...new Set(rows.map((x) => x.tag))]}
-          value={tag}
-          set={filter}
-        />
-        <label className="flex">
-          <input
-            type="checkbox"
-            checked={openOnly}
-            onChange={(e) => only(e.target.checked)}
+        <div className="progressLabel">
+          <progress
+            value={practiced}
+            max={rows.length}
+            aria-label="Practiced"
           />
-          Unpracticed
-        </label>
+          <span>
+            {practiced} / {rows.length} practiced
+          </span>
+        </div>
         <button
-          className="secondary"
-          disabled={!items.length}
+          className="secondary catalogToggle"
+          ref={toggle}
+          aria-expanded={browsing}
+          aria-controls="topic-browser"
           onClick={() => {
-            location.hash =
-              path + items[Math.floor(Math.random() * items.length)].id
+            if (browsing) {
+              closePicker()
+              return
+            }
+            readingAt.current = window.scrollY
+            browse(true)
+            window.scrollTo(0, 0)
           }}
         >
-          <Shuffle size={15} /> Random
+          {browsing ? <X size={16} /> : <ListFilter size={16} />}
+          {browsing ? 'Close' : interviews ? 'Questions' : 'Topics'}
         </button>
       </div>
-      <div className="library">
-        <div className="panel catalog">
+      <div
+        className={'library' + (browsing ? ' choosing' : '')}
+        onKeyDown={(e) => {
+          if (browsing && e.key === 'Escape') {
+            closePicker()
+          }
+        }}
+      >
+        <aside
+          id="topic-browser"
+          className="panel catalog"
+          aria-label={'Browse ' + noun}
+        >
+          <div className="filtersPanel">
+            <div className="searchRow">
+              <Search size={16} />
+              <input
+                className="field"
+                type="search"
+                aria-label="Search practice"
+                placeholder={
+                  interviews ? 'Search questions…' : 'Search topics…'
+                }
+                value={query}
+                onChange={(e) => search(e.target.value)}
+              />
+            </div>
+            <div className="pickerRow">
+              <Picker
+                label={interviews ? 'All companies' : 'All domains'}
+                options={
+                  interviews
+                    ? [...new Set(questions.map((x) => x.company))].sort()
+                    : domains.map((x) => x.title)
+                }
+                value={group}
+                set={select}
+              />
+              <Picker
+                label={interviews ? 'All formats' : 'All priorities'}
+                options={[...new Set(rows.map((x) => x.tag))]}
+                value={tag}
+                set={filter}
+              />
+            </div>
+            <div className="flex between">
+              <label className="flex">
+                <input
+                  type="checkbox"
+                  checked={openOnly}
+                  onChange={(e) => only(e.target.checked)}
+                />
+                Unpracticed
+              </label>
+              <button
+                className="secondary"
+                disabled={!items.length}
+                onClick={() => {
+                  const pool =
+                    items.length > 1
+                      ? items.filter((x) => x.id !== topicId)
+                      : items
+                  browse(false)
+                  location.hash =
+                    path + pool[Math.floor(Math.random() * pool.length)].id
+                }}
+              >
+                <Shuffle size={15} /> Random
+              </button>
+            </div>
+          </div>
           <div className="flex between">
             <b>{items.length} results</b>
             <button
@@ -248,35 +385,69 @@ export function Practice({
               Clear filters
             </button>
           </div>
-          <div className="listItems">
-            {items.map((r, i) => (
-              <div key={r.id}>
-                {!interviews && items[i - 1]?.group !== r.group && (
-                  <h4>{r.group}</h4>
-                )}
-                <a
-                  href={path + r.id}
-                  aria-current={r.id === id ? 'page' : undefined}
-                >
-                  <span>
-                    <small>
-                      {interviews ? r.group + ' · ' : ''}
-                      {r.tag}
-                    </small>
-                    {r.name}
-                  </span>
-                  {p.mastered.includes(r.id) ? (
-                    <Check size={16} />
-                  ) : (
-                    <ChevronRight size={16} />
-                  )}
-                </a>
-              </div>
-            ))}
+          <div
+            className="listItems"
+            onClick={(event) => {
+              const anchor = (event.target as Element).closest('a')
+              if (
+                !anchor ||
+                event.ctrlKey ||
+                event.metaKey ||
+                event.shiftKey ||
+                event.altKey
+              )
+                return
+              browse(false)
+              if (anchor.hash === path + topicId) {
+                window.scrollTo(0, 0)
+                requestAnimationFrame(() => {
+                  pane.current?.focus({ preventScroll: true })
+                  pane.current?.scrollTo(0, 0)
+                })
+              }
+            }}
+            tabIndex={0}
+            role="region"
+            aria-label={'Matching ' + noun}
+            ref={list}
+            onScroll={(e) => {
+              initialScroll.current = e.currentTarget.scrollTop
+            }}
+          >
+            <CatalogRows
+              items={items}
+              path={path}
+              topicId={topicId}
+              interviews={interviews}
+              practicedIds={practicedIds}
+            />
             {!items.length && <p>No matches. Try clearing filters.</p>}
           </div>
-        </div>
-        <div className="panel sheet practice" key={id}>
+        </aside>
+        <article
+          ref={pane}
+          key={topicId}
+          tabIndex={0}
+          data-topic={topicId}
+          className="panel sheet practice"
+          aria-label={interviews ? 'Interview exercise' : 'Topic lesson'}
+        >
+          {!items.length && (
+            <p className="emptyFilters" role="status">
+              No matches.{' '}
+              <button
+                className="text-link"
+                onClick={() => {
+                  search('')
+                  select('')
+                  filter('')
+                  only(false)
+                }}
+              >
+                Clear filters
+              </button>
+            </p>
+          )}
           {!active && (
             <>
               <div className="eyebrow">
@@ -290,7 +461,7 @@ export function Practice({
               <p>
                 {interviews
                   ? 'Spend five minutes clarifying the problem. Estimate demand and sketch the simplest useful design. Reserve ten minutes for failures, cost and alternatives.'
-                  : 'Begin with the essentials marked Must. Should covers common next steps. Conditional depends on the product, and Optional lets you explore special cases. Each domain shares a practical brief.'}
+                  : 'Begin with the essentials marked Must. Should covers common next steps. Conditional depends on the product, and Optional lets you explore special cases. Each topic has a walkthrough, an exercise and a new case to solve.'}
               </p>
               {items[0] && (
                 <a className="primary" href={path + items[0].id}>
@@ -360,57 +531,58 @@ export function Practice({
                 {t.domain.num} / {t.domain.title} · {t.priority}
               </div>
               <h2>{t.name}</h2>
-              <p>
-                <Terms>{t.body}</Terms>
-              </p>
-              <a className="text-link" href={link(t.domain.lesson)}>
-                Related lesson · {byId(t.domain.lesson)?.title} →
-              </a>
-              <div className="brief">
-                <h3>Try it in context</h3>
-                <p>
-                  <Terms>{t.domain.exercise}</Terms>
-                </p>
-                <p>
-                  Where does <b>{t.name}</b> change your answer? Name one
-                  assumption and a way to check it.
-                </p>
-                <a
-                  className="text-link"
-                  href={'#/playground/domain-' + t.domain.num}
-                >
-                  Open domain drawing →
+
+              <LessonBoundary>
+                <Suspense fallback={<p role="status">Opening lesson…</p>}>
+                  <MatrixLesson topic={t}>
+                    <Response id={t.id} />
+                  </MatrixLesson>
+                </Suspense>
+              </LessonBoundary>
+              <div className="further">
+                <a className="text-link" href={link(t.domain.lesson)}>
+                  Related lesson · {byId(t.domain.lesson)?.title} →
                 </a>
-              </div>
-              <Response id={t.id} />
-              <details>
-                <summary>Compare with a worked solution</summary>
-                <p>
-                  <Terms>{answers[Number(t.domain.num) - 1]}</Terms>
-                </p>
-                <p>
-                  Could a teammate reproduce your decision? Include one concrete
-                  example, what happens if it fails, and which observation would
-                  make you change it.
-                </p>
-                {t.domain.reading.map(([label, url]) => (
+                <details>
+                  <summary>Apply it across the domain</summary>
+                  <p>
+                    <Terms>{t.domain.exercise}</Terms>
+                  </p>
                   <a
                     className="text-link"
-                    href={url}
-                    key={url}
-                    target="_blank"
-                    rel="noreferrer"
+                    href={'#/playground/domain-' + t.domain.num}
                   >
-                    {label} ↗
+                    Open domain drawing →
                   </a>
-                ))}
-              </details>
-              <CopyPrompt
-                title={t.name}
-                context={
-                  t.body + ' Practice with this scenario. ' + t.domain.exercise
-                }
-              />
+                  <details>
+                    <summary>Compare with a worked solution</summary>
+                    <p>
+                      <Terms>{answers[Number(t.domain.num) - 1]}</Terms>
+                    </p>
+                  </details>
+                </details>
+                <div className="readingLinks">
+                  {t.domain.reading.map(([label, url]) => (
+                    <a
+                      className="text-link"
+                      href={url}
+                      key={url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      {label} ↗
+                    </a>
+                  ))}
+                </div>
+                <CopyPrompt
+                  title={t.name}
+                  context={
+                    t.body +
+                    ' Practice with this scenario. ' +
+                    t.domain.exercise
+                  }
+                />
+              </div>
             </>
           )}
           {active && (
@@ -423,19 +595,22 @@ export function Practice({
               )}
             </div>
           )}
-        </div>
+          {interviews && (
+            <p className="credit">
+              Reported themes include{' '}
+              <a href="https://huggingface.co/datasets/landthelab/ai-lab-interview-questions">
+                Land the Lab’s AI Lab Interview Questions
+              </a>{' '}
+              (
+              <a href="https://creativecommons.org/licenses/by/4.0/">
+                CC BY 4.0
+              </a>
+              ), selected and adapted with new answers, and linked candidate
+              posts. Reports are unverified.
+            </p>
+          )}
+        </article>
       </div>
-      {interviews && (
-        <p className="credit">
-          Reported themes include{' '}
-          <a href="https://huggingface.co/datasets/landthelab/ai-lab-interview-questions">
-            Land the Lab’s AI Lab Interview Questions
-          </a>{' '}
-          (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>
-          ), selected and adapted with new answers, and linked candidate posts.
-          Reports are unverified.
-        </p>
-      )}
     </>
   )
 }

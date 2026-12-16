@@ -1,0 +1,458 @@
+:root {
+  --header: 68px;
+  --dock: 0px;
+  scroll-padding-block: calc(var(--header) + 16px) calc(var(--dock) + 16px);
+}
+.top {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  box-shadow: 0 2px 12px #18211a05;
+}
+.top > .wrap {
+  width: min(1340px, 95%);
+  height: var(--header);
+  flex-wrap: nowrap;
+  padding-top: 0;
+  gap: clamp(14px, 2vw, 38px);
+}
+.top .brand {
+  gap: 9px;
+  letter-spacing: -1.35px;
+}
+.brand img {
+  width: 37px;
+  height: 37px;
+}
+.brand b {
+  color: var(--lav);
+  font-weight: 800;
+}
+.top nav {
+  height: 100%;
+  margin: 0;
+  gap: clamp(12px, 1.5vw, 26px);
+  overflow: visible;
+  order: 0;
+  width: auto;
+}
+.top .tools {
+  gap: 6px;
+}
+.top .tools > * {
+  min-width: 36px;
+  min-height: 42px;
+  justify-content: center;
+}
+.top .profile {
+  padding-left: 11px;
+}
+.top nav a[aria-current] {
+  font-weight: 700;
+}
+.top nav a[aria-current]::after {
+  animation: lineIn 0.24s ease-out;
+}
+@keyframes lineIn {
+  from {
+    transform: scaleX(0.18);
+  }
+}
+.top a.coffee {
+  gap: 7px;
+  padding: 0 12px;
+  background: #ffdf60;
+  font-size: 13px;
+  color: #292115;
+  height: 36px;
+  border-radius: 9px;
+  font-weight: 740;
+}
+.top a.coffee:hover {
+  background: #ffd22d;
+  transform: translateY(-1px);
+}
+.coffee span:last-child {
+  display: none;
+}
+.moreDialog {
+  max-width: min(410px, 94%);
+  padding: 0;
+}
+.moreDialog section {
+  padding: 18px 22px;
+}
+.moreDialog a {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  min-height: 55px;
+  border-top: 1px solid var(--edge);
+  font-weight: 600;
+}
+.moreDialog a svg {
+  margin-left: auto;
+}
+.moreDialog .flex {
+  margin-bottom: 10px;
+}
+.moreDialog a[aria-current],
+.moreDialog a:hover {
+  color: var(--lav);
+}
+.study .side {
+  top: calc(var(--header) + 18px);
+}
+button:active:not(:disabled) {
+  transform: scale(0.98);
+}
+:where(button, a, summary, [tabindex]):focus-visible {
+  outline: 2px solid var(--lav);
+  outline-offset: 2px;
+}
+button:disabled {
+  cursor: default;
+  opacity: 0.55;
+}
+main > .pageHead,
+dialog[open],
+details[open] > :not(summary),
+.verdict,
+.result,
+.bubble,
+.card > strong,
+.sim [role='status'],
+.notice {
+  animation: arrive 0.22s ease-out;
+}
+@keyframes arrive {
+  from {
+    opacity: 0.15;
+    transform: translateY(4px);
+  }
+}
+@keyframes drawChart {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+.traffic svg:not(.lucide) {
+  animation: drawChart 0.8s ease-out;
+}
+.running .pipe i {
+  background: var(--lav);
+}
+.running strong {
+  animation: arrive 0.35s ease-out;
+}
+.running div:nth-child(2) strong {
+  animation-delay: 0.2s;
+}
+.running div:nth-child(3) strong {
+  animation-delay: 0.4s;
+}
+@media (hover: hover) {
+  .portals a:hover,
+  .labCard:hover,
+  .glossGrid a:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px #131a1810;
+  }
+}
+@media (max-width: 1270px) {
+  .top > .wrap {
+    gap: 16px;
+  }
+  .top nav {
+    gap: 14px;
+  }
+  .top a.coffee {
+    padding: 0 10px;
+  }
+  .coffee span:first-of-type {
+    display: none;
+  }
+  .top .tools {
+    gap: 2px;
+  }
+}
+@media (max-width: 1110px) {
+  .top nav a {
+    font-size: 13px;
+  }
+  .top nav a i {
+    display: none;
+  }
+  .top .profile svg {
+    display: none;
+  }
+  .top .brand {
+    font-size: 22px;
+  }
+}
+@media (max-width: 975px) and (min-width: 901px) {
+  .top nav {
+    gap: 10px;
+  }
+  .top > .wrap {
+    gap: 12px;
+    width: 97%;
+  }
+  .top .tools .streak {
+    display: none;
+  }
+}
+@media (max-width: 900px) {
+  :root {
+    --header: calc(58px + env(safe-area-inset-top, 0px));
+    --dock: calc(64px + env(safe-area-inset-bottom, 0px));
+  }
+  body {
+    padding-bottom: var(--dock);
+  }
+  #root {
+    min-height: calc(100dvh - var(--dock));
+  }
+  .top > .wrap {
+    width: 100%;
+    padding: env(safe-area-inset-top, 0px) max(3%, env(safe-area-inset-right)) 0
+      max(3%, env(safe-area-inset-left));
+    gap: 4px;
+  }
+  .top .tools {
+    gap: 0;
+  }
+  .top .tools > * {
+    min-width: 44px;
+    min-height: 44px;
+  }
+  .top .profile {
+    padding: 0;
+    border: 0;
+  }
+  .top .brand img {
+    width: 32px;
+    height: 32px;
+  }
+  .top nav {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1.3fr 1fr 1fr;
+    position: fixed;
+    inset: auto 0 0;
+    gap: 0;
+    width: 100%;
+    height: var(--dock);
+    background: var(--surface);
+    padding: 0 env(safe-area-inset-right) env(safe-area-inset-bottom)
+      env(safe-area-inset-left);
+    border-top: 1px solid var(--edge);
+    box-shadow: 0 -5px 18px #13251c0a;
+  }
+  .top nav a:nth-child(n + 4):not(.coffee) {
+    display: none;
+  }
+  .top nav a,
+  .top .more,
+  .top a.coffee {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    background: none;
+    padding: 0;
+    color: var(--muted);
+    height: 100%;
+    font-weight: 600;
+    line-height: 1.15;
+    font-size: clamp(10px, 2.68vw, 12px);
+    letter-spacing: -0.22px;
+    touch-action: manipulation;
+  }
+  .top nav a i[class],
+  .top .more i[class] {
+    display: inline-flex;
+    font-size: 19px;
+  }
+  .top a.coffee:hover {
+    background: var(--wash);
+    transform: none;
+  }
+  .coffee svg {
+    padding: 3px;
+    width: 28px;
+    height: 24px;
+    background: #ffdd53;
+    border-radius: 7px;
+    color: #241b16;
+    margin-top: -5px;
+  }
+  .coffee span:last-child {
+    display: inline;
+  }
+  .top nav a[aria-current],
+  .top .more[data-active='true'] {
+    color: var(--lav);
+    background: linear-gradient(var(--wash), transparent);
+  }
+  .top nav a[aria-current]::after,
+  .top .more[data-active='true']::after {
+    position: absolute;
+    content: '';
+    top: 0;
+    inset-inline: 22%;
+    height: 3px;
+    border-radius: 0 0 4px 4px;
+    background: var(--purple);
+  }
+  .top nav :focus-visible {
+    outline-offset: -3px;
+  }
+  .moreDialog .icon,
+  .secondary,
+  .primary,
+  .toolbar > button:not(.primary),
+  .field,
+  select {
+    min-height: 44px;
+  }
+  input:not([type='checkbox']),
+  select,
+  textarea,
+  .response textarea,
+  .inspector input,
+  .prompt textarea {
+    font-size: 16px;
+  }
+  .bubble {
+    max-height: 33dvh;
+  }
+  footer.wrap {
+    margin-top: 36px;
+    padding-block: 20px;
+    justify-content: center;
+  }
+  .study .side {
+    position: static;
+  }
+}
+@media (max-width: 360px) {
+  .top .tools .streak {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+.still *::before,
+.still *::after {
+  animation: none !important;
+  transition: none !important;
+}
+.playhead {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  font-size: 14px;
+  margin-block: 10px;
+}
+.playhead span {
+  font:
+    600 13px Mono,
+    monospace;
+}
+.playhead input {
+  flex: 1;
+  min-width: 90px;
+}
+.playhead p {
+  flex-basis: 100%;
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+}
+.canvas.fit svg {
+  min-width: 0;
+}
+.canvas g:focus-visible rect {
+  stroke: #086a61;
+  stroke-width: 4px;
+}
+.editor .toolbar .fitToggle {
+  display: none;
+}
+@media (max-width: 1000px) {
+  .editor .toolbar .fitToggle {
+    display: inline-flex;
+  }
+  .filters .seg button,
+  .sim .seg button,
+  .controls input[type='range'],
+  .playhead input,
+  .toolbar .file,
+  .inspector select,
+  .inspector input,
+  .filters select,
+  .profile .icon,
+  .motion,
+  .sim button.icon,
+  .bookmark,
+  .back,
+  .practice .text-link,
+  .moreDialog button {
+    min-height: 44px;
+  }
+  .playhead .secondary {
+    font-size: 13px;
+    padding-inline: 9px;
+  }
+  .filters .field,
+  .filters .seg,
+  .filters select {
+    width: 100%;
+  }
+  .filters .seg button {
+    justify-content: center;
+    flex: 1;
+  }
+  .filters .seg {
+    max-width: 100%;
+  }
+  .practice .text-link {
+    align-content: center;
+  }
+  .transfer summary,
+  .solution summary,
+  .further summary,
+  .practice .prompt summary {
+    padding: 12px 0;
+  }
+  .inspector {
+    gap: 16px;
+  }
+  .canvas {
+    scrollbar-width: thin;
+  }
+  .filtersPanel label {
+    min-height: 44px;
+  }
+}
+@media (max-width: 440px) {
+  .top .tools button,
+  .filters .seg button {
+    padding-inline: 5px;
+  }
+  .filters .seg button {
+    font-size: 13px;
+  }
+}

@@ -141,7 +141,9 @@ export function FloatingDefinition() {
   const bubble = useRef<HTMLDivElement>(null)
   useEffect(() => {
     show = set
-    const close = () => set(null)
+    const close = (e?: Event) => {
+      if (!e || e.target !== bubble.current) set(null)
+    }
     const dismiss = (e: Event) => {
       const el = e.target as HTMLElement
       if (!bubble.current?.contains(el) && !el.closest?.('.term')) close()
@@ -150,14 +152,14 @@ export function FloatingDefinition() {
       if (e.key === 'Escape') close()
     }
     window.addEventListener('hashchange', close)
-    window.addEventListener('scroll', close)
+    window.addEventListener('scroll', close, true)
     window.addEventListener('resize', close)
     document.addEventListener('keydown', key)
     document.addEventListener('pointerdown', dismiss)
     document.addEventListener('focusin', dismiss)
     return () => {
       window.removeEventListener('hashchange', close)
-      window.removeEventListener('scroll', close)
+      window.removeEventListener('scroll', close, true)
       window.removeEventListener('resize', close)
       document.removeEventListener('keydown', key)
       document.removeEventListener('pointerdown', dismiss)

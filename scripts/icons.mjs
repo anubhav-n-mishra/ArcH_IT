@@ -1,22 +1,101 @@
 import { writeFileSync } from 'node:fs'
 import { PNG } from 'pngjs'
 import gif from 'gifenc'
+// One blueprint for the small header mark, favicon and safe-area install icons.
+const base = '162e32'
+const shapes = [
+  [
+    'ff693d',
+    [
+      [7, 15],
+      [24, 5],
+      [41, 15],
+      [34, 19],
+      [24, 13],
+      [14, 19],
+    ],
+  ],
+  [
+    'fff8e9',
+    [
+      [7, 19],
+      [14, 23],
+      [14, 39],
+      [7, 35],
+    ],
+  ],
+  [
+    'ffb787',
+    [
+      [17, 21],
+      [24, 17],
+      [31, 21],
+      [24, 25],
+    ],
+  ],
+  [
+    '4ad2b3',
+    [
+      [27, 27],
+      [41, 19],
+      [41, 35],
+      [34, 39],
+      [34, 27],
+    ],
+  ],
+  [
+    'f15b30',
+    [
+      [17, 25],
+      [24, 29],
+      [24, 44],
+      [17, 40],
+    ],
+  ],
+]
+const paths = shapes
+  .map(
+    ([color, points]) =>
+      '<polygon fill="#' + color + '" points="' + points.join(' ') + '"/>',
+  )
+  .join('\n  ')
+writeFileSync(
+  'public/mark.svg',
+  '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48">\n  <rect width="48" height="48" rx="12" fill="#' +
+    base +
+    '"/>\n  ' +
+    paths +
+    '\n</svg>\n',
+)
+function contains(points, x, y) {
+  let inside = false
+  for (let i = 0, j = points.length - 1; i < points.length; j = i++) {
+    const [a, b] = points[i],
+      [c, d] = points[j]
+    if (b > y !== d > y && x < ((c - a) * (y - b)) / (d - b) + a)
+      inside = !inside
+  }
+  return inside
+}
+const colors = Object.fromEntries(
+  [base, ...shapes.map((s) => s[0])].map((hex) => [
+    hex,
+    hex.match(/../g).map((s) => parseInt(s, 16)),
+  ]),
+)
 for (const size of [192, 512]) {
   const png = new PNG({ width: size, height: size })
   for (let i = 0; i < size * size; i++) {
-    const x = ((i % size) / size - 0.5) * 58 + 24,
-      y = (Math.floor(i / size) / size) * 58 - 5
-    const c =
-      y >= 9 &&
-      y < 39 &&
-      ((x >= 20 - (14 * (y - 9)) / 30 && x <= 28 - (12 * (y - 9)) / 30) ||
-        (y >= 16 &&
-          x >= 29 - (9 * (y - 16)) / 23 &&
-          x <= 29 + (13 * (y - 16)) / 23 &&
-          Math.abs(x - 29) > (3 * (y - 32)) / 7))
-        ? [255, 255, 255]
-        : [240, 82, 36]
-    png.data.set([...c, 255], i * 4)
+    const total = [0, 0, 0]
+    for (const dx of [0.25, 0.75])
+      for (const dy of [0.25, 0.75]) {
+        const x = (((i % size) + dx) / size - 0.5) * 56 + 24,
+          y = ((Math.floor(i / size) + dy) / size - 0.5) * 56 + 24
+        const color =
+          shapes.find(([, points]) => contains(points, x, y))?.[0] ?? base
+        colors[color].forEach((v, k) => (total[k] += v / 4))
+      }
+    png.data.set([...total.map(Math.round), 255], 4 * i)
   }
   writeFileSync('public/icon-' + size + '.png', PNG.sync.write(png))
 }

@@ -25,6 +25,7 @@ import {
   chapters,
   lessons,
   useProgress,
+  useMotion,
   nextLesson,
   pad,
   link,
@@ -202,6 +203,7 @@ function Side() {
   )
 }
 export function Home() {
+  const motion = useMotion()
   const p = useProgress()
   const next = nextLesson(p)
   const [opened, setOpen] = useState<number[]>([next.unit])
@@ -268,7 +270,7 @@ export function Home() {
         >
           <Layers size={15} />
         </button>
-        {p.motion && (
+        {motion && (
           <button
             title={pause ? 'Play animation' : 'Pause animation'}
             className="icon pause"

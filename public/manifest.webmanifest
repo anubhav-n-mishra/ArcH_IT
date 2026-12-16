@@ -1,7 +1,7 @@
 {
   "name": "ArcH IT · System Design",
   "short_name": "ArcH IT",
-  "description": "Interactive system design lessons and offline practice",
+  "description": "System design from first principles with 545 interactive topics in 46 domains",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",

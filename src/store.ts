@@ -64,3 +64,13 @@ export const link = (id: string) => '#/lesson/' + id
 export const go = (path: string) => {
   location.hash = '/' + path
 }
+
+const media = window.matchMedia('(prefers-reduced-motion: reduce)')
+function watchMotion(listener: () => void) {
+  media.addEventListener('change', listener)
+  return () => media.removeEventListener('change', listener)
+}
+export function useMotion() {
+  const reduced = useSyncExternalStore(watchMotion, () => media.matches)
+  return useProgress().motion && !reduced
+}
