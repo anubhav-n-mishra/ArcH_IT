@@ -78,6 +78,8 @@ The build hashes the release and lists every static file in its service worker. 
 
 ## Project structure
 
+See the [ArcH IT implementation handoff](docs/handoff/README.md) for the proposed Matrix lessons, navigation and design changes, the annotated screenshots and a [545-topic checklist](docs/handoff/topics.md).
+
 - `src/course.txt` holds the original course. A chapter starts with a hash, title and objective. Pipe-separated lesson fields are title, opening problem, principle, example, quiz, correct answer, distractor, feedback and optional lab ID. Lesson IDs are one-based chapter and row positions. Preserve IDs or migrate saved progress before reordering.
 - `src/models.ts` contains the lab math. `src/boards.ts` contains reference paths and fault scenarios. `src/terms.ts` and `src/vocabulary.txt` supply glossary definitions.
 - `src/matrix/`, `src/worked.txt` and `src/questions/` hold topic notes, worked exercises and the interview bank. `src/Practice.tsx` connects them to the notebook and review deck.
