@@ -1,29 +1,6 @@
-@font-face {
-  font-family: Inter;
-  src: url('@fontsource-variable/inter/files/inter-latin-wght-normal.woff2')
-    format('woff2');
-  font-weight: 100 900;
-  font-display: swap;
-}
-@font-face {
-  font-family: Space;
-  src: url('@fontsource-variable/space-grotesk/files/space-grotesk-latin-wght-normal.woff2')
-    format('woff2');
-  font-weight: 300 700;
-  font-display: swap;
-}
 :root {
-  --surface: #141419;
-  --bg: #0b0b10;
-  --edge: #292932;
-  --muted: #a3a2b3;
-  --sub: #c4c3d0;
-  --purple: #a284ff;
-  --lav: #b39aff;
-  --teal: #66e1cd;
-  color-scheme: dark;
-  font-family: Inter, system-ui, sans-serif;
-  color: #f6f5fc;
+  font-family: Sans, system-ui, sans-serif;
+  color: var(--ink);
   font-synthesis: none;
   -webkit-font-smoothing: antialiased;
 }
@@ -66,7 +43,7 @@ button:focus-visible,
 select:focus-visible,
 input:focus-visible,
 textarea:focus-visible {
-  outline: 2px solid #c0acff;
+  outline: 2px solid var(--lav);
   outline-offset: 3px;
 }
 button:disabled {
@@ -84,7 +61,7 @@ h2,
 h3,
 .brand,
 .module-name strong {
-  font-family: Space, Inter, sans-serif;
+  font-family: Sans, Sans, sans-serif;
   font-weight: 650;
   letter-spacing: -0.04em;
   line-height: 1.2;
@@ -144,8 +121,8 @@ footer,
   margin-inline: auto;
 }
 .top {
-  border-bottom: 1px solid #24242c;
-  background: #0e0e13;
+  border-bottom: 1px solid var(--bg);
+  background: var(--surface);
 }
 .top > .wrap {
   height: 76px;
@@ -172,7 +149,7 @@ nav a {
   font-weight: 530;
   position: relative;
   gap: 9px;
-  color: #aaa9b8;
+  color: var(--muted);
 }
 nav a[aria-current],
 .text-link,
@@ -186,7 +163,7 @@ nav a[aria-current]::after {
   height: 2px;
   bottom: -1px;
   inset-inline: -3px;
-  background: #ab85ff;
+  background: var(--lav);
   box-shadow: 0 -2px 16px #9464ff80;
 }
 nav a:hover,
@@ -195,7 +172,7 @@ footer a:hover,
 .back:hover,
 .entry:hover,
 .outline a:hover {
-  color: #fff;
+  color: var(--ink);
 }
 .tools {
   margin-left: auto;
@@ -206,9 +183,9 @@ footer a:hover,
 select,
 .guide form {
   font-size: 13px;
-  background: #19191f;
+  background: var(--surface);
   color: var(--muted);
-  border: 1px solid #303039;
+  border: 1px solid var(--edge);
   border-radius: 9px;
   height: 37px;
   padding: 0 10px;
@@ -221,19 +198,19 @@ select,
 .secondary:hover,
 .field:focus,
 select:focus {
-  border-color: #666379;
+  border-color: var(--muted);
 }
 kbd {
-  color: #a8a8b8;
+  color: var(--muted);
   letter-spacing: 0.1px;
   font:
-    11px Inter,
+    11px Sans,
     sans-serif;
   padding: 3px 5px;
   border-radius: 4px;
-  border: 1px solid #37373f;
+  border: 1px solid var(--edge);
   margin-left: auto;
-  background: #222229;
+  background: var(--bg);
 }
 .streak {
   font-weight: 600;
@@ -244,14 +221,14 @@ kbd {
   border-left: 1px solid var(--edge);
   padding-left: 22px;
   gap: 10px;
-  color: #bcbac8;
+  color: var(--muted);
 }
 .profile img {
   image-rendering: pixelated;
   width: 35px;
   height: 35px;
   border-radius: 50%;
-  box-shadow: 0 0 0 2px #4e3f67;
+  box-shadow: 0 0 0 2px var(--edge);
 }
 main.wrap {
   flex: 1;
@@ -265,8 +242,8 @@ main.wrap {
   align-items: center;
   background:
     radial-gradient(ellipse 54% 165% at 76% 47%, #2c1a5f70, transparent),
-    linear-gradient(107deg, #191628, #161226 53%, #15112a);
-  border: 1px solid #3b3158;
+    linear-gradient(107deg, var(--bg), var(--bg) 53%, var(--bg));
+  border: 1px solid var(--edge);
   border-radius: 22px;
   min-height: 315px;
   padding: 40px 4%;
@@ -307,7 +284,7 @@ main.wrap {
 .hero .eyebrow {
   font-size: 11.5px;
   letter-spacing: 1.8px;
-  color: #c2a9ff;
+  color: var(--lav);
 }
 .bar-icon {
   display: flex;
@@ -338,17 +315,17 @@ main.wrap {
   font-weight: 700;
 }
 .hero h1 span {
-  color: #ac82ff;
+  color: var(--lav);
 }
 .hero p {
   font-size: 17px;
   letter-spacing: -0.26px;
   line-height: 1.45;
-  color: #c2becf;
+  color: var(--sub);
 }
 .metadata {
   gap: 15px;
-  color: #cbc7dd;
+  color: var(--sub);
   font-size: 13px;
   font-weight: 480;
   margin: 23px 0 29px;
@@ -359,10 +336,10 @@ main.wrap {
 .metadata svg {
   width: 16px;
   height: 16px;
-  color: #ac98e6;
+  color: var(--lav);
 }
 .metadata i {
-  background: #746a8b;
+  background: var(--muted);
   width: 3px;
   height: 3px;
   border-radius: 50%;
@@ -380,8 +357,8 @@ main.wrap {
   letter-spacing: -0.2px;
 }
 .primary {
-  color: #fff;
-  background: linear-gradient(110deg, #9064ff, #7951ed);
+  color: var(--ink);
+  background: linear-gradient(110deg, var(--purple), var(--purple));
   box-shadow:
     inset 0 1px #c3adff80,
     0 4px 22px #6122fa33;
@@ -407,15 +384,15 @@ main.wrap {
   gap: 9px;
 }
 .secondary {
-  background: #23232c;
-  border: 1px solid #393847;
+  background: var(--bg);
+  border: 1px solid var(--edge);
 }
 .icon {
   width: 34px;
   height: 34px;
   border-radius: 9px;
   justify-content: center;
-  color: #9493a6;
+  color: var(--muted);
   flex-shrink: 0;
 }
 .icon:hover {
@@ -425,8 +402,8 @@ main.wrap {
   position: absolute;
   right: 16px;
   bottom: 16px;
-  border: 1px solid #4d406c;
-  color: #d3c3ff;
+  border: 1px solid var(--edge);
+  color: var(--lav);
   border-radius: 50%;
   width: 30px;
   height: 30px;
@@ -435,8 +412,8 @@ main.wrap {
 .signal {
   stroke-dasharray: 16 880;
   animation: stream linear infinite;
-  stroke: #f1e8ff;
-  filter: drop-shadow(0 0 4px #af71ff);
+  stroke: var(--sub);
+  filter: drop-shadow(0 0 4px var(--lav));
 }
 .blink {
   animation: blink 2s infinite alternate;
@@ -491,8 +468,8 @@ main.wrap {
   font-size: 28px;
 }
 .seg {
-  background: #131318;
-  border: 1px solid #2c2c34;
+  background: var(--surface);
+  border: 1px solid var(--edge);
   padding: 3px;
   border-radius: 10px;
   gap: 2px;
@@ -508,14 +485,14 @@ main.wrap {
   font-size: 13px;
 }
 .seg button[aria-pressed='true'] {
-  background: #2b2a36;
+  background: var(--wash);
   box-shadow:
     inset 0 1px #ffffff0c,
     0 1px 3px #0004;
-  color: #faf8ff;
+  color: var(--ink);
 }
 .seg button:hover {
-  color: #fff;
+  color: var(--ink);
 }
 .panel {
   background: var(--surface);
@@ -541,8 +518,8 @@ main.wrap {
   display: grid;
   place-items: center;
   border-radius: 13px;
-  background: linear-gradient(140deg, #30234e, #201834);
-  border: 1px solid #413263;
+  background: linear-gradient(140deg, var(--edge), var(--wash));
+  border: 1px solid var(--edge);
   flex-shrink: 0;
 }
 .gem svg {
@@ -564,14 +541,14 @@ main.wrap {
   letter-spacing: 1.35px;
 }
 .fraction {
-  color: #aaa9b9;
+  color: var(--muted);
   font-size: 13px;
   white-space: nowrap;
 }
 .meter {
   width: 82px;
   height: 5px;
-  background: #31313b;
+  background: var(--edge);
   overflow: hidden;
   border-radius: 10px;
 }
@@ -581,7 +558,7 @@ main.wrap {
   height: 100%;
 }
 .chev {
-  color: #aaa9b9;
+  color: var(--muted);
   margin-left: 6px;
   transition: transform 0.25s;
 }
@@ -603,7 +580,7 @@ main.wrap {
   font-size: 14px;
   letter-spacing: -0.2px;
   font-weight: 470;
-  color: #d7d6e0;
+  color: var(--sub);
   min-height: 58px;
   flex: 1;
   gap: 13px;
@@ -611,10 +588,10 @@ main.wrap {
 }
 .lesson-row.current {
   background: linear-gradient(98deg, #8d59ff22, #8d59ff09);
-  box-shadow: inset 3px 0 #9c7aff;
+  box-shadow: inset 3px 0 var(--lav);
 }
 .lesson-row.current a {
-  color: #c2acff;
+  color: var(--lav);
   font-weight: 560;
 }
 .lesson-row:hover {
@@ -624,7 +601,7 @@ main.wrap {
   width: 18px;
   height: 18px;
   border-radius: 50%;
-  border: 1.6px solid #535360;
+  border: 1.6px solid var(--edge);
   flex-shrink: 0;
   display: grid;
   place-items: center;
@@ -636,18 +613,18 @@ main.wrap {
   border: none;
   background: var(--purple);
   box-shadow: 0 0 0 4px #ac8afa1a;
-  color: #1e153c;
+  color: var(--wash);
   padding-left: 1px;
 }
 .done .status,
 .days .studied {
-  background: #215348;
+  background: var(--mint);
   color: var(--teal);
-  border-color: #2e8874;
+  border-color: var(--teal);
 }
 .duration {
   margin-left: auto;
-  color: #9897ab;
+  color: var(--muted);
   font-size: 12.5px;
   font-weight: 430;
   white-space: nowrap;
@@ -657,18 +634,18 @@ main.wrap {
   border-radius: 6px;
   gap: 4px;
   background: #a180ff1c;
-  color: #bc9dff;
+  color: var(--lav);
   font-size: 11px;
   padding: 4px 8px;
   font-weight: 550;
   white-space: nowrap;
 }
 .tag.teal {
-  color: #64d5c2;
+  color: var(--teal);
   background: #50d1bd12;
 }
 .tag.gold {
-  color: #ffc878;
+  color: var(--amber);
   background: #ffc87814;
 }
 .bookmark.selected {
@@ -710,7 +687,7 @@ main.wrap {
   border-radius: 50%;
   display: grid;
   place-items: center;
-  font: 650 25px Space;
+  font: 650 25px Sans;
   letter-spacing: -1px;
 }
 .tallies {
@@ -725,7 +702,7 @@ main.wrap {
   letter-spacing: -0.15px;
 }
 .tallies p strong {
-  color: white;
+  color: var(--ink);
   font-weight: 620;
 }
 .tallies p svg {
@@ -735,7 +712,7 @@ main.wrap {
   color: var(--teal);
 }
 .tallies p:nth-child(3) svg {
-  color: #edba68;
+  color: var(--amber);
 }
 .week {
   border-top: 1px solid var(--edge);
@@ -746,7 +723,7 @@ main.wrap {
   font-weight: 560;
 }
 .week span {
-  color: #b6b4c2;
+  color: var(--muted);
   gap: 6px;
   font-size: 12px;
 }
@@ -754,7 +731,7 @@ main.wrap {
   display: flex;
   justify-content: space-between;
   padding-top: 17px;
-  color: #9391a4;
+  color: var(--muted);
   font-size: 11px;
   text-align: center;
 }
@@ -762,8 +739,8 @@ main.wrap {
   width: 28px;
   height: 28px;
   border-radius: 50%;
-  background: #22222b;
-  border: 1px solid #30303a;
+  background: var(--bg);
+  border: 1px solid var(--edge);
   margin-bottom: 8px;
   display: grid;
   place-items: center;
@@ -772,23 +749,23 @@ main.wrap {
   color: var(--lav);
 }
 .days .today > div:not(.studied) {
-  border-color: #9978ff;
-  background: #2f2548;
+  border-color: var(--lav);
+  background: var(--wash);
 }
 .days .today span {
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background: #ad91ff;
+  background: var(--lav);
 }
 .daily {
-  background: linear-gradient(118deg, #201b1b, #17161c 70%);
-  border-color: #3c3029;
+  background: linear-gradient(118deg, var(--bg), var(--bg) 70%);
+  border-color: var(--edge);
   overflow: hidden;
   position: relative;
 }
 .daily .eyebrow {
-  color: #ffc373;
+  color: var(--sub);
   gap: 7px;
   font-size: 10.5px;
 }
@@ -803,7 +780,7 @@ main.wrap {
   max-width: 75%;
 }
 .daily .text-link {
-  color: #ffc373;
+  color: var(--sub);
   margin-top: 18px;
 }
 .spark {
@@ -811,7 +788,7 @@ main.wrap {
   right: 12px;
   top: 11px;
   rotate: 10deg;
-  color: #ffac58;
+  color: var(--amber);
   filter: drop-shadow(0 0 18px #ff9e644a);
   width: 83px;
   height: 83px;
@@ -848,7 +825,7 @@ footer {
   margin-top: 70px;
   padding: 27px 0 35px;
   border-top: 1px solid var(--edge);
-  color: #9a98a9;
+  color: var(--muted);
   font-size: 13px;
   gap: 20px;
 }

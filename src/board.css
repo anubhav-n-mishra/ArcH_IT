@@ -15,7 +15,7 @@
   grid-template-columns: repeat(3, 1fr);
   grid-template-rows: repeat(3, 1fr);
   height: 320px;
-  background: radial-gradient(#2c2a3b 1px, #0e0e16 1px);
+  background: radial-gradient(var(--edge) 1px, var(--surface) 1px);
   background-size: 14px 14px;
   margin: 15px 0;
   border-radius: 13px;
@@ -31,7 +31,7 @@
   z-index: -1;
 }
 .graph svg > path:not(.lucide path) {
-  stroke: #ab87ff;
+  stroke: var(--lav);
   stroke-width: 1.6;
   fill: none;
   stroke-dasharray: 5 2;
@@ -49,11 +49,11 @@
 .graph button {
   width: 67%;
   height: 46%;
-  border: 1px solid #494261;
+  border: 1px solid var(--edge);
   border-radius: 9px;
   overflow-wrap: anywhere;
   font-size: clamp(10px, 1.1vw, 13px);
-  color: #e5daff;
+  color: var(--sub);
   display: grid;
   place-items: center;
   padding: 2px;
@@ -61,11 +61,11 @@
   line-height: 1.1;
 }
 .graph button.node {
-  background: #2a2145;
+  background: var(--wash);
 }
 .graph button.slot {
   border-style: dashed;
-  color: #746e90;
+  color: var(--muted);
 }
 .graph button.slot:disabled {
   visibility: hidden;
@@ -73,15 +73,15 @@
 .graph button.chosen,
 .graph button:hover {
   border-color: var(--lav);
-  background: #45366e;
+  background: var(--wash);
 }
 .graph button.failed {
-  background: #56232d;
-  border-color: #ff697d;
+  background: var(--sand);
+  border-color: var(--amber);
 }
 .graph button.lost {
-  background: #272631;
-  color: #9591a5;
+  background: var(--bg);
+  color: var(--muted);
 }
 .board form {
   flex-wrap: wrap;
@@ -91,10 +91,10 @@
   flex: 1;
 }
 .board .experiment {
-  color: #c6b4ff;
+  color: var(--lav);
 }
 .board .fault {
-  color: #fdb38f;
+  color: var(--amber);
 }
 @media (max-width: 550px) {
   .board {
@@ -126,7 +126,7 @@
 }
 .timeline > div > div {
   flex: 1;
-  background: #252532;
+  background: var(--bg);
   height: 10px;
   border-radius: 4px;
   position: relative;
@@ -134,18 +134,18 @@
 .timeline i {
   height: 100%;
   position: absolute;
-  background: #8987a7;
+  background: var(--muted);
   border-radius: 4px;
   transform-origin: left;
   animation: grow 0.4s both;
 }
 .timeline .clash {
-  background: #fe947f;
+  background: var(--amber);
 }
 .timeline .won,
 .replicas .read {
   background: var(--teal);
-  color: #152627;
+  color: var(--bg);
 }
 @keyframes grow {
   from {
@@ -166,13 +166,13 @@
   display: block;
   padding: 7px 0;
   margin: 5px 0;
-  background: #252632;
+  background: var(--bg);
   font-style: normal;
   border-radius: 6px;
 }
 .replicas .write {
   background: var(--lav);
-  color: #1e1a34;
+  color: var(--wash);
 }
 .replicas small {
   grid-column: 1/-1;

@@ -1,0 +1,164 @@
+[
+  {
+    "id": "report0",
+    "company": "Airbnb",
+    "question": "Query a traveler’s history of actions",
+    "url": "https://landthelab.com/questions/design-a-user-activity-query-system",
+    "date": "2025-12-15",
+    "kind": "HLD",
+    "answer": "Clarify whether the main view is one user’s timeline or a population report. Store immutable events with user ID, time and an event ID. Partition by user and month, index by time and paginate using the last time and ID. Send cross-user analytics to a separate store so a broad scan cannot delay the profile page."
+  },
+  {
+    "id": "report2",
+    "company": "Airbnb",
+    "question": "Estimate listing and photo quality",
+    "url": "https://landthelab.com/questions/design-photo-and-listing-quality-models",
+    "date": "2026-01-05",
+    "kind": "AI",
+    "answer": "Separate objective defects such as blur from subjective appeal. Collect representative labels across regions and property types. Train a photo scorer and combine scores with listing completeness. Evaluate quality on unseen properties and track appeals from hosts. An unusually dark interior may be intentional, so offer a review path."
+  },
+  {
+    "id": "report5",
+    "company": "Airbnb",
+    "question": "Keep first, last and cumulative booking statistics",
+    "url": "https://landthelab.com/questions/model-cumulative-booking-metrics-and-first-and-last-booking-times",
+    "date": "2026-09-04",
+    "kind": "LLD",
+    "answer": "Define a completed booking and decide how cancellations affect history. Store one current fact per booking ID. On a new completion increase the count and compare its event time with the existing minimum and maximum. A canceled first booking requires finding the next minimum, so keep an ordered index or replay affected history."
+  },
+  {
+    "id": "report6",
+    "company": "Airbnb",
+    "question": "Convert company policies into a support checklist",
+    "url": "https://landthelab.com/questions/turn-company-policies-into-step-by-step-support-instructions",
+    "date": "2026-09-04",
+    "kind": "AI",
+    "answer": "Version approved policy sections, retrieve only the applicable country and product, and require each generated step to cite a section. Run a consistency check for missing prerequisites. Route contradictory policies to a human. Replay historical cases after an update and measure incorrect actions as well as missing steps."
+  },
+  {
+    "id": "report7",
+    "company": "Amazon",
+    "question": "Build a quality gate for generated answers",
+    "url": "https://landthelab.com/questions/design-an-llm-output-quality-validation-system",
+    "date": "2025-12-08",
+    "kind": "AI",
+    "answer": "Define separate scores for correctness, citation support and usefulness. Combine deterministic checks with a human-rated sample. Compare candidates on the same frozen cases and review disagreements before promotion. Track failures by language so an aggregate improvement cannot hide a regression for a small group."
+  },
+  {
+    "id": "report9",
+    "company": "Amazon",
+    "question": "Split a large model across processors",
+    "url": "https://landthelab.com/questions/tensor-parallelism-versus-pipeline-parallelism",
+    "date": "2025-12-08",
+    "kind": "AI",
+    "answer": "Tensor parallelism divides a layer’s matrix work across devices and needs frequent communication. Pipeline parallelism assigns consecutive layers to stages and overlaps small batches. A single request can leave stages idle. Estimate transfer time and memory, then benchmark realistic request lengths before choosing the split."
+  },
+  {
+    "id": "report13",
+    "company": "Amazon",
+    "question": "Lead a review of an unfamiliar design proposal",
+    "url": "https://landthelab.com/questions/critique-a-design-doc-from-the-team-s-backlog",
+    "date": "2026-01-06",
+    "kind": "HLD",
+    "answer": "Restate the user outcome and constraints first. Draw the proposed write path and identify the owner of each guarantee. Ask what happens after the first irreversible change if the next step times out. Record an alternative, its operating cost and a measurable decision trigger. Separate blockers from changes that can follow launch."
+  },
+  {
+    "id": "report14",
+    "company": "Amazon",
+    "question": "Investigate an offline win that failed in production",
+    "url": "https://landthelab.com/questions/debug-a-model-that-does-worse-online-than-offline",
+    "date": "2026-01-06",
+    "kind": "AI",
+    "answer": "Compare identical examples under the training and serving pipelines. Check feature timestamps for information that was unavailable at prediction time. Inspect real traffic by cohort and compare latency with the previous version. Reduce exposure while testing one hypothesis at a time. Repeat the evaluation using a later time window."
+  },
+  {
+    "id": "report19",
+    "company": "Amazon",
+    "question": "Recover a replicated database after primary failure",
+    "url": "https://landthelab.com/questions/high-availability-and-failover-for-a-primary-replica-database",
+    "date": "2026-06-19",
+    "kind": "HLD",
+    "answer": "Define tolerable write loss and recovery time. Record replication progress and require an authorized leader before reopening writes. Fence the previous writer, promote the eligible replica and update routing. Replay a transaction with a known ID to check ambiguous acknowledgements. Measure both time to recovery and any missing commits."
+  },
+  {
+    "id": "report21",
+    "company": "Amazon",
+    "question": "Combine filters and search for a large catalog",
+    "url": "https://landthelab.com/questions/design-faceted-product-search",
+    "date": "2026-08-22",
+    "kind": "HLD",
+    "answer": "Index terms and maintain filter sets such as brand and size. Intersect the text candidates with selected filters before ranking. Decide whether facet counts exclude the filter being counted. Refresh price and stock from current records at checkout. Cache frequent combinations with an index version so updates can replace them."
+  },
+  {
+    "id": "report30",
+    "company": "Anthropic",
+    "question": "Model layered configuration for model experiments",
+    "url": "https://landthelab.com/questions/ml-configuration-system-with-inheritance-and-validation",
+    "date": "2026-04-17",
+    "kind": "LLD",
+    "answer": "Define typed settings and an explicit merge order from defaults to experiment to command line. Detect inheritance cycles and distinguish deleting a key from inheriting it. Resolve and validate the result once, then persist an immutable snapshot alongside the run. Test that replay still works after the defaults change."
+  },
+  {
+    "id": "report34",
+    "company": "Anthropic",
+    "question": "Reconcile inconsistent telemetry names",
+    "url": "https://landthelab.com/questions/design-a-telemetry-pipeline-that-reconciles-inconsistent-metric-names",
+    "date": "2026-09-18",
+    "kind": "HLD",
+    "answer": "Archive each original event, then map source-specific names to canonical metric IDs with a versioned dictionary. Normalize units before merging values and quarantine ambiguous mappings. Publish counts of unmapped inputs per source. Replay a fixed sample when changing the dictionary and compare totals with the earlier report."
+  },
+  {
+    "id": "report37",
+    "company": "Anthropic",
+    "question": "Build a prompt experiment workspace",
+    "url": "https://landthelab.com/questions/design-an-ai-prompt-playground",
+    "date": "2026-10-14",
+    "kind": "AI",
+    "answer": "Store versioned templates and example inputs separately from runs. Queue each model and parameter combination with a budget. Stream partial results to the user, then record completion, time and usage. Compare versions on identical inputs and preserve the model revision. Restrict shared runs to content the viewer can access."
+  },
+  {
+    "id": "report42",
+    "company": "Apple",
+    "question": "Rank a news feed without a trained model",
+    "url": "https://landthelab.com/questions/design-news-search-and-feeds-without-ml",
+    "date": "2025-12-17",
+    "kind": "HLD",
+    "answer": "Build an inverted index for search. Merge recent stories from followed categories, remove duplicates and score by freshness, source preference and capped engagement. Reserve slots for source diversity. Freeze a scoring timestamp in each page cursor to prevent reshuffling. Track repeated stories and time to discover breaking news."
+  },
+  {
+    "id": "report44",
+    "company": "Apple",
+    "question": "Plan a low-power watch sensor service",
+    "url": "https://landthelab.com/questions/design-a-smartwatch-sensor-subsystem",
+    "date": "2026-02-25",
+    "kind": "HLD",
+    "answer": "Let each app declare its sampling needs and power budget. A shared scheduler chooses a compatible rate and batches readings in a bounded buffer. Attach monotonic timestamps and mark missing intervals. Wake the phone less frequently for routine sync. Compare battery use and lost samples during a disconnected day."
+  },
+  {
+    "id": "report47",
+    "company": "Apple",
+    "question": "Keep wallpaper preferences consistent between devices",
+    "url": "https://landthelab.com/questions/design-wallpaper-sync-across-a-user-s-devices",
+    "date": "2026-06-03",
+    "kind": "HLD",
+    "answer": "Upload the image once under a content ID. Sync a small versioned preference referencing the image and crop settings. Download an appropriate resolution before switching the display. If two devices change offline, resolve ordering centrally and retain recent versions for undo. Keep the old wallpaper when download fails."
+  },
+  {
+    "id": "report51",
+    "company": "Cohere",
+    "question": "Load daily conversation logs exactly once into analytics",
+    "url": "https://landthelab.com/questions/load-daily-llm-chat-logs-into-a-warehouse-idempotently",
+    "date": "2026-09-22",
+    "kind": "HLD",
+    "answer": "Give each message an immutable ID. Stage the day’s inputs with a manifest, deduplicate by ID, then merge into a date-partitioned table. Advance the ingestion checkpoint only after a successful commit. Reprocess a recent window for late arrivals and verify a rerun leaves counts unchanged. Minimize retained message content."
+  },
+  {
+    "id": "report55",
+    "company": "CoreWeave",
+    "question": "Coordinate maintenance reboots across a fleet",
+    "url": "https://landthelab.com/questions/design-batched-reboots-across-a-machine-fleet",
+    "date": "2026-02-13",
+    "kind": "HLD",
+    "answer": "Track desired and observed state per machine. Group by failure domain and enforce a maximum unavailable count in each group. Drain a small batch, restart, verify readiness and return capacity before proceeding. Pause if the fleet lacks spare capacity. Give commands stable IDs so a recovering coordinator can reconcile unfinished work."
+  }
+]

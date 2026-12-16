@@ -1,0 +1,485 @@
+[
+  {
+    "num": "01",
+    "title": "Software & Product Fundamentals",
+    "lesson": "1-1",
+    "exercise": "A university wants to replace its handwritten enrollment register. Draw the path from one student’s request to retiring the paper record.",
+    "reading": [
+      [
+        "Software Engineering at Google",
+        "https://www.oreilly.com/library/view/software-engineering-at/9781492082797/"
+      ],
+      [
+        "Atlassian SDLC Guide",
+        "https://www.atlassian.com/software-development/software-development-life-cycle"
+      ]
+    ],
+    "topics": [
+      {
+        "name": "Software development lifecycle",
+        "priority": "Must",
+        "body": "Software changes move through discovery, design, implementation, verification and operation. A rejected registration can send the team back to discovery."
+      },
+      {
+        "name": "Product lifecycle",
+        "priority": "Must",
+        "body": "A product begins as a bet. Validate demand with one class before funding a campus rollout, then plan how to retire old versions."
+      },
+      {
+        "name": "Software product types",
+        "priority": "Must",
+        "body": "Where software runs changes who maintains it. A hosted timetable updates centrally while an installed kiosk may stay offline for months."
+      },
+      {
+        "name": "Business models",
+        "priority": "Must",
+        "body": "The unit you charge for shapes what you measure. A per-student subscription needs seat counts while usage pricing needs a reliable event history."
+      },
+      {
+        "name": "Build vs buy vs partner",
+        "priority": "Should",
+        "body": "Own the part that makes enrollment distinctive. Compare a managed login provider with the cost of operating accounts and recovery yourself."
+      },
+      {
+        "name": "Technical vs business requirements",
+        "priority": "Must",
+        "body": "Shorter queues are a business goal. Accepting 200 registrations each second is one technical target that might support it."
+      },
+      {
+        "name": "Non-functional requirements",
+        "priority": "Must",
+        "body": "Describe the conditions under which a feature works. Include a workload and a measurable deadline in a promise about speed."
+      },
+      {
+        "name": "Quality attributes and trade-offs",
+        "priority": "Must",
+        "body": "Keeping a copy nearby speeds reads but risks showing stale seats. Decide which screen can tolerate yesterday’s information."
+      },
+      {
+        "name": "Product assumptions",
+        "priority": "Should",
+        "body": "Write uncertain beliefs as predictions. Check whether most students really register in the first ten minutes before buying capacity."
+      },
+      {
+        "name": "Definition of done",
+        "priority": "Must",
+        "body": "Agree on evidence for shipping. A working form still needs duplicate handling, accessibility checks and a recovery procedure."
+      }
+    ]
+  },
+  {
+    "num": "02",
+    "title": "Requirements Engineering",
+    "lesson": "1-4",
+    "exercise": "Turn “make the registration site reliable” into three independently testable promises. Include a failure case and an owner for changes.",
+    "reading": [
+      [
+        "Atlassian Requirements Guide",
+        "https://www.atlassian.com/agile/project-management/requirements"
+      ],
+      [
+        "PMI Requirements",
+        "https://www.pmi.org/learning/library/requirements-management-project-success-10540"
+      ]
+    ],
+    "topics": [
+      {
+        "name": "Functional requirements",
+        "priority": "Must",
+        "body": "Specify observable behavior with inputs and results. A student can drop an enrolled class and see the seat returned."
+      },
+      {
+        "name": "Non-functional requirements",
+        "priority": "Must",
+        "body": "Set a quality threshold such as 99 out of 100 submissions completing within two seconds at peak load."
+      },
+      {
+        "name": "Acceptance criteria",
+        "priority": "Must",
+        "body": "Describe the starting state, action and expected outcome. With zero seats available, a valid request joins the waiting list."
+      },
+      {
+        "name": "User stories and use cases",
+        "priority": "Should",
+        "body": "A story names the person and benefit. A use case adds the normal sequence, alternate paths and errors."
+      },
+      {
+        "name": "Abuse cases",
+        "priority": "Should",
+        "body": "Consider misuse while designing protections. A registration system should prevent one student reserving every seat even across multiple devices."
+      },
+      {
+        "name": "Requirements traceability",
+        "priority": "Should",
+        "body": "Connect a need to the design, implementation and test that prove it. A changed seat policy then reveals affected tests."
+      },
+      {
+        "name": "Requirements prioritization",
+        "priority": "Must",
+        "body": "Rank work by consequence and urgency. Preventing duplicate bookings outranks changing a confirmation email’s color."
+      },
+      {
+        "name": "Requirements change control",
+        "priority": "Must",
+        "body": "A revised rule needs an owner, impact check and rollout date. Decide what happens to existing reservations first."
+      },
+      {
+        "name": "Compatibility requirements",
+        "priority": "Should",
+        "body": "List supported clients and versions. An older browser should retain a basic registration path after a visual upgrade."
+      },
+      {
+        "name": "Regulatory/customer requirements",
+        "priority": "Conditional",
+        "body": "Turn an applicable commitment into a checkable constraint with specialists. Document whose records it covers and how compliance is evidenced."
+      }
+    ]
+  },
+  {
+    "num": "03",
+    "title": "Architecture & System Design",
+    "lesson": "11-1",
+    "exercise": "Draw a food ordering app at four zoom levels. Remove the payment provider and describe which actions remain useful.",
+    "reading": [
+      [
+        "AWS Architecture Center",
+        "https://aws.amazon.com/architecture/"
+      ],
+      [
+        "C4 Model",
+        "https://c4model.com/"
+      ]
+    ],
+    "topics": [
+      {
+        "name": "Architecture styles",
+        "priority": "Must",
+        "body": "A modular application deploys together. Separate services can scale independently but every boundary introduces delay and failure."
+      },
+      {
+        "name": "Separation of concerns",
+        "priority": "Must",
+        "body": "Assign one job to each part. A price calculator should work without knowing whether checkout runs in a browser or kiosk."
+      },
+      {
+        "name": "Coupling and cohesion",
+        "priority": "Must",
+        "body": "Keep related behavior together and limit knowledge of neighboring internals. A receipt format change should leave payment rules untouched."
+      },
+      {
+        "name": "C4/context/container/component modeling",
+        "priority": "Should",
+        "body": "C4 zooms from people and external systems to running applications, components and code. Start with boundaries before drawing classes."
+      },
+      {
+        "name": "Data-flow diagrams",
+        "priority": "Must",
+        "body": "Label arrows with the data moving through them. A basket travels to checkout and a payment reference returns."
+      },
+      {
+        "name": "Trust-boundary diagrams",
+        "priority": "Must",
+        "body": "Mark places where authority changes. Treat a price sent from a customer device as a suggestion until the server checks it."
+      },
+      {
+        "name": "Deployment architecture",
+        "priority": "Must",
+        "body": "Map software to machines, zones and networks. Two copies on the same host still share a power failure."
+      },
+      {
+        "name": "Failure-domain design",
+        "priority": "Must",
+        "body": "Group things that can fail together. A second region adds little if both depend on the same unavailable identity service."
+      },
+      {
+        "name": "Architecture Decision Records",
+        "priority": "Must",
+        "body": "Record why you chose one option, rejected alternatives and conditions for revisiting it. Include the workload used in the decision."
+      },
+      {
+        "name": "Architecture review",
+        "priority": "Should",
+        "body": "Ask a peer to trace one successful order and one interrupted payment. Missing ownership often shows up at the handoff."
+      },
+      {
+        "name": "Capacity assumptions",
+        "priority": "Should",
+        "body": "State expected peaks, payload sizes and time in service. At 50 orders per second, a two-second step averages 100 active orders."
+      },
+      {
+        "name": "Architecture fitness functions",
+        "priority": "Optional",
+        "body": "Automate an architectural promise. A dependency test can fail the build when checkout imports a private billing module."
+      }
+    ]
+  },
+  {
+    "num": "04",
+    "title": "Data Architecture & Storage",
+    "lesson": "5-3",
+    "exercise": "Model a library with books, copies and borrowers. Explain what a reader sees while another person borrows the final copy.",
+    "reading": [
+      [
+        "PostgreSQL Documentation",
+        "https://www.postgresql.org/docs/"
+      ],
+      [
+        "Database Normalization",
+        "https://www.ibm.com/docs/en/ida/9.1.2?topic=design-normalization"
+      ]
+    ],
+    "topics": [
+      {
+        "name": "Data modeling",
+        "priority": "Must",
+        "body": "Separate entities from relationships. A loan links a borrower and a physical copy, while a title describes many copies."
+      },
+      {
+        "name": "Relational databases",
+        "priority": "Must",
+        "body": "Tables organize records with keys. A foreign key prevents a loan from referring to a copy the library never owned."
+      },
+      {
+        "name": "NoSQL patterns",
+        "priority": "Should",
+        "body": "Choose a document, graph or key-value layout around the dominant read. A shelf lookup by ID needs no graph traversal."
+      },
+      {
+        "name": "Object/blob storage",
+        "priority": "Must",
+        "body": "Save covers as named objects and store their keys in catalog rows. Publish the key only after upload succeeds."
+      },
+      {
+        "name": "Caching",
+        "priority": "Must",
+        "body": "Keep a reusable copy near readers. Expire book descriptions slowly but check current loan availability at the source."
+      },
+      {
+        "name": "Transactions and isolation",
+        "priority": "Must",
+        "body": "Combine related changes into one commit. Isolation controls what competing borrowers can observe before that commit."
+      },
+      {
+        "name": "Replication",
+        "priority": "Should",
+        "body": "Copies help serve reads and survive failures. A slow replica can briefly show a borrowed copy as available."
+      },
+      {
+        "name": "Partitioning/sharding",
+        "priority": "Conditional",
+        "body": "Divide records by ownership. Branch-based shards keep local queries cheap but a national search must combine results."
+      },
+      {
+        "name": "Schema versioning",
+        "priority": "Must",
+        "body": "Add optional fields before requiring them. During a rolling update, old and new readers must both understand saved records."
+      },
+      {
+        "name": "Data migrations",
+        "priority": "Must",
+        "body": "Copy records in batches, checkpoint progress and compare counts and sample values before switching reads."
+      },
+      {
+        "name": "Data integrity",
+        "priority": "Must",
+        "body": "Use constraints to keep facts valid. A unique active loan per copy closes a race between two librarians."
+      },
+      {
+        "name": "Data retention",
+        "priority": "Must",
+        "body": "Assign a purpose and expiry to each record type. Borrowing history and inventory can have different useful lifetimes."
+      },
+      {
+        "name": "Data deletion",
+        "priority": "Must",
+        "body": "Track deletion in the catalog, search index and derived files. Reconcile removals again before restoring an old snapshot."
+      },
+      {
+        "name": "Data export",
+        "priority": "Should",
+        "body": "Include stable identifiers and format documentation so another program can reconstruct loans from exported rows."
+      },
+      {
+        "name": "Database backup and restore",
+        "priority": "Must",
+        "body": "Recover onto an empty instance and verify real queries. A stored backup proves little until the restore works."
+      }
+    ]
+  },
+  {
+    "num": "05",
+    "title": "Application Engineering",
+    "lesson": "2-3",
+    "exercise": "Trace a profile-photo upload in a multilingual app. Include an invalid file, a retry and an old client.",
+    "reading": [
+      [
+        "MDN Web Docs",
+        "https://developer.mozilla.org/en-US/docs/Web"
+      ],
+      [
+        "Google Engineering Practices",
+        "https://google.github.io/eng-practices/"
+      ]
+    ],
+    "topics": [
+      {
+        "name": "Code organization",
+        "priority": "Must",
+        "body": "Group code around stable responsibilities. Keep image transformation independent from the screen that launches it."
+      },
+      {
+        "name": "Error handling",
+        "priority": "Must",
+        "body": "Separate recoverable delays from invalid requests. A slow upload can resume while an unsupported format needs a new file."
+      },
+      {
+        "name": "Input validation",
+        "priority": "Must",
+        "body": "Check shape, size and meaning at entry. A valid number can still be an impossible image width."
+      },
+      {
+        "name": "Output encoding",
+        "priority": "Must",
+        "body": "Represent user text safely for its destination. A caption should display as text when it contains markup characters."
+      },
+      {
+        "name": "Configuration management",
+        "priority": "Must",
+        "body": "Keep environment choices separate from program logic. Validate the target storage location before accepting uploads."
+      },
+      {
+        "name": "Feature flags",
+        "priority": "Should",
+        "body": "A switch lets one release expose a new cropper gradually. Remove the switch after the old path retires."
+      },
+      {
+        "name": "Idempotency",
+        "priority": "Must",
+        "body": "A repeated request should have the same intended effect. Reuse the upload identity to avoid creating duplicate photos."
+      },
+      {
+        "name": "Concurrency",
+        "priority": "Must",
+        "body": "Two edits can race even on one machine. Compare the saved version before replacing the active photo."
+      },
+      {
+        "name": "Background jobs",
+        "priority": "Must",
+        "body": "Move slow resizing into a durable job and return a pending status. Let the worker retry without publishing twice."
+      },
+      {
+        "name": "File handling",
+        "priority": "Must",
+        "body": "Use server-assigned storage names and bounded reads. Keep incomplete uploads separate from published images."
+      },
+      {
+        "name": "Time and date handling",
+        "priority": "Must",
+        "body": "Store an instant for upload time and a time zone for future local schedules. Test the hour that repeats at clock changes."
+      },
+      {
+        "name": "Internationalization",
+        "priority": "Should",
+        "body": "Keep text and locale rules outside business logic. Check longer translations, right-to-left layouts and local number formats."
+      },
+      {
+        "name": "Accessibility",
+        "priority": "Must",
+        "body": "Support keyboard navigation, visible focus and useful text alternatives. Test the whole upload flow without a mouse."
+      },
+      {
+        "name": "Backward compatibility",
+        "priority": "Must",
+        "body": "Old clients may omit new fields. Choose a safe default and test the previous request format on every release."
+      }
+    ]
+  },
+  {
+    "num": "06",
+    "title": "API & Integration Engineering",
+    "lesson": "3-5",
+    "exercise": "A delivery partner accepts orders over an API. Design the agreement for a lost reply, a duplicate callback and a delayed status update.",
+    "reading": [
+      [
+        "OpenAPI Specification",
+        "https://spec.openapis.org/oas/latest.html"
+      ],
+      [
+        "Microsoft API Guidelines",
+        "https://github.com/microsoft/api-guidelines"
+      ]
+    ],
+    "topics": [
+      {
+        "name": "API styles",
+        "priority": "Must",
+        "body": "Resource APIs organize around things, remote calls around operations and event APIs around changes. Match the style to who needs an answer now."
+      },
+      {
+        "name": "API specification",
+        "priority": "Must",
+        "body": "Write the contract before implementing it. Include methods, fields, examples, errors and what a retry means."
+      },
+      {
+        "name": "API authentication",
+        "priority": "Must",
+        "body": "Establish which client is calling with a verified credential. Record the client identity without recording the secret."
+      },
+      {
+        "name": "API authorization",
+        "priority": "Must",
+        "body": "Check each action against the target resource. A courier assigned to one order cannot view another customer’s address."
+      },
+      {
+        "name": "API versioning",
+        "priority": "Must",
+        "body": "Add compatible fields incrementally. Publish a migration period before removing a field an older courier app reads."
+      },
+      {
+        "name": "Rate limiting",
+        "priority": "Must",
+        "body": "Budget requests by caller and operation. Give callers a clear retry signal when the budget is exhausted."
+      },
+      {
+        "name": "Pagination",
+        "priority": "Must",
+        "body": "A cursor remembers the last ordered item. Include a unique ID to disambiguate orders placed at the same instant."
+      },
+      {
+        "name": "Idempotency keys",
+        "priority": "Should",
+        "body": "Link a client-generated intent ID to the original payload and result. Reject reuse for a different purchase."
+      },
+      {
+        "name": "Timeouts",
+        "priority": "Must",
+        "body": "Give each dependency a deadline smaller than the overall caller budget. Cancel work that can no longer help."
+      },
+      {
+        "name": "Retry policy",
+        "priority": "Must",
+        "body": "Repeat only safe transient failures. Cap attempts and spread them with random delays to avoid another surge."
+      },
+      {
+        "name": "Webhook security",
+        "priority": "Must",
+        "body": "Verify signed callbacks and their freshness, then deduplicate by event identity. Return success after durable acceptance."
+      },
+      {
+        "name": "Third-party failure handling",
+        "priority": "Must",
+        "body": "If a partner stops responding, keep the order pending and reconcile later. Avoid treating an unknown outcome as a rejection."
+      },
+      {
+        "name": "Contract testing",
+        "priority": "Should",
+        "body": "Run examples that each consumer relies on against the provider. A renamed delivery field should be caught before release."
+      },
+      {
+        "name": "Integration ownership",
+        "priority": "Should",
+        "body": "Name a team for credential rotation, incident escalation and partner version changes. Test the handoff when the usual contact is absent."
+      }
+    ]
+  }
+]

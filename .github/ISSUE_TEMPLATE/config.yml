@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Security reports
+    url: https://github.com/anubhav-n-mishra/ArcH_IT/security/advisories/new
+    about: Report potential vulnerabilities privately.
+  - name: Architecture questions and ideas
+    url: https://github.com/anubhav-n-mishra/ArcH_IT/discussions
+    about: Discuss design trade-offs, feature ideas and learning paths.

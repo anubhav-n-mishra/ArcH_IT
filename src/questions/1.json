@@ -1,0 +1,362 @@
+[
+  {
+    "id": "q5",
+    "company": "Google",
+    "question": "Assign dorm rooms by student preference",
+    "url": "https://landthelab.com/questions/assign-dorm-rooms-by-student-preference",
+    "kind": "LLD",
+    "date": "2026-02-22",
+    "answer": "Represent students, ranked preferences and rooms with capacities. Decide whether fairness means lottery order or maximum total preference. For a lottery, persist a seeded order and claim the best remaining room transactionally. Replay the seed to audit ties."
+  },
+  {
+    "id": "q13",
+    "company": "Uber",
+    "question": "Cart and pricing engine for a food delivery order",
+    "url": "https://landthelab.com/questions/cart-and-pricing-engine-for-a-food-delivery-order",
+    "kind": "LLD",
+    "date": "2026-01-11",
+    "answer": "Keep Cart lines separate from a versioned PriceQuote. Apply discounts, tax and delivery rules in an explicit order using integer minor units. A restaurant change invalidates the quote. Confirm any price increase before charging."
+  },
+  {
+    "id": "q15",
+    "company": "Amazon",
+    "question": "Checkout price engine with pluggable discounts",
+    "url": "https://landthelab.com/questions/checkout-price-engine-with-pluggable-discounts",
+    "kind": "LLD",
+    "date": "2026-09-10",
+    "answer": "Give each discount policy eligibility and adjustment methods. A pricing engine sorts eligible policies by priority and enforces stacking rules. Return an immutable breakdown. Test overlapping coupons, rounding and a negative price."
+  },
+  {
+    "id": "q23",
+    "company": "Amazon",
+    "question": "Concurrent restaurant waitlist and seating",
+    "url": "https://landthelab.com/questions/concurrent-restaurant-waitlist-and-seating",
+    "kind": "LLD",
+    "date": "2026-07-07",
+    "answer": "Maintain a time-ordered waitlist and a table state machine. Under a short lock, select a fitting party and mark both offered. Expire offers by generation so an old timer cannot release a newly assigned table."
+  },
+  {
+    "id": "q38",
+    "company": "Apple",
+    "question": "Deck of cards with shuffle, draw and sort",
+    "url": "https://landthelab.com/questions/deck-of-cards-with-shuffle-draw-and-sort",
+    "kind": "LLD",
+    "date": "2026-03-01",
+    "answer": "Make Card an immutable rank and suit. A Deck owns a shuffled list and draw cursor. Swap each position with a uniformly selected remaining position. Inject randomness for tests and specify empty-deck behavior."
+  },
+  {
+    "id": "q48",
+    "company": "Amazon",
+    "question": "Design a blackjack game",
+    "url": "https://landthelab.com/questions/design-a-blackjack-game",
+    "kind": "LLD",
+    "date": "",
+    "answer": "Separate Shoe, Hand, Player, DealerPolicy and Round. Score aces as one, upgrading one to eleven when possible. Accept actions only on the current turn and settle each round once. Test a soft seventeen and a split."
+  },
+  {
+    "id": "q55",
+    "company": "Amazon",
+    "question": "Design a chess game",
+    "url": "https://landthelab.com/questions/design-a-chess-game",
+    "kind": "LLD",
+    "date": "",
+    "answer": "Keep board state in a Position and moves in a history. Generate candidate moves using piece rules, then reject moves that leave the moving king in check. Preserve castling rights and en passant state for undo."
+  },
+  {
+    "id": "q60",
+    "company": "Amazon",
+    "question": "Design a coffee maker",
+    "url": "https://landthelab.com/questions/design-a-coffee-maker",
+    "kind": "LLD",
+    "date": "",
+    "answer": "Model recipes as quantities and wrap hardware operations behind interfaces. Reserve ingredients before brewing. Move between idle, brewing, dispensing and fault states. Test insufficient water and a fault after ingredients are consumed."
+  },
+  {
+    "id": "q107",
+    "company": "Amazon",
+    "question": "Design a food delivery system (object-oriented)",
+    "url": "https://landthelab.com/questions/design-a-food-delivery-system-object-oriented",
+    "kind": "LLD",
+    "date": "",
+    "answer": "Give Restaurant ownership of its menu and Order a frozen price snapshot. Separate courier assignment from order transitions. Only an accepted order enters preparation. Deduplicate delivery events and reject backward transitions."
+  },
+  {
+    "id": "q117",
+    "company": "Apple",
+    "question": "Design a hotel booking system (object-oriented)",
+    "url": "https://landthelab.com/questions/design-a-hotel-booking-system-object-oriented",
+    "kind": "LLD",
+    "date": "2026-06-30",
+    "answer": "Distinguish room category from physical room. Check each night in a half-open stay interval and reserve them together in one transaction. Use expiring holds before payment. Test checkout and arrival on the same day."
+  },
+  {
+    "id": "q126",
+    "company": "Amazon",
+    "question": "Design a library management system",
+    "url": "https://landthelab.com/questions/design-a-library-management-system",
+    "kind": "LLD",
+    "date": "2026-06-14",
+    "answer": "Separate a book title from physical copies. Each Loan references a copy, borrower and due date. Allow only one open loan per copy. On return, serve the earliest eligible hold. Inject a clock for fee tests."
+  },
+  {
+    "id": "q127",
+    "company": "Snowflake",
+    "question": "Design a logging library with pluggable sinks: event table, cloud storage, stdout",
+    "url": "https://landthelab.com/questions/design-a-logging-library-with-pluggable-sinks-event-table-cloud-storage-stdout",
+    "kind": "LLD",
+    "date": "2026-11-12",
+    "answer": "Create immutable events, a formatter interface and independent sink adapters. Bound each sink queue and set overload policy by severity. A slow cloud sink should leave console output responsive. Flush with a deadline on shutdown."
+  },
+  {
+    "id": "q149",
+    "company": "Uber",
+    "question": "Design a parking lot",
+    "url": "https://landthelab.com/questions/design-a-parking-lot",
+    "kind": "LLD",
+    "date": "2026-10-06",
+    "answer": "Give each spot a type and current ticket. Select an eligible space by policy, then claim it atomically. Calculate the fee from entry and exit times. Repeated exit calls return the same receipt."
+  },
+  {
+    "id": "q161",
+    "company": "Amazon",
+    "question": "Design a pizza price calculator",
+    "url": "https://landthelab.com/questions/design-a-pizza-price-calculator",
+    "kind": "LLD",
+    "date": "2026-11-18",
+    "answer": "Represent size and crust as base choices, toppings as quantities and discounts as rules. Use a versioned menu and integer minor units. Test half portions, repeated ingredients, incompatible options and rounding."
+  },
+  {
+    "id": "q164",
+    "company": "Google",
+    "question": "Design a poker game",
+    "url": "https://landthelab.com/questions/design-a-poker-game",
+    "kind": "LLD",
+    "date": "2026-01-06",
+    "answer": "A table coordinator owns seats, deck, board and betting rounds. Track player commitments and split side pots at each distinct threshold. Rank only eligible hands. Assert conservation of chips after every payout."
+  },
+  {
+    "id": "q199",
+    "company": "Amazon",
+    "question": "Design a shopping cart (object-oriented)",
+    "url": "https://landthelab.com/questions/design-a-shopping-cart-object-oriented",
+    "kind": "LLD",
+    "date": "2026-09-05",
+    "answer": "Index lines by variant and options. Validate positive quantities and version the cart for concurrent edits. At checkout, reserve stock separately, confirm changed prices and turn an immutable snapshot into one order."
+  },
+  {
+    "id": "q206",
+    "company": "Amazon",
+    "question": "Design a snake game",
+    "url": "https://landthelab.com/questions/design-a-snake-game",
+    "kind": "LLD",
+    "date": "2026-06-19",
+    "answer": "Store body positions in a deque and occupied cells in a set. Account for a vacating tail unless food is eaten. Validate collision before changing the body. Inject the food generator and test moving onto the departing tail."
+  },
+  {
+    "id": "q226",
+    "company": "Amazon",
+    "question": "Design a vending machine",
+    "url": "https://landthelab.com/questions/design-a-vending-machine",
+    "kind": "LLD",
+    "date": "",
+    "answer": "Model idle, credit, selection, dispensing and refund states. Reserve stock and calculate exact change before committing a sale. Put hardware behind an interface and reconcile a jam without dispensing twice."
+  },
+  {
+    "id": "q231",
+    "company": "Amazon",
+    "question": "Design a voting system",
+    "url": "https://landthelab.com/questions/design-a-voting-system",
+    "kind": "LLD",
+    "date": "",
+    "answer": "Use an election, eligibility policy and ballot. A unique participation entry prevents repeat submissions. Separate participation from ballot content where anonymity matters. Freeze submissions at close and verify the tally by independent recount."
+  },
+  {
+    "id": "q238",
+    "company": "Amazon",
+    "question": "Design Amazon Kindle (object-oriented)",
+    "url": "https://landthelab.com/questions/design-amazon-kindle-object-oriented",
+    "kind": "LLD",
+    "date": "2026-01-01",
+    "answer": "Split document loading, layout, rendering and reading position. Persist a content anchor and local offset so a font change can recompute page boundaries. Store offline annotations by unique ID and merge after reconnecting."
+  },
+  {
+    "id": "q240",
+    "company": "Amazon",
+    "question": "Design Amazon Locker (object-oriented)",
+    "url": "https://landthelab.com/questions/design-amazon-locker-object-oriented",
+    "kind": "LLD",
+    "date": "2026-01-02",
+    "answer": "Reserve the smallest fitting available locker with a conditional update. Tie a short-lived pickup credential to the parcel. Check state and expiry before release and reconcile door failure separately."
+  },
+  {
+    "id": "q262",
+    "company": "Amazon",
+    "question": "Design an ATM: card, PIN, balance, withdrawals and deposits",
+    "url": "https://landthelab.com/questions/design-an-atm-card-pin-balance-withdrawals-and-deposits",
+    "kind": "LLD",
+    "date": "",
+    "answer": "Use a session state machine and separate account authorization, ledger and cash hardware interfaces. Reserve funds before dispensing. Reconcile uncertain hardware results against transaction records before reversing or repeating an operation."
+  },
+  {
+    "id": "q266",
+    "company": "Waymo",
+    "question": "Design an elevator control system",
+    "url": "https://landthelab.com/questions/design-an-elevator-control-system",
+    "kind": "LLD",
+    "date": "2026-04-24",
+    "answer": "Separate hall requests from car destinations. A dispatcher scores eligible cars by direction and expected stops. Each car owns its stop queue. Model invalid transitions explicitly and leave physical safety to an independent certified controller."
+  },
+  {
+    "id": "q367",
+    "company": "Amazon",
+    "question": "Design tic-tac-toe: an N-by-N game with win detection",
+    "url": "https://landthelab.com/questions/design-tic-tac-toe-an-n-by-n-game-with-win-detection",
+    "kind": "LLD",
+    "date": "",
+    "answer": "Reject occupied positions using a board. Maintain signed row, column and diagonal counters. Only update affected counters. An absolute count of N wins a complete line. End on a win or a full board."
+  },
+  {
+    "id": "q383",
+    "company": "Amazon",
+    "question": "Extensible cinema ticket pricing engine",
+    "url": "https://landthelab.com/questions/extensible-cinema-ticket-pricing-engine",
+    "kind": "LLD",
+    "date": "2026-05-01",
+    "answer": "Start with show and seat category. Apply time bands, memberships and promotions through composable policies. Freeze versions with the quote. Test cinema-local midnight boundaries and refunds against the original amount."
+  },
+  {
+    "id": "q384",
+    "company": "Amazon",
+    "question": "Extensible employee cost calculator",
+    "url": "https://landthelab.com/questions/extensible-employee-cost-calculator",
+    "kind": "LLD",
+    "date": "2026-02-02",
+    "answer": "Use a cost interface with salary, benefit and contractor implementations. Normalize periods and currencies before summing. Separate recurring and one-time expenses. Test mid-month starts and shared reporting relationships for double counting."
+  },
+  {
+    "id": "q401",
+    "company": "Amazon",
+    "question": "In-memory pub/sub with priorities",
+    "url": "https://landthelab.com/questions/in-memory-pub-sub-with-priorities",
+    "kind": "LLD",
+    "date": "2026-04-10",
+    "answer": "Give each subscriber a bounded priority queue. Use sequence numbers for ties and age waiting jobs to avoid starvation. Snapshot subscribers under a lock and run callbacks outside it so unsubscribe cannot deadlock."
+  },
+  {
+    "id": "q425",
+    "company": "Stripe",
+    "question": "Model a business identity verification (KYC) workflow",
+    "url": "https://landthelab.com/questions/model-a-business-identity-verification-kyc-workflow",
+    "kind": "LLD",
+    "date": "2026-03-27",
+    "answer": "Version evidence and model pending, review and decision states. Route checks through provider adapters. Reject stale callbacks, record reviewer identity and restrict evidence access. An appeal creates a fresh review."
+  },
+  {
+    "id": "q432",
+    "company": "OpenAI",
+    "question": "Notification service with several bots per channel",
+    "url": "https://landthelab.com/questions/notification-service-with-several-bots-per-channel",
+    "kind": "LLD",
+    "date": "2026-10-05",
+    "answer": "Register bots by channel and capability. Expand each intent into jobs keyed by recipient, channel and bot. Apply individual quotas. Reconcile an ambiguous send before attempting a different provider."
+  },
+  {
+    "id": "q434",
+    "company": "Microsoft",
+    "question": "Online shopping system: order states, inventory and payment, then scale it",
+    "url": "https://landthelab.com/questions/online-shopping-system-order-states-inventory-and-payment-then-scale-it",
+    "kind": "LLD",
+    "date": "2026-11-03",
+    "answer": "Coordinate inventory holds and a payment intent through explicit order transitions. Persist outbox events with state changes. Scale reads with projections. Prevent a late authorization from reviving a canceled order."
+  },
+  {
+    "id": "q464",
+    "company": "Databricks",
+    "question": "Thread-safe key-value store with atomic batch writes",
+    "url": "https://landthelab.com/questions/thread-safe-key-value-store-with-atomic-batch-writes",
+    "kind": "LLD",
+    "date": "2026-07-29",
+    "answer": "Acquire locks in a consistent order and validate all operations before mutation. Publish the batch under one atomic snapshot version. Require readers to use a single version. Test conflicting batches and interrupted validation."
+  },
+  {
+    "id": "q465",
+    "company": "Amazon",
+    "question": "Ticket reservations with 10-minute holds and a per-user cap",
+    "url": "https://landthelab.com/questions/ticket-reservations-with-10-minute-holds-and-a-per-user-cap",
+    "kind": "LLD",
+    "date": "2026-11-11",
+    "answer": "Track active holds per customer alongside seat availability in one transaction. Check expiry on each action using the authoritative clock. Background cleanup includes the hold ID to protect later owners."
+  },
+  {
+    "id": "q470",
+    "company": "CoreWeave",
+    "question": "Tree class with depth-first and breadth-first operations",
+    "url": "https://landthelab.com/questions/tree-class-with-depth-first-and-breadth-first-operations",
+    "kind": "LLD",
+    "date": "2026-07-02",
+    "answer": "Keep node values and child references separate from traversal. Use a queue for breadth-first and a stack for depth-first visits. Specify whether cycles are legal and test shared descendants with a visited set."
+  },
+  {
+    "id": "q25",
+    "company": "Microsoft",
+    "question": "Count errors in a log stream with a moving average",
+    "url": "https://landthelab.com/questions/count-errors-in-a-log-stream-with-a-moving-average",
+    "kind": "HLD",
+    "date": "2025-12-17",
+    "answer": "Bucket errors by service and time. Maintain a running sum over a ring of buckets, subtracting expired values before reuse. For error rates, divide total errors by total requests. Define a late-event policy."
+  },
+  {
+    "id": "q26",
+    "company": "Apple",
+    "question": "Count keywords across a fleet's logs",
+    "url": "https://landthelab.com/questions/count-keywords-across-a-fleet-s-logs",
+    "kind": "HLD",
+    "date": "2026-08-28",
+    "answer": "Split logs by host and time. Count normalized terms locally before grouping partial sums by keyword. Deduplicate retried input chunks. Split extremely frequent keywords across reducers before merging totals."
+  },
+  {
+    "id": "q29",
+    "company": "Apple",
+    "question": "Cut read latency in an existing relational database design",
+    "url": "https://landthelab.com/questions/cut-read-latency-in-an-existing-relational-database-design",
+    "kind": "HLD",
+    "date": "2026-09-21",
+    "answer": "Find the query contributing most to tail latency. Inspect plan, locks and I/O. Align an index with equality filters and sort keys, remove repeated round trips and measure write overhead. Consider replicas only if freshness permits."
+  },
+  {
+    "id": "q30",
+    "company": "Meta",
+    "question": "Data model for feed posts and shares",
+    "url": "https://landthelab.com/questions/data-model-for-feed-posts-and-shares",
+    "kind": "HLD",
+    "date": "2025-12-01",
+    "answer": "Store posts once with visibility and timestamp. Shares reference the original plus a sharing user and commentary. Index by author and time. Recheck original visibility when reading, including cached copies."
+  },
+  {
+    "id": "q32",
+    "company": "Anthropic",
+    "question": "Data platform with ingestion and governed access",
+    "url": "https://landthelab.com/questions/data-platform-with-ingestion-and-governed-access",
+    "kind": "HLD",
+    "date": "2026-09-07",
+    "answer": "Land immutable batches with a schema and owner. Validate into curated tables and expose through policy-aware queries. Track lineage and check permissions at export time. Quarantine invalid batches without blocking unrelated data."
+  },
+  {
+    "id": "q36",
+    "company": "Microsoft",
+    "question": "Debug performance problems in a distributed system",
+    "url": "https://landthelab.com/questions/debug-performance-problems-in-a-distributed-system",
+    "kind": "HLD",
+    "date": "2025-12-17",
+    "answer": "Compare healthy and affected traces. Separate queueing from execution and correlate changes with deployments or shared dependency limits. Reproduce the bottleneck, change one variable and verify both tail latency and error rate."
+  },
+  {
+    "id": "q49",
+    "company": "Databricks",
+    "question": "Design a book price aggregator",
+    "url": "https://landthelab.com/questions/design-a-book-price-aggregator",
+    "kind": "HLD",
+    "date": "2026-09-11",
+    "answer": "Normalize offers by edition, condition, currency and delivered price. Poll within quotas or accept partner updates. Rank fresh offers and label stale observations during outages. Recheck a quote before purchase."
+  }
+]

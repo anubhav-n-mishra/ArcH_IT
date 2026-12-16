@@ -1,3 +1,4 @@
+import { CopyPrompt, Terms } from './Reader'
 import { useState } from 'react'
 import {
   Check,
@@ -60,7 +61,10 @@ export function Simulation({ id }: { id: string }) {
         </button>
       </div>
       <h2>{lab.title}</h2>
-      <p>{lab.goal}</p>
+      <p>
+        <Terms>{lab.goal}</Terms>
+      </p>
+      <CopyPrompt title={lab.title} context={lab.goal} />
       <div key={trial} className={'flow ' + (ran ? 'running' : '')}>
         {lab.flow.map((name, i) => (
           <div key={name}>

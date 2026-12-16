@@ -1,3 +1,12 @@
+import { topics, questions } from './catalog'
+const matrixCards = topics.map((t) => ({
+  id: t.id,
+  unit: -2,
+  question: 'Explain ' + t.name + ' with one concrete example.',
+  answer: t.body,
+  why: t.domain.exercise,
+}))
+const deck = [...lessons, ...matrixCards]
 import { useEffect, useState } from 'react'
 import {
   ArrowRight,
@@ -28,7 +37,7 @@ export function Flashcards() {
     const timer = setInterval(() => setNow(Date.now()), 15000)
     return () => clearInterval(timer)
   }, [])
-  const list = lessons.filter((l) => unit === '-1' || unit === String(l.unit))
+  const list = deck.filter((l) => unit === '-1' || unit === String(l.unit))
   const due = list.filter((l) => p.cards[l.id]?.due <= now)
   const queue = [...due, ...list.filter((l) => !p.cards[l.id])]
   const [reviewOnly, toggle] = useState(false)
@@ -72,7 +81,8 @@ export function Flashcards() {
             reset()
           }}
         >
-          <option value="-1">All modules</option>
+          <option value="-1">All lessons & matrix</option>
+          <option value="-2">Universal 46</option>
           {chapters.map((c, i) => (
             <option value={i} key={i}>
               {c.title}
@@ -104,7 +114,11 @@ export function Flashcards() {
         <>
           <button className="panel card" onClick={() => flip(!show)}>
             <span className="eyebrow">
-              {show ? 'Answer' : chapters[l.unit].title}
+              {show
+                ? 'Answer'
+                : l.unit === -2
+                  ? 'Universal 46'
+                  : chapters[l.unit].title}
             </span>
             <strong>{show ? l.answer : l.question}</strong>
             {show && <span>{l.why}</span>}
@@ -114,8 +128,11 @@ export function Flashcards() {
             </small>
           </button>
           <div className="flex between filters">
-            <a className="text-link" href={link(l.id)}>
-              <BookOpen size={16} /> View lesson
+            <a
+              className="text-link"
+              href={l.unit === -2 ? '#/matrix/' + l.id : link(l.id)}
+            >
+              <BookOpen size={16} /> View topic
             </a>
             {show ? (
               <div className="flex">
@@ -157,6 +174,21 @@ export function Notebook() {
   const p = useProgress()
   const [tab, choose] = useState(0)
   const [q, search] = useState('')
+  const practice = Object.entries(p.practice)
+    .map(([id, body]) => {
+      const topic = topics.find((t) => t.id === id),
+        question = questions.find((q) => q.id === id)
+      return {
+        body,
+        name: topic?.name || question?.question || id,
+        url: (topic ? '#/matrix/' : '#/interviews/') + id,
+      }
+    })
+    .filter(
+      (r) =>
+        r.body &&
+        (r.name + ' ' + r.body).toLowerCase().includes(q.toLowerCase()),
+    )
   const items = lessons.filter(
     (l) =>
       (tab ? p.saved.includes(l.id) : p.notes[l.id] !== undefined) &&
@@ -178,8 +210,11 @@ export function Notebook() {
           <button aria-pressed={!tab} onClick={() => choose(0)}>
             Notes
           </button>
-          <button aria-pressed={!!tab} onClick={() => choose(1)}>
+          <button aria-pressed={tab === 1} onClick={() => choose(1)}>
             Bookmarks
+          </button>
+          <button aria-pressed={tab === 2} onClick={() => choose(2)}>
+            Practice
           </button>
         </div>
         <input
@@ -190,19 +225,34 @@ export function Notebook() {
           onChange={(e) => search(e.target.value)}
         />
       </div>
-      {items.map((l) => (
-        <div className="panel block" key={l.id}>
-          <div className="flex between">
-            <a className="text-link" href={link(l.id)}>
-              {l.title}
-              <ChevronRight size={16} />
-            </a>
-            <BookmarkBtn id={l.id} />
+      {tab === 2 ? (
+        practice.length ? (
+          practice.map((r) => (
+            <div key={r.url} className="panel sheet">
+              <a className="text-link" href={r.url}>
+                {r.name} →
+              </a>
+              <p style={{ whiteSpace: 'pre-wrap' }}>{r.body}</p>
+            </div>
+          ))
+        ) : (
+          <p>Your matrix and interview answers will appear here.</p>
+        )
+      ) : (
+        items.map((l) => (
+          <div className="panel block" key={l.id}>
+            <div className="flex between">
+              <a className="text-link" href={link(l.id)}>
+                {l.title}
+                <ChevronRight size={16} />
+              </a>
+              <BookmarkBtn id={l.id} />
+            </div>
+            {!tab && <Note l={l} />}
           </div>
-          {!tab && <Note l={l} />}
-        </div>
-      ))}
-      {!items.length && (
+        ))
+      )}
+      {!items.length && tab !== 2 && (
         <div className="panel empty">
           <Bookmark size={30} />
           <h2>
@@ -233,7 +283,7 @@ function backup(p: Progress) {
   )
   const a = document.createElement('a')
   a.href = url
-  a.download = 'stacktrail-progress.json'
+  a.download = 'arch-it-progress.json'
   a.click()
   setTimeout(() => URL.revokeObjectURL(url), 5000)
 }
@@ -250,12 +300,10 @@ export function Profile({
     try {
       const v = validate(JSON.parse(await file.text()))
       if (
-        [
-          ...v.done,
-          ...v.saved,
-          ...Object.keys(v.notes),
-          ...Object.keys(v.cards),
-        ].some((id) => !byId(id)) ||
+        [...v.done, ...v.saved, ...Object.keys(v.notes)].some(
+          (id) => !byId(id),
+        ) ||
+        Object.keys(v.cards).some((id) => !deck.some((c) => c.id === id)) ||
         v.labWins.some((id) => !labData.some((l) => l.id === id)) ||
         Object.keys(v.boards).some((id) => !Object.hasOwn(layouts, id))
       )
@@ -269,7 +317,7 @@ export function Profile({
         set('Backup imported.')
       }
     } catch {
-      set('Could not read this backup. Choose a StackTrail JSON export.')
+      set('Could not read this backup. Choose a ArcH IT JSON export.')
     }
   }
   return (
@@ -289,7 +337,7 @@ export function Profile({
           {p.saved.length} bookmarks
         </p>
         <a href="#/flashcards" className="text-link">
-          {lessons.filter((l) => p.cards[l.id]?.due <= Date.now()).length} cards
+          {deck.filter((l) => p.cards[l.id]?.due <= Date.now()).length} cards
           due <ArrowRight size={16} />
         </a>
       </section>
@@ -311,7 +359,7 @@ export function Profile({
         </p>
         {install ? (
           <button className="secondary" onClick={install}>
-            Install StackTrail
+            Install ArcH IT
           </button>
         ) : (
           <p>

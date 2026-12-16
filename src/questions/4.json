@@ -1,0 +1,272 @@
+[
+  {
+    "id": "q186",
+    "company": "Amazon",
+    "question": "Design a refund processing workflow",
+    "url": "https://landthelab.com/questions/design-a-refund-processing-workflow",
+    "kind": "HLD",
+    "date": "2026-11-21",
+    "answer": "Reserve the refundable balance against the original payment. Submit a single processor request with a stable key. Reconcile webhooks and settlements before closing the refund. Prevent concurrent partial refunds from exceeding the captured amount."
+  },
+  {
+    "id": "q188",
+    "company": "Google",
+    "question": "Design a replay system for publish-subscribe",
+    "url": "https://landthelab.com/questions/design-a-replay-system-for-publish-subscribe",
+    "kind": "HLD",
+    "date": "2026-03-06",
+    "answer": "Retain a partitioned event log and create a replay cursor separate from live consumers. Mark replayed work so external effects can be suppressed or deduplicated. Throttle replay below production headroom and compare resulting projections."
+  },
+  {
+    "id": "q191",
+    "company": "OpenAI",
+    "question": "Design a sandboxed cloud IDE",
+    "url": "https://landthelab.com/questions/design-a-sandboxed-cloud-ide",
+    "kind": "HLD",
+    "date": "2026-10-16",
+    "answer": "Give each workspace a disposable compute environment and persistent project storage. Authorize each connection and use strict resource quotas and controlled network access. Checkpoint active edits before idle suspension. Separate control-plane credentials from user workloads."
+  },
+  {
+    "id": "q198",
+    "company": "Waymo",
+    "question": "Design a shared-ride matching service",
+    "url": "https://landthelab.com/questions/design-a-shared-ride-matching-service",
+    "kind": "HLD",
+    "date": "2026-08-06",
+    "answer": "Use spatial buckets to find candidate pickups. For each active route, test insertions against capacity, detour and arrival constraints. Atomically claim seats under a route version. Recalculate after stale offers or rider cancellation."
+  },
+  {
+    "id": "q203",
+    "company": "Databricks",
+    "question": "Design a single-node in-memory cache with a write-ahead log",
+    "url": "https://landthelab.com/questions/design-a-single-node-in-memory-cache-with-a-write-ahead-log",
+    "kind": "HLD",
+    "date": "2026-09-11",
+    "answer": "Put a durable log before publishing mutations in memory. Periodically persist a snapshot at a known sequence, then trim older segments. Reapply later records after restart and honor absolute expiration times during recovery."
+  },
+  {
+    "id": "q204",
+    "company": "Google",
+    "question": "Design a Slack-like chat system",
+    "url": "https://landthelab.com/questions/design-a-slack-like-chat-system",
+    "kind": "HLD",
+    "date": "",
+    "answer": "Route authenticated sockets to gateways. Sequence messages by channel and persist them before broadcasting. Cache recent history and fetch gaps by cursor. Use membership versions to prevent removed users receiving buffered updates."
+  },
+  {
+    "id": "q210",
+    "company": "Google",
+    "question": "Design a street-level imagery ingestion and storage system",
+    "url": "https://landthelab.com/questions/design-a-street-level-imagery-ingestion-and-storage-system",
+    "kind": "HLD",
+    "date": "2026-01-22",
+    "answer": "Upload geotagged segments in parts, validate them, then redact sensitive regions before publication. Generate multiple zoom levels and index by map cell and capture date. Version tiles to refresh caches without corrupting old views."
+  },
+  {
+    "id": "q212",
+    "company": "Tesla",
+    "question": "Design a Supercharger backend: billing, stall telemetry and finding a free charger",
+    "url": "https://landthelab.com/questions/design-a-supercharger-backend-billing-stall-telemetry-and-finding-a-free-charger",
+    "kind": "HLD",
+    "date": "2026-09-17",
+    "answer": "Collect signed station readings with session IDs and monotonic meter values. Derive charges from validated deltas and a versioned tariff. Show freshness on nearby availability. Reconcile late offline batches before final billing."
+  },
+  {
+    "id": "q219",
+    "company": "Nvidia",
+    "question": "Design a text-to-SQL chatbot with access control",
+    "url": "https://landthelab.com/questions/design-a-text-to-sql-chatbot-with-access-control",
+    "kind": "HLD",
+    "date": "2026-07-03",
+    "answer": "Expose governed read-only views, pass a limited schema to the model and validate the resulting query independently. Enforce row permissions and compute limits at execution. Cite the result snapshot and explain rejected requests."
+  },
+  {
+    "id": "q220",
+    "company": "Scale AI",
+    "question": "Design a ticket booking system",
+    "url": "https://landthelab.com/questions/design-a-ticket-booking-system",
+    "kind": "HLD",
+    "date": "2026-10-05",
+    "answer": "Cache seat maps for browsing and funnel buyers through an admission queue. Claim a short authoritative hold atomically. Confirm only the current hold after payment. Reconcile late success and release abandoned reservations."
+  },
+  {
+    "id": "q221",
+    "company": "Microsoft",
+    "question": "Design a to-do list service: CRUD, auth, rate limits, caching, versioning",
+    "url": "https://landthelab.com/questions/design-a-to-do-list-service-crud-auth-rate-limits-caching-versioning",
+    "kind": "HLD",
+    "date": "2026-06-11",
+    "answer": "Use owner-scoped tasks and versioned updates. Return a conflict when simultaneous edits share a base version. Paginate by stable order, invalidate user-scoped caches on writes and rate limit bulk changes separately."
+  },
+  {
+    "id": "q223",
+    "company": "Google",
+    "question": "Design a top-K popular items system",
+    "url": "https://landthelab.com/questions/design-a-top-k-popular-items-system",
+    "kind": "HLD",
+    "date": "2025-12-15",
+    "answer": "Aggregate item counts in time buckets per shard. Partition by item so all its partial totals meet before ranking. Merge shard top lists using a bounded heap. Use sketches only when approximation is acceptable."
+  },
+  {
+    "id": "q227",
+    "company": "Google",
+    "question": "Design a video generation service on a scarce GPU pool",
+    "url": "https://landthelab.com/questions/design-a-video-generation-service-on-a-scarce-gpu-pool",
+    "kind": "HLD",
+    "date": "2026-06-14",
+    "answer": "Estimate compute from duration and resolution. Place asynchronous jobs into fair queues, batch compatible requests and checkpoint intermediate results. Persist artifacts in object storage. Report queue estimates and release capacity on cancellation."
+  },
+  {
+    "id": "q233",
+    "company": "Stripe",
+    "question": "Design a webhook delivery system",
+    "url": "https://landthelab.com/questions/design-a-webhook-delivery-system",
+    "kind": "HLD",
+    "date": "2025-12-22",
+    "answer": "Persist subscriptions and delivery records separately from business changes. Sign payloads, deliver through isolated queues with bounded retries and allow manual replay. Give subscribers immutable event IDs and document ordering guarantees."
+  },
+  {
+    "id": "q234",
+    "company": "CoreWeave",
+    "question": "Design a website monitoring service",
+    "url": "https://landthelab.com/questions/design-a-website-monitoring-service",
+    "kind": "HLD",
+    "date": "2026-07-02",
+    "answer": "Schedule probes from independent regions, aggregate consecutive failures and verify with another location before notifying. Store latency distributions, distinguish probe failure from endpoint failure and suppress expected maintenance intervals."
+  },
+  {
+    "id": "q239",
+    "company": "Amazon",
+    "question": "Design Amazon Locker: a package pickup locker network",
+    "url": "https://landthelab.com/questions/design-amazon-locker-a-package-pickup-locker-network",
+    "kind": "HLD",
+    "date": "2026-07-04",
+    "answer": "Track locker banks and individual compartment size and health. Reserve on the server, synchronize a short-lived pickup grant to the bank and reconcile offline door events by sequence. Keep uncertain compartments unavailable until checked."
+  },
+  {
+    "id": "q241",
+    "company": "Airbnb",
+    "question": "Design an A/B testing platform",
+    "url": "https://landthelab.com/questions/design-an-a-b-testing-platform",
+    "kind": "HLD",
+    "date": "2026-04-21",
+    "answer": "Hash experiment and user to choose a stable group. Log exposure only when the feature is observed. Join outcomes over a fixed window, check sample balance and predefine stop criteria with guardrails for reliability."
+  },
+  {
+    "id": "q244",
+    "company": "Apple",
+    "question": "Design an ad click aggregation system",
+    "url": "https://landthelab.com/questions/design-an-ad-click-aggregation-system",
+    "kind": "HLD",
+    "date": "2026-01-22",
+    "answer": "Capture impression and click IDs with event time. Deduplicate before rolling up by campaign and window. Reconcile late events from retained inputs and isolate billing totals from approximate live dashboards."
+  },
+  {
+    "id": "q260",
+    "company": "Perplexity",
+    "question": "Design an answer engine with citations",
+    "url": "https://landthelab.com/questions/design-an-answer-engine-with-citations",
+    "kind": "HLD",
+    "date": "",
+    "answer": "Index versioned passages with source identity and access metadata. Retrieve and rerank candidates before generation. Associate each factual claim with supporting passages and abstain where support is weak. Measure citation accuracy separately from fluency."
+  },
+  {
+    "id": "q263",
+    "company": "Snowflake",
+    "question": "Design an audit log service",
+    "url": "https://landthelab.com/questions/design-an-audit-log-service",
+    "kind": "HLD",
+    "date": "2026-06-17",
+    "answer": "Accept authenticated append-only events containing actor, time, action, target and outcome. Store immutable segments with retention controls, build a separate search index and audit access to the audit service itself."
+  },
+  {
+    "id": "q271",
+    "company": "Notion",
+    "question": "Design an event analytics platform",
+    "url": "https://landthelab.com/questions/design-an-event-analytics-platform",
+    "kind": "HLD",
+    "date": "2026-04-10",
+    "answer": "Collect versioned events with an anonymous or scoped identity, event ID and timestamp. Land raw data durably, deduplicate and compute session funnels in a warehouse. Test late arrival and track schema breakage."
+  },
+  {
+    "id": "q274",
+    "company": "OpenAI",
+    "question": "Design an image sharing service that stores each file once",
+    "url": "https://landthelab.com/questions/design-an-image-sharing-service-that-stores-each-file-once",
+    "kind": "HLD",
+    "date": "2026-10-22",
+    "answer": "Calculate a content digest in a trusted upload path and store one immutable object per permitted deduplication scope. Keep independent ownership records. Reclaim bytes only after all references and retention obligations expire."
+  },
+  {
+    "id": "q279",
+    "company": "Amazon",
+    "question": "Design an inventory system with reservations",
+    "url": "https://landthelab.com/questions/design-an-inventory-system-with-reservations",
+    "kind": "HLD",
+    "date": "2026-11-10",
+    "answer": "Maintain on-hand quantity and active reservations by warehouse. Claim stock with a conditional transaction, issue a hold ID and expire it using an owner check. Confirm shipment exactly once and reconcile physical inventory."
+  },
+  {
+    "id": "q290",
+    "company": "Google",
+    "question": "Design an offline-first client that syncs edits across devices",
+    "url": "https://landthelab.com/questions/design-an-offline-first-client-that-syncs-edits-across-devices",
+    "kind": "HLD",
+    "date": "2026-09-07",
+    "answer": "Store local changes in an operation log before updating the UI. Push stable operation IDs and pull remote changes after a cursor. Merge independent edits, surface ambiguous conflicts and keep deletion markers until old clients can resync."
+  },
+  {
+    "id": "q292",
+    "company": "Meta",
+    "question": "Design an online auction with live bidding",
+    "url": "https://landthelab.com/questions/design-an-online-auction-with-live-bidding",
+    "kind": "HLD",
+    "date": "2026-02-25",
+    "answer": "Serialize bids per auction with an authoritative deadline and increasing accepted amount. Persist before notifying watchers. Deduplicate retries, define tie order at the server and broadcast a final close event with the winning bid."
+  },
+  {
+    "id": "q303",
+    "company": "Google",
+    "question": "Design an S3-like object storage system",
+    "url": "https://landthelab.com/questions/design-an-s3-like-object-storage-system",
+    "kind": "HLD",
+    "date": "",
+    "answer": "Split objects into checksummed chunks placed across failure zones. Commit a manifest only after durability criteria hold. Provide scoped read grants and ranged downloads. Run repair and garbage collection against committed references."
+  },
+  {
+    "id": "q326",
+    "company": "Meta",
+    "question": "Design Google Docs: real-time collaborative editing",
+    "url": "https://landthelab.com/questions/design-google-docs-real-time-collaborative-editing",
+    "kind": "HLD",
+    "date": "",
+    "answer": "Give changes stable identities and merge using operational transformation or a sequence CRDT. Store periodic snapshots plus later edits. Broadcast edits through regional gateways. Test convergence under duplicates, concurrent insertion and reconnect."
+  },
+  {
+    "id": "q332",
+    "company": "Google",
+    "question": "Design LeetCode: an online judge that runs code submissions",
+    "url": "https://landthelab.com/questions/design-leetcode-an-online-judge-that-runs-code-submissions",
+    "kind": "HLD",
+    "date": "2026-05-02",
+    "answer": "Queue submissions by runtime needs and lease them to isolated workers with bounded resources. Keep hidden cases and scoring under trusted control. Store results against the current attempt and ignore late responses from expired workers."
+  },
+  {
+    "id": "q368",
+    "company": "Uber",
+    "question": "Design TinyURL: a URL shortener with fast redirects",
+    "url": "https://landthelab.com/questions/design-tinyurl-a-url-shortener-with-fast-redirects",
+    "kind": "HLD",
+    "date": "2026-08-22",
+    "answer": "Allocate short codes with a unique conditional insert. Store target, owner and expiry. Cache the redirect path and record analytics asynchronously. Use bounded cache lifetime for mutable links and propagate revocation promptly."
+  },
+  {
+    "id": "q371",
+    "company": "Amazon",
+    "question": "Design Uber: ride matching with live driver locations",
+    "url": "https://landthelab.com/questions/design-uber-ride-matching-with-live-driver-locations",
+    "kind": "HLD",
+    "date": "2026-05-22",
+    "answer": "Keep recent driver positions in spatial cells. Expand candidate rings and estimate pickup time for a short list. Offer trips with expiring reservations and atomically assign one driver per trip. Recompute when availability changes."
+  }
+]

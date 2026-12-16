@@ -1,0 +1,362 @@
+[
+  {
+    "id": "q109",
+    "company": "Microsoft",
+    "question": "Design a global one-to-one voice calling system",
+    "url": "https://landthelab.com/questions/design-a-global-one-to-one-voice-calling-system",
+    "kind": "HLD",
+    "date": "2026-09-10",
+    "answer": "Separate signaling from media. Negotiate a direct encrypted session and provide regional relays for unreachable peers. Use packet sequence numbers, a jitter buffer and adaptive bitrate. Measure connection setup and audio dropouts."
+  },
+  {
+    "id": "q110",
+    "company": "Amazon",
+    "question": "Design a globally consistent metadata service",
+    "url": "https://landthelab.com/questions/design-a-globally-consistent-metadata-service",
+    "kind": "HLD",
+    "date": "2026-01-06",
+    "answer": "Partition metadata into consensus groups. Check expected versions at the leader, commit through a majority and require fresh read barriers for strict reads. Cache immutable versions globally. Reject writes on an isolated minority."
+  },
+  {
+    "id": "q111",
+    "company": "Netflix",
+    "question": "Design a GPU scheduling platform",
+    "url": "https://landthelab.com/questions/design-a-gpu-scheduling-platform",
+    "kind": "HLD",
+    "date": "2026-09-30",
+    "answer": "Queue jobs by accelerator, topology, memory and team. Reserve multi-device jobs together. Fill temporary gaps with preemptible tasks and checkpoint before interruption. Measure queue age by team alongside overall utilization."
+  },
+  {
+    "id": "q112",
+    "company": "Apple",
+    "question": "Design a grounded voice assistant",
+    "url": "https://landthelab.com/questions/design-a-grounded-voice-assistant",
+    "kind": "HLD",
+    "date": "2026-01-25",
+    "answer": "Stream speech to transcription, retrieve authorized evidence and clarify ambiguity before action. Bind answers to evidence. Cancel playback when the user speaks. Track completion delay separately from unsupported claims."
+  },
+  {
+    "id": "q115",
+    "company": "Amazon",
+    "question": "Design a highly available load balancer",
+    "url": "https://landthelab.com/questions/design-a-highly-available-load-balancer",
+    "kind": "HLD",
+    "date": "2026-05-09",
+    "answer": "Advertise a stable endpoint across independent zones. Replicate routing configuration, probe readiness locally and drain connections before removal. Avoid shared optional health dependencies. Demonstrate spare capacity after losing one zone."
+  },
+  {
+    "id": "q116",
+    "company": "Microsoft",
+    "question": "Design a hotel booking system",
+    "url": "https://landthelab.com/questions/design-a-hotel-booking-system",
+    "kind": "HLD",
+    "date": "",
+    "answer": "Search an asynchronous availability index, then verify every night in authoritative inventory. Use expiring holds and idempotent payment. Validate ownership on late callbacks. Reconcile successful payments for expired holds separately."
+  },
+  {
+    "id": "q118",
+    "company": "Google",
+    "question": "Design a human-in-the-loop AI agent for returns and refunds",
+    "url": "https://landthelab.com/questions/design-a-human-in-the-loop-ai-agent-for-returns-and-refunds",
+    "kind": "HLD",
+    "date": "2026-10-25",
+    "answer": "Retrieve current policy and transaction details. Propose a refund amount with evidence. Enforce authorization independently and bind human approval to exact inputs. Recheck eligibility immediately before execution and record the outcome."
+  },
+  {
+    "id": "q119",
+    "company": "Microsoft",
+    "question": "Design a job scheduler for ETL pipelines",
+    "url": "https://landthelab.com/questions/design-a-job-scheduler-for-etl-pipelines",
+    "kind": "HLD",
+    "date": "2026-02-11",
+    "answer": "Version pipelines and partition-specific steps. Publish validated outputs with unique run keys. Isolate backfills from current data and rerun downstream partitions only after corrected upstream data becomes visible."
+  },
+  {
+    "id": "q121",
+    "company": "Amazon",
+    "question": "Design a Kafka-based file watcher for millions of files",
+    "url": "https://landthelab.com/questions/design-a-kafka-based-file-watcher-for-millions-of-files",
+    "kind": "HLD",
+    "date": "2026-09-20",
+    "answer": "Combine incremental notifications with periodic reconciliation. Publish file versions keyed by file identity. Checkpoint after application and deduplicate records. Retain tombstones through the longest supported reconciliation interval."
+  },
+  {
+    "id": "q122",
+    "company": "Databricks",
+    "question": "Design a Kafka-like distributed message queue",
+    "url": "https://landthelab.com/questions/design-a-kafka-like-distributed-message-queue",
+    "kind": "HLD",
+    "date": "",
+    "answer": "Divide topics into append-only partitions, replicating leader segments before acknowledgment. Track offsets per group and rebalance through generations. Keep retention independent of reads. Demonstrate replay after a leader change."
+  },
+  {
+    "id": "q124",
+    "company": "Microsoft",
+    "question": "Design a lab machine fleet monitor with remote reboot",
+    "url": "https://landthelab.com/questions/design-a-lab-machine-fleet-monitor-with-remote-reboot",
+    "kind": "HLD",
+    "date": "2026-09-30",
+    "answer": "Collect authenticated machine health. Distinguish stale telemetry from confirmed failure. Drain workloads before approved maintenance, bound concurrent disruptions, log every action and verify recovery before admitting new assignments."
+  },
+  {
+    "id": "q125",
+    "company": "Meta",
+    "question": "Design a large-scale recommendation system end to end",
+    "url": "https://landthelab.com/questions/design-a-large-scale-recommendation-system-end-to-end",
+    "kind": "AI",
+    "date": "2026-07-07",
+    "answer": "Retrieve inexpensive candidate sets and join fresh features. Rank a small union and apply diversity and eligibility rules. Keep a fallback for missing features. Evaluate long-term satisfaction alongside clicks and serving cost."
+  },
+  {
+    "id": "q128",
+    "company": "Microsoft",
+    "question": "Design a low-latency product price update API",
+    "url": "https://landthelab.com/questions/design-a-low-latency-product-price-update-api",
+    "kind": "HLD",
+    "date": "2026-04-24",
+    "answer": "Check currency and version before committing a price with an outbox event. Ignore stale cache updates. Allow an editor to request a minimum version. Recheck prices at purchase against authoritative data."
+  },
+  {
+    "id": "q132",
+    "company": "Stripe",
+    "question": "Design a metrics monitoring system",
+    "url": "https://landthelab.com/questions/design-a-metrics-monitoring-system",
+    "kind": "HLD",
+    "date": "2026-10-02",
+    "answer": "Batch samples into a durable stream, shard by series and compact older windows. Reserve resources for alert evaluation independently of dashboards. Bound label cardinality and distinguish missing data from zero."
+  },
+  {
+    "id": "q137",
+    "company": "Amazon",
+    "question": "Design a multi-provider financial dashboard",
+    "url": "https://landthelab.com/questions/design-a-multi-provider-financial-dashboard",
+    "kind": "HLD",
+    "date": "2026-02-02",
+    "answer": "Fetch through scoped provider adapters. Normalize currency, source identity and observation time. Show independent freshness per provider and reconcile duplicated transactions before aggregating. Label incomplete totals during partial failure."
+  },
+  {
+    "id": "q138",
+    "company": "Amazon",
+    "question": "Design a multi-tenant data ingestion and processing platform",
+    "url": "https://landthelab.com/questions/design-a-multi-tenant-data-ingestion-and-processing-platform",
+    "kind": "HLD",
+    "date": "2026-01-06",
+    "answer": "Check tenant, schema and quota on entry. Split streams by tenant and distribution key. Use weighted worker pools, independent checkpoints and dead letters. Apply tenant authorization to results, replay and caches."
+  },
+  {
+    "id": "q140",
+    "company": "Apple",
+    "question": "Design a multimodal RAG assistant",
+    "url": "https://landthelab.com/questions/design-a-multimodal-rag-assistant",
+    "kind": "HLD",
+    "date": "2025-12-15",
+    "answer": "Extract text and image regions with page coordinates. Retrieve authorized candidates across keyword and vector indexes. Rerank regions and include source crops in citations. Evaluate table interpretation separately from textual relevance."
+  },
+  {
+    "id": "q142",
+    "company": "Meta",
+    "question": "Design a nearby places recommendation system",
+    "url": "https://landthelab.com/questions/design-a-nearby-places-recommendation-system",
+    "kind": "AI",
+    "date": "2026-03-17",
+    "answer": "Retrieve candidates from neighboring spatial cells. Filter by exact distance and opening hours, then rank by preferences and travel distance. Cache coarse cells and restrict retention of precise location. Use popularity for cold starts."
+  },
+  {
+    "id": "q145",
+    "company": "Google",
+    "question": "Design a news feed",
+    "url": "https://landthelab.com/questions/design-a-news-feed",
+    "kind": "HLD",
+    "date": "",
+    "answer": "Store posts once, precompute inbox IDs for ordinary accounts and merge prolific authors on read. Rank a bounded set, hydrate authorized content and paginate by stable cursor. Recheck blocks at display time."
+  },
+  {
+    "id": "q146",
+    "company": "Meta",
+    "question": "Design a notification ranking system",
+    "url": "https://landthelab.com/questions/design-a-notification-ranking-system",
+    "kind": "AI",
+    "date": "2026-01-30",
+    "answer": "Enforce consent, urgency and quiet hours first. Rank by expected usefulness and interruption cost. Keep transactional alerts separate and limit frequency by user. Track opt-outs alongside opens."
+  },
+  {
+    "id": "q147",
+    "company": "Microsoft",
+    "question": "Design a notification system",
+    "url": "https://landthelab.com/questions/design-a-notification-system",
+    "kind": "HLD",
+    "date": "",
+    "answer": "Give each notification intent an ID. Resolve preferences and queue delivery by channel and urgency. Apply provider limits independently, record acceptance separately from delivery and deduplicate callbacks. Stop retries at expiry."
+  },
+  {
+    "id": "q148",
+    "company": "Nvidia",
+    "question": "Design a package installer with dependencies",
+    "url": "https://landthelab.com/questions/design-a-package-installer-with-dependencies",
+    "kind": "HLD",
+    "date": "2026-10-01",
+    "answer": "Resolve versions into a dependency graph and explain impossible constraints. Verify package integrity and install into staging in topological order. Switch environments atomically and retain a lockfile for rollback."
+  },
+  {
+    "id": "q150",
+    "company": "Google",
+    "question": "Design a payment fraud detection system",
+    "url": "https://landthelab.com/questions/design-a-payment-fraud-detection-system",
+    "kind": "AI",
+    "date": "2026-01-22",
+    "answer": "Calculate historical velocity features and join current transaction context under a deadline. Combine scores with explicit decision policy and review. Measure drift and false declines after labels mature. Specify a fallback for unavailable features."
+  },
+  {
+    "id": "q151",
+    "company": "Databricks",
+    "question": "Design a payment system",
+    "url": "https://landthelab.com/questions/design-a-payment-system",
+    "kind": "HLD",
+    "date": "2026-09-11",
+    "answer": "Record one payment intent per checkout. Use idempotency keys for processor calls and verify callbacks. Reconcile uncertain results with settlement data. Keep a balanced journal and issue refunds through compensating entries."
+  },
+  {
+    "id": "q152",
+    "company": "Stripe",
+    "question": "Design a payments ledger",
+    "url": "https://landthelab.com/questions/design-a-payments-ledger",
+    "kind": "HLD",
+    "date": "2026-11-08",
+    "answer": "Write balanced debit and credit entries in a transaction with a unique external ID. Validate currencies separately. Rebuild derived balances from journal history and record corrections as reversals. Compare totals with independent statements."
+  },
+  {
+    "id": "q154",
+    "company": "Meta",
+    "question": "Design a people-you-may-know friend recommendation system",
+    "url": "https://landthelab.com/questions/design-a-people-you-may-know-friend-recommendation-system",
+    "kind": "HLD",
+    "date": "2026-09-14",
+    "answer": "Gather candidates through permitted connections and contacts. Remove blocked, existing and restricted users before ranking for meaningful interactions. Limit repeated dismissals and revalidate visibility when rendering."
+  },
+  {
+    "id": "q155",
+    "company": "Amazon",
+    "question": "Design a perishable-goods inventory and location tracker",
+    "url": "https://landthelab.com/questions/design-a-perishable-goods-inventory-and-location-tracker",
+    "kind": "HLD",
+    "date": "2026-06-13",
+    "answer": "Track quantity, batch, location and expiry. Allocate earliest eligible expiry first, recording stock movements atomically. Deduplicate scanner events and exclude expired inventory even if background cleanup is delayed."
+  },
+  {
+    "id": "q157",
+    "company": "Airbnb",
+    "question": "Design a personalized search ranking system",
+    "url": "https://landthelab.com/questions/design-a-personalized-search-ranking-system",
+    "kind": "AI",
+    "date": "2026-09-04",
+    "answer": "Apply trip dates, location and capacity filters before personalization. Train with point-in-time features and rank with diversity constraints. Compare completed stays, cancellations and latency with a baseline using randomized cohorts."
+  },
+  {
+    "id": "q158",
+    "company": "Google",
+    "question": "Design a personalized weekly deals service",
+    "url": "https://landthelab.com/questions/design-a-personalized-weekly-deals-service",
+    "kind": "HLD",
+    "date": "2026-07-17",
+    "answer": "Filter an offer snapshot by consent and eligibility. Rank relevance under inventory constraints. Schedule by region and user-week identity. Recheck expiry and preferences immediately before sending to avoid stale or duplicate offers."
+  },
+  {
+    "id": "q163",
+    "company": "Amazon",
+    "question": "Design a platform to train and serve ML models",
+    "url": "https://landthelab.com/questions/design-a-platform-to-train-and-serve-ml-models",
+    "kind": "AI",
+    "date": "2026-08-02",
+    "answer": "Track datasets, code, evaluation results and model artifacts together. Validate quality in isolated jobs before promotion. Canary immutable model versions, compare online metrics and keep a working fallback for rollback."
+  },
+  {
+    "id": "q165",
+    "company": "Amazon",
+    "question": "Design a power-loss-safe bootloader for firmware updates",
+    "url": "https://landthelab.com/questions/design-a-power-loss-safe-bootloader-for-firmware-updates",
+    "kind": "HLD",
+    "date": "2026-10-31",
+    "answer": "Use separate active and pending firmware slots. Verify the inactive copy before changing the boot record atomically. Confirm only after health checks. Simulate interruption at each transition and preserve a known-good recovery image."
+  },
+  {
+    "id": "q167",
+    "company": "Meta",
+    "question": "Design a price tracking service",
+    "url": "https://landthelab.com/questions/design-a-price-tracking-service",
+    "kind": "HLD",
+    "date": "2026-03-04",
+    "answer": "Normalize price updates by product variant, store and currency. Maintain immutable observations and current projections. Detect threshold crossings and deduplicate by subscription and event. Discard older events from the current view."
+  },
+  {
+    "id": "q168",
+    "company": "Amazon",
+    "question": "Design a product image upload pipeline for sellers",
+    "url": "https://landthelab.com/questions/design-a-product-image-upload-pipeline-for-sellers",
+    "kind": "HLD",
+    "date": "2026-08-22",
+    "answer": "Issue scoped multipart upload grants into quarantine. Validate sizes and formats, process on isolated workers and publish derivatives only after checks. Serve immutable versions from a CDN and clean abandoned uploads."
+  },
+  {
+    "id": "q170",
+    "company": "Amazon",
+    "question": "Design a quota service",
+    "url": "https://landthelab.com/questions/design-a-quota-service",
+    "kind": "HLD",
+    "date": "",
+    "answer": "Key limits by tenant, resource and period. Reserve estimated usage before work and reconcile actual usage afterward. Use atomic counters or bounded regional allocations. Expire abandoned reservations and audit manual adjustments."
+  },
+  {
+    "id": "q171",
+    "company": "Microsoft",
+    "question": "Design a RAG assistant with agentic tools",
+    "url": "https://landthelab.com/questions/design-a-rag-assistant-with-agentic-tools",
+    "kind": "HLD",
+    "date": "2026-02-09",
+    "answer": "Retrieve within caller permissions. Validate model-proposed operations and arguments separately. Require explicit confirmation for consequential actions and use stable operation IDs. Return references and distinguish unavailable tools from successful calls."
+  },
+  {
+    "id": "q175",
+    "company": "Microsoft",
+    "question": "Design a read-heavy service for org chart subordinate counts",
+    "url": "https://landthelab.com/questions/design-a-read-heavy-service-for-org-chart-subordinate-counts",
+    "kind": "HLD",
+    "date": "2026-02-07",
+    "answer": "Persist parent links and materialize subtree counts. On moves, adjust old and new ancestor chains consistently and prohibit cycles. Verify counts by traversal and publish a freshness version if propagation is asynchronous."
+  },
+  {
+    "id": "q176",
+    "company": "Google",
+    "question": "Design a read-only lookup service for a billion identifiers",
+    "url": "https://landthelab.com/questions/design-a-read-only-lookup-service-for-a-billion-identifiers",
+    "kind": "HLD",
+    "date": "2026-11-14",
+    "answer": "Build an immutable sorted snapshot by key ranges. Use sparse indexes and negative filters to avoid unnecessary reads. Prewarm popular partitions and verify hashes before atomically switching the active version."
+  },
+  {
+    "id": "q180",
+    "company": "Cohere",
+    "question": "Design a real-time comment feed with optimistic updates",
+    "url": "https://landthelab.com/questions/design-a-real-time-comment-feed-with-optimistic-updates",
+    "kind": "HLD",
+    "date": "2026-09-22",
+    "answer": "Render a pending comment with a client-generated ID. Deduplicate at the server, assign a sequence and broadcast. Replace the pending copy on confirmation. Replay missing sequences on reconnect and visibly mark rejected edits."
+  },
+  {
+    "id": "q181",
+    "company": "OpenAI",
+    "question": "Design a real-time multiplayer typing race",
+    "url": "https://landthelab.com/questions/design-a-real-time-multiplayer-typing-race",
+    "kind": "HLD",
+    "date": "2026-10-14",
+    "answer": "Run one authoritative coordinator per race. Send a common start and validate progress against the passage. Use server timing, throttle spectator snapshots and define ties, late joins and reconnect behavior."
+  },
+  {
+    "id": "q183",
+    "company": "Amazon",
+    "question": "Design a real-time temperature monitoring system",
+    "url": "https://landthelab.com/questions/design-a-real-time-temperature-monitoring-system",
+    "kind": "HLD",
+    "date": "2026-01-06",
+    "answer": "Ingest readings with event time, device sequence and units. Deduplicate into time windows and alert on sustained excursions. Track missing readings separately. Retain raw inputs to investigate incorrect aggregates."
+  }
+]

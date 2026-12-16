@@ -1,4 +1,4 @@
-const NAME = 'stacktrail-__VERSION__'
+const NAME = 'arch-it-__VERSION__'
 const ASSETS = __PRECACHE_FILES__
 self.addEventListener('install', (e) =>
   e.waitUntil(
@@ -15,7 +15,10 @@ self.addEventListener('activate', (e) =>
   e.waitUntil(
     (async () => {
       for (const key of await caches.keys())
-        if (key.startsWith('stacktrail-') && key !== NAME)
+        if (
+          (key.startsWith('stacktrail-') || key.startsWith('arch-it-')) &&
+          key !== NAME
+        )
           await caches.delete(key)
       await self.clients.claim()
     })(),

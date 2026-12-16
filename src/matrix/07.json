@@ -1,0 +1,506 @@
+[
+  {
+    "num": "07",
+    "title": "Security Foundations",
+    "lesson": "13-1",
+    "exercise": "A customer exports a private invoice. Trace each trust boundary and name the evidence that would show the right person received it.",
+    "reading": [
+      [
+        "OWASP Developer Guide",
+        "https://devguide.owasp.org/"
+      ],
+      [
+        "NIST Cybersecurity Framework",
+        "https://www.nist.gov/cyberframework"
+      ]
+    ],
+    "topics": [
+      {
+        "name": "Threat modeling",
+        "priority": "Must",
+        "body": "List assets, actors and ways a normal action could go wrong. Start with an invoice sent to the wrong account."
+      },
+      {
+        "name": "Attack-surface inventory",
+        "priority": "Must",
+        "body": "Keep a register of entry points such as upload forms, partner callbacks and admin tools. Give each an owner."
+      },
+      {
+        "name": "Least privilege",
+        "priority": "Must",
+        "body": "Give an export worker only the records and operations it needs. Reading invoices never requires deleting customers."
+      },
+      {
+        "name": "Defense in depth",
+        "priority": "Must",
+        "body": "Use independent protections. Check ownership at request time and restrict access to the resulting object too."
+      },
+      {
+        "name": "Secure by design",
+        "priority": "Must",
+        "body": "Decide who may read a report before building the download flow. Make the approved path the easiest implementation."
+      },
+      {
+        "name": "Secure defaults",
+        "priority": "Must",
+        "body": "A newly created folder starts private. A deliberate action with clear scope should be necessary to share it."
+      },
+      {
+        "name": "Fail-safe behavior",
+        "priority": "Must",
+        "body": "If the access service is unavailable, hold the export until access can be verified. Explain the delay to the user."
+      },
+      {
+        "name": "Zero trust principles",
+        "priority": "Should",
+        "body": "Evaluate identity, context and permission for each protected resource even when a request comes from a familiar network."
+      },
+      {
+        "name": "Security boundaries",
+        "priority": "Must",
+        "body": "A boundary separates different levels of authority. Document which claims a backend independently verifies from a device."
+      },
+      {
+        "name": "Security architecture review",
+        "priority": "Should",
+        "body": "Review sensitive data flows, failure behavior and recovery with someone outside the implementation team before launch."
+      },
+      {
+        "name": "Security exceptions",
+        "priority": "Must",
+        "body": "Record every approved departure from policy with compensating measures, an owner and an expiry date."
+      },
+      {
+        "name": "Security logging",
+        "priority": "Must",
+        "body": "Capture actor, action, target and outcome for sensitive events. Keep credentials and document contents out of logs."
+      }
+    ]
+  },
+  {
+    "num": "08",
+    "title": "Application & Web Security",
+    "lesson": "13-5",
+    "exercise": "Review a comment form with attachments. Assign one defensive control to each boundary and specify the safe failure state.",
+    "reading": [
+      [
+        "OWASP Cheat Sheet Series",
+        "https://cheatsheetseries.owasp.org/"
+      ]
+    ],
+    "topics": [
+      {
+        "name": "Injection",
+        "priority": "Must",
+        "body": "Keep data separate from instructions. Bound query parameters let a database treat a comment as a value."
+      },
+      {
+        "name": "XSS",
+        "priority": "Must",
+        "body": "Cross-site scripting occurs when untrusted content runs as browser code. Render text safely and sanitize permitted markup."
+      },
+      {
+        "name": "CSRF",
+        "priority": "Must",
+        "body": "Cross-site request forgery involves unwanted actions using an existing session. Protect state changes with origin checks and appropriate anti-forgery controls."
+      },
+      {
+        "name": "SSRF",
+        "priority": "Must",
+        "body": "Server-side request forgery concerns unintended requests from a privileged service. Restrict outbound destinations and isolate fetch workers."
+      },
+      {
+        "name": "Path traversal",
+        "priority": "Must",
+        "body": "A file path must stay within its storage boundary. Use opaque file IDs and server-controlled path resolution."
+      },
+      {
+        "name": "Unsafe file uploads",
+        "priority": "Must",
+        "body": "Keep uploads private until they pass format and size policy. Process them in an isolated environment with limited resources."
+      },
+      {
+        "name": "Deserialization",
+        "priority": "Must",
+        "body": "Converting bytes into objects can trigger unexpected behavior. Accept a narrow data schema and reject unsupported types."
+      },
+      {
+        "name": "Authentication attacks",
+        "priority": "Must",
+        "body": "Protect sign-in with multiple factors, bounded attempts and monitored account recovery. Offer a safe route back for legitimate users."
+      },
+      {
+        "name": "Authorization flaws",
+        "priority": "Must",
+        "body": "An identified person may still lack permission. Check ownership on each resource operation and test denied cases."
+      },
+      {
+        "name": "Security headers",
+        "priority": "Should",
+        "body": "Response headers tell browsers how to handle content. Specify transport, framing and content interpretation policies centrally."
+      },
+      {
+        "name": "Content security policy",
+        "priority": "Should",
+        "body": "A browser resource policy limits permitted script sources. Roll out with reporting and check legitimate functionality before enforcement."
+      },
+      {
+        "name": "Request limits",
+        "priority": "Must",
+        "body": "Cap request size, duration and concurrent work. Reject over-budget requests early so other users retain service."
+      },
+      {
+        "name": "Dependency vulnerabilities",
+        "priority": "Must",
+        "body": "Know which component versions ship. Track maintained fixes, test compatibility and verify the repaired release reaches users."
+      }
+    ]
+  },
+  {
+    "num": "09",
+    "title": "Identity, Authentication & Authorization",
+    "lesson": "13-2",
+    "exercise": "A teacher changes departments. Which identity, group, session and document permissions must change before their next request?",
+    "reading": [
+      [
+        "OWASP Authentication Cheat Sheet",
+        "https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html"
+      ],
+      [
+        "OpenID Connect",
+        "https://openid.net/developers/how-connect-works/"
+      ]
+    ],
+    "topics": [
+      {
+        "name": "Authentication architecture",
+        "priority": "Must",
+        "body": "Separate identity verification from the application session. Establish who handles sign-in, recovery and session expiry."
+      },
+      {
+        "name": "Password security",
+        "priority": "Must",
+        "body": "Use a maintained password-hashing library with individual salts and a suitable work factor. Never store recoverable plaintext."
+      },
+      {
+        "name": "MFA",
+        "priority": "Must",
+        "body": "Multi-factor authentication combines different forms of evidence. Plan secure recovery when a registered device is lost."
+      },
+      {
+        "name": "Passkeys/WebAuthn",
+        "priority": "Should",
+        "body": "A passkey uses a site-bound key pair. The authenticator proves possession while the service keeps a public key."
+      },
+      {
+        "name": "OAuth 2.x",
+        "priority": "Must",
+        "body": "OAuth delegates limited access. A calendar client can receive permission to read events without receiving the account password."
+      },
+      {
+        "name": "OIDC",
+        "priority": "Must",
+        "body": "OpenID Connect adds identity to OAuth. Verify who issued an identity token and which client it addresses."
+      },
+      {
+        "name": "SAML",
+        "priority": "Conditional",
+        "body": "Security Assertion Markup Language lets an identity provider send signed login assertions to an enterprise application."
+      },
+      {
+        "name": "LDAP/Active Directory",
+        "priority": "Conditional",
+        "body": "A directory stores organizational identities and groups. LDAP is a protocol for working with directories such as Active Directory."
+      },
+      {
+        "name": "SCIM provisioning",
+        "priority": "Conditional",
+        "body": "SCIM synchronizes employee accounts and groups into applications. Disabling an account must also end outstanding access."
+      },
+      {
+        "name": "RBAC",
+        "priority": "Must",
+        "body": "Role-based permissions group actions into jobs. A teacher may grade assignments while a student may submit one."
+      },
+      {
+        "name": "ABAC",
+        "priority": "Conditional",
+        "body": "Attribute-based rules consider facts such as department, assignment ownership and device status when deciding access."
+      },
+      {
+        "name": "Resource-level authorization",
+        "priority": "Must",
+        "body": "Check the individual record as well as the role. A teacher should grade only an assigned class."
+      },
+      {
+        "name": "Service identities",
+        "priority": "Must",
+        "body": "Give each workload a distinct short-lived identity so permissions and audit events identify the responsible service."
+      },
+      {
+        "name": "Session management",
+        "priority": "Must",
+        "body": "Track session creation, expiry and revocation. Refresh credentials safely after privilege changes and invalidate old identifiers."
+      },
+      {
+        "name": "Break-glass access",
+        "priority": "Should",
+        "body": "Emergency access needs a tightly controlled recovery path, immediate alerts and a review of each use."
+      },
+      {
+        "name": "Access reviews",
+        "priority": "Should",
+        "body": "Compare active grants with current job duties. Remove stale memberships and retain the reviewer’s decision."
+      }
+    ]
+  },
+  {
+    "num": "10",
+    "title": "Secrets, Keys & Cryptography",
+    "lesson": "13-4",
+    "exercise": "A signing key must be replaced while older releases remain supported. Plan the transition and the recovery evidence.",
+    "reading": [
+      [
+        "OWASP Cryptographic Storage Cheat Sheet",
+        "https://cheatsheetseries.owasp.org/cheatsheets/Cryptographic_Storage_Cheat_Sheet.html"
+      ],
+      [
+        "NIST Cryptography",
+        "https://csrc.nist.gov/projects/cryptographic-standards-and-guidelines"
+      ]
+    ],
+    "topics": [
+      {
+        "name": "Secret classification",
+        "priority": "Must",
+        "body": "Group credentials by the authority they grant. A signing key needs stronger handling than a public application identifier."
+      },
+      {
+        "name": "Secret storage",
+        "priority": "Must",
+        "body": "Keep sensitive values in a managed secret store. Give a workload a reference and fetch only what it needs."
+      },
+      {
+        "name": "Secret rotation",
+        "priority": "Must",
+        "body": "Introduce a replacement, migrate consumers, verify adoption and retire the old value. Test both sides of the transition."
+      },
+      {
+        "name": "Secret revocation",
+        "priority": "Must",
+        "body": "End a credential’s authority promptly when trust is lost. Track active sessions and dependent copies during recovery."
+      },
+      {
+        "name": "Secret scanning",
+        "priority": "Must",
+        "body": "Automated checks help keep accidental credentials out of changes. If one is exposed, invalidate it at the issuer."
+      },
+      {
+        "name": "Encryption at rest",
+        "priority": "Must",
+        "body": "Protect stored bytes using managed encryption keys. A stolen disk should be unusable without authorized key access."
+      },
+      {
+        "name": "Encryption in transit",
+        "priority": "Must",
+        "body": "Authenticated transport encryption protects information crossing networks. Check the identity of the destination before sending private data."
+      },
+      {
+        "name": "Hashing",
+        "priority": "Must",
+        "body": "A digest summarizes bytes in a fixed-size value. Compare against a trusted digest to notice accidental file changes."
+      },
+      {
+        "name": "Digital signatures",
+        "priority": "Must",
+        "body": "A signer uses a private key and verifiers use its public counterpart to check origin and integrity."
+      },
+      {
+        "name": "PKI and certificates",
+        "priority": "Should",
+        "body": "Public key infrastructure links identities to public keys through certificates. Track issuer trust, renewal dates and service names."
+      },
+      {
+        "name": "Key management",
+        "priority": "Must",
+        "body": "Separate key creation, authorized use, recovery and retirement. Test restoring encrypted backups with the intended key permissions."
+      },
+      {
+        "name": "HSM/KMS",
+        "priority": "Conditional",
+        "body": "A hardware security module protects key operations. A key management service coordinates access, policy and lifecycle across applications."
+      },
+      {
+        "name": "Cryptographic agility",
+        "priority": "Should",
+        "body": "Keep algorithm choices and formats versioned. Test reading old records while writing new ones during a cryptographic migration."
+      }
+    ]
+  },
+  {
+    "num": "11",
+    "title": "Repository & Development Governance",
+    "lesson": "18-1",
+    "exercise": "A volunteer changes checkout logic. Show the path from reported issue to reviewed code and a recoverable release.",
+    "reading": [
+      [
+        "GitHub Docs",
+        "https://docs.github.com/en"
+      ],
+      [
+        "Google Engineering Review Practices",
+        "https://google.github.io/eng-practices/review/"
+      ]
+    ],
+    "topics": [
+      {
+        "name": "Branch protection",
+        "priority": "Must",
+        "body": "Require checks and independent review on important branches so a direct edit cannot silently skip normal verification."
+      },
+      {
+        "name": "Pull requests",
+        "priority": "Must",
+        "body": "A pull request groups changes with intent, tests and discussion. Keep each change small enough for careful review."
+      },
+      {
+        "name": "CODEOWNERS",
+        "priority": "Must",
+        "body": "An ownership file routes changes by path. Pair it with review rules if acceptance by an owner is required."
+      },
+      {
+        "name": "Commit/tag signing",
+        "priority": "Should",
+        "body": "Verified signatures help associate a commit or version tag with a trusted key. Review correctness separately."
+      },
+      {
+        "name": "Issue tracking",
+        "priority": "Must",
+        "body": "Capture expected and observed behavior with a reproducible example. Assign responsibility and close with verification evidence."
+      },
+      {
+        "name": "Change traceability",
+        "priority": "Must",
+        "body": "Connect the issue, review, commit, build and release so operators can identify what changed during an incident."
+      },
+      {
+        "name": "Developer account MFA",
+        "priority": "Must",
+        "body": "Require an additional factor for contributor accounts. Keep recovery options current and independently protected."
+      },
+      {
+        "name": "Repository permissions",
+        "priority": "Must",
+        "body": "Separate reading, merging and administration. Periodically remove obsolete collaborator and automation permissions."
+      },
+      {
+        "name": "Repository backups",
+        "priority": "Should",
+        "body": "Preserve repository history and essential metadata independently. Rehearse reconstructing branches, tags and issue references."
+      },
+      {
+        "name": "Engineering RFCs",
+        "priority": "Should",
+        "body": "Seek written feedback on costly design changes before coding. State constraints, alternatives and unresolved questions."
+      },
+      {
+        "name": "Technical debt register",
+        "priority": "Should",
+        "body": "Track recurring maintenance costs, consequences and responsible teams. Revisit priorities using recent delays and incidents."
+      }
+    ]
+  },
+  {
+    "num": "12",
+    "title": "CI/CD & Build Engineering",
+    "lesson": "14-4",
+    "exercise": "Follow one checkout change from a commit to a running release. Show how you can prove exactly which version shipped.",
+    "reading": [
+      [
+        "GitHub Actions Docs",
+        "https://docs.github.com/en/actions"
+      ],
+      [
+        "SLSA Supply Chain",
+        "https://slsa.dev/"
+      ]
+    ],
+    "topics": [
+      {
+        "name": "Automated CI",
+        "priority": "Must",
+        "body": "Continuous integration builds and tests each proposed change early enough to prevent incompatible changes piling up."
+      },
+      {
+        "name": "Build isolation",
+        "priority": "Must",
+        "body": "Give builds fresh workspaces and limited credentials. A contribution should never inherit production deployment authority."
+      },
+      {
+        "name": "Reproducible builds",
+        "priority": "Should",
+        "body": "Rebuilding the same inputs should reproduce the intended bytes. Control timestamps, dependencies and compiler versions."
+      },
+      {
+        "name": "Dependency pinning",
+        "priority": "Must",
+        "body": "Record exact dependency resolutions in a lockfile. Review deliberate updates instead of silently changing the build."
+      },
+      {
+        "name": "Artifact repository",
+        "priority": "Must",
+        "body": "Store tested outputs under immutable identities. Promote the same package across environments to preserve evidence."
+      },
+      {
+        "name": "Artifact signing",
+        "priority": "Must",
+        "body": "Sign a release digest with controlled authority. Verify its identity and signature before deploying the artifact."
+      },
+      {
+        "name": "Build provenance",
+        "priority": "Should",
+        "body": "Provenance connects an output with its source revision, build process and builder identity."
+      },
+      {
+        "name": "SBOM generation",
+        "priority": "Must",
+        "body": "Generate a software bill of materials listing shipped components. Tie it to a specific release digest."
+      },
+      {
+        "name": "SAST",
+        "priority": "Should",
+        "body": "Static application security testing reviews code without running it. Assign findings to maintainers for contextual review."
+      },
+      {
+        "name": "DAST",
+        "priority": "Conditional",
+        "body": "Dynamic application security testing observes running behavior in approved test environments. Use reviewed findings to improve release criteria."
+      },
+      {
+        "name": "Secret scanning",
+        "priority": "Must",
+        "body": "Check build inputs and logs for accidental sensitive data. Restrict exposure and revoke any confirmed leaked value."
+      },
+      {
+        "name": "Container scanning",
+        "priority": "Must",
+        "body": "Inventory the final image including operating system libraries. Rebuild from maintained sources when a relevant fix arrives."
+      },
+      {
+        "name": "License scanning",
+        "priority": "Should",
+        "body": "Identify third-party terms and required notices for items actually shipped. Ask a qualified reviewer about ambiguous obligations."
+      },
+      {
+        "name": "CI permission boundaries",
+        "priority": "Must",
+        "body": "Separate untrusted change checks from publishing jobs. Give each automation step only the authority it needs."
+      },
+      {
+        "name": "Release approvals",
+        "priority": "Must",
+        "body": "Record who authorized production exposure and what test evidence they considered. Include an emergency decision path."
+      }
+    ]
+  }
+]

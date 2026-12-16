@@ -64,7 +64,7 @@
   width: 16px;
 }
 .text-link:hover {
-  color: #d6c8ff;
+  color: var(--lav);
 }
 .map {
   margin: 0;
@@ -87,15 +87,15 @@
   content: '';
   position: absolute;
   width: 1px;
-  background: #4d4566;
+  background: var(--edge);
   top: 0;
   bottom: 0;
   left: 18px;
 }
 .map-node span {
   font-size: 12px;
-  background: #262532;
-  border: 1px solid #454251;
+  background: var(--bg);
+  border: 1px solid var(--edge);
   position: relative;
   display: grid;
   place-items: center;
@@ -106,8 +106,8 @@
 }
 .map-node.focus span,
 .map-node:hover span {
-  background: #6f48da;
-  color: white;
+  background: var(--purple);
+  color: var(--ink);
 }
 .map-node svg:last-child {
   margin-left: auto;
@@ -128,8 +128,8 @@
 .labCard:hover,
 .jump:hover {
   transform: translateY(-2px);
-  border-color: #705caa;
-  background: #1b1825;
+  border-color: var(--muted);
+  background: var(--wash);
 }
 .labCard h3 {
   margin: 24px 0 9px;
@@ -160,7 +160,7 @@
 .example p {
   font-size: 17px;
   line-height: 1.8;
-  color: #cccbd7;
+  color: var(--sub);
 }
 .study article > h2 {
   margin: 26px 0 12px;
@@ -170,8 +170,8 @@
   margin: 26px 0;
   line-height: 1.6;
   border-radius: 14px;
-  background: linear-gradient(118deg, #231b35, #171523);
-  border: 1px solid #3c3154;
+  background: linear-gradient(118deg, var(--wash), var(--wash));
+  border: 1px solid var(--edge);
   padding: 22px 24px;
 }
 .hook {
@@ -185,8 +185,8 @@
   margin-top: 4px;
 }
 .example {
-  background: #141b1e;
-  border-color: #26373b;
+  background: var(--mint);
+  border-color: var(--bg);
 }
 .example h3 {
   font-size: 17px;
@@ -213,20 +213,20 @@
   margin-bottom: 13px;
 }
 .chips button {
-  border: 1px solid #433858;
-  background: #241e35;
+  border: 1px solid var(--edge);
+  background: var(--wash);
   padding: 7px 10px;
-  color: #c9b4ff;
+  color: var(--lav);
   font-size: 12px;
   border-radius: 20px;
 }
 .chips button:hover {
-  background: #393053;
+  background: var(--wash);
 }
 .guide form {
   display: flex;
   align-items: center;
-  color: white;
+  color: var(--ink);
   padding-right: 1px;
 }
 .guide input,
@@ -249,13 +249,13 @@ dialog input {
   margin-bottom: 12px;
   padding: 10px 13px;
   border-radius: 10px;
-  background: #23232c;
+  background: var(--bg);
   width: fit-content;
   max-width: 96%;
 }
 .you {
   margin-left: auto;
-  background: #392c5e;
+  background: var(--wash);
 }
 .reply a {
   display: block;
@@ -310,8 +310,8 @@ textarea {
   min-height: 115px;
   width: 100%;
   border-radius: 12px;
-  background: #101015;
-  border: 1px solid #34343f;
+  background: var(--surface);
+  border: 1px solid var(--edge);
   padding: 17px;
   font-size: 14px;
   line-height: 1.65;
@@ -329,8 +329,8 @@ textarea {
   gap: 12px;
   align-items: center;
   border-radius: 10px;
-  border: 1px solid #34343f;
-  background: #1e1e25;
+  border: 1px solid var(--edge);
+  background: var(--bg);
   width: 100%;
   padding: 13px;
   margin: 10px 0;
@@ -353,16 +353,16 @@ textarea {
 }
 .option.right,
 .answer.correct {
-  border-color: #37675e;
-  background: #192a28;
+  border-color: var(--teal);
+  background: var(--mint);
 }
 .option.wrong {
-  border-color: #985056;
+  border-color: var(--muted);
 }
 .answer {
   margin-top: 15px;
-  background: #2a211c;
-  border: 1px solid #725637;
+  background: var(--sand);
+  border: 1px solid var(--muted);
   border-radius: 11px;
   padding: 18px;
   font-size: 14px;
@@ -380,11 +380,11 @@ textarea {
 .flow {
   display: flex;
   gap: 0;
-  background-color: #101015;
-  background-image: radial-gradient(#272636 0.8px, transparent 0.8px);
+  background-color: var(--surface);
+  background-image: radial-gradient(var(--bg) 0.8px, transparent 0.8px);
   background-size: 12px 12px;
   margin: 20px 0;
-  border: 1px solid #2c2b37;
+  border: 1px solid var(--edge);
   padding: 30px 18px;
   border-radius: 12px;
   align-items: center;
@@ -402,8 +402,8 @@ textarea {
   place-items: center;
   padding: 12px 4px;
   text-align: center;
-  background: #262038;
-  border: 1px solid #493969;
+  background: var(--wash);
+  border: 1px solid var(--edge);
   border-radius: 9px;
   min-height: 56px;
   width: 64%;
@@ -414,24 +414,24 @@ textarea {
   width: 100%;
 }
 .flow > div:last-child strong {
-  background: #132e2d;
-  border-color: #2c625e;
+  background: var(--mint);
+  border-color: var(--teal);
 }
 .pipe {
   width: 36%;
   height: 2px;
-  background: #5a458e;
+  background: var(--muted);
   position: relative;
 }
 .running .pipe i {
   position: absolute;
   border-radius: 50%;
-  background: #d9cbff;
+  background: var(--sub);
   width: 8px;
   height: 8px;
   top: -3px;
   opacity: 0;
-  box-shadow: 0 0 13px 2px #a685ff;
+  box-shadow: 0 0 13px 2px var(--lav);
   animation: travel 0.65s ease-in-out forwards;
 }
 .running > div:last-child i {
@@ -466,7 +466,7 @@ input[type='range'] {
   display: block;
   width: 100%;
   margin: 10px 0 0;
-  accent-color: #a98aff;
+  accent-color: var(--lav);
   cursor: pointer;
   height: 8px;
 }
@@ -480,7 +480,7 @@ input[type='range'] {
   color: var(--muted);
 }
 .result strong {
-  font: 650 25px Space;
+  font: 650 25px Sans;
   color: var(--lav);
 }
 .result button {
@@ -509,11 +509,11 @@ input[type='range'] {
   align-items: center;
   flex-direction: column;
   gap: 25px;
-  background: radial-gradient(ellipse at top, #30224e, #17151f);
-  border-color: #42315f;
+  background: radial-gradient(ellipse at top, var(--wash), var(--bg));
+  border-color: var(--edge);
 }
 .card strong {
-  font: 600 clamp(23px, 3vw, 30px)/1.27 Space;
+  font: 600 clamp(23px, 3vw, 30px)/1.27 Sans;
   max-width: 560px;
   letter-spacing: -0.03em;
 }
@@ -548,11 +548,11 @@ input[type='range'] {
 dialog {
   width: min(92%, 620px);
   border-radius: 16px;
-  background: #17171f;
-  border: 1px solid #403857;
+  background: var(--surface);
+  border: 1px solid var(--edge);
   padding: 0;
   box-shadow: 0 18px 60px #0006;
-  color: white;
+  color: var(--ink);
   margin-top: 12vh;
 }
 dialog::backdrop {
@@ -578,8 +578,8 @@ dialog .flex {
 }
 .results a:hover,
 .results a:first-child {
-  background: #262333;
-  color: white;
+  background: var(--bg);
+  color: var(--ink);
 }
 .results small {
   display: block;
@@ -589,8 +589,8 @@ dialog .flex {
 .notice {
   padding: 8px 12px;
   justify-content: center;
-  color: #eedaba;
-  background: #2c211b;
+  color: var(--amber);
+  background: var(--sand);
   font-size: 13px;
 }
 

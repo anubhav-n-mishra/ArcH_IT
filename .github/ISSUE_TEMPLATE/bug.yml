@@ -1,0 +1,18 @@
+name: Report a bug
+description: Share a reproducible problem in the app. Report security issues privately.
+title: "[Bug] "
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What happened and what did you expect?
+      description: Include a route, steps and a small fictional example. Leave out private notes, credentials and backups.
+    validations:
+      required: true
+  - type: input
+    id: browser
+    attributes:
+      label: Browser, device and connectivity
+      placeholder: Edge, desktop, offline after first visit
+    validations:
+      required: true

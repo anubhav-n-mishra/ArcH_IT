@@ -1,3 +1,4 @@
+import { fromBoard } from './simulator'
 import { useState } from 'react'
 import { Workflow, Plus, Trash2 } from 'lucide-react'
 import { blank, reachable, reference, layouts, type Board } from './boards'
@@ -57,6 +58,25 @@ export function Diagram({
         <Workflow size={16} />
         {solution ? 'Reference path' : 'Architecture sketch'}
       </div>
+      <a
+        className="text-link"
+        href={'#/playground/' + (solution ? 'reference-' : 'sketch-') + id}
+        onClick={(e) => {
+          const key = (solution ? 'reference-' : 'sketch-') + id
+          if (
+            p.projects[key] &&
+            !confirm(
+              'Replace the expanded drawing with this sketch? Cancel to reopen your saved expanded version.',
+            )
+          )
+            return
+          update({
+            projects: { ...p.projects, [key]: fromBoard({ nodes, edges }) },
+          })
+        }}
+      >
+        Expand, simulate & download →
+      </a>
       {!solution && (
         <div className="seg">
           {['Edit', 'Connect', 'Outage'].map((m) => (

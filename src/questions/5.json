@@ -1,0 +1,83 @@
+[
+  {
+    "id": "lc0",
+    "company": "Amazon",
+    "question": "Design a metered cloud bill for one account",
+    "answer": "Represent usage as immutable events. An effective-dated price table selects a rule by product and time. Sum exact decimal charges by invoice period and compensate late events on a later statement. Test a price change mid-month.",
+    "url": "https://leetcode.com/discuss/post/8520348/amazon-sde-1-newgrad-sde-interview-exper-picx/",
+    "kind": "LLD",
+    "date": "2026"
+  },
+  {
+    "id": "lc1",
+    "company": "Amazon",
+    "question": "Model a rate limiter using replaceable policies",
+    "answer": "Expose allow(key, now) behind a policy interface. A token bucket refills under a per-key lock, caps saved credit and atomically spends one token. Use a fake clock for boundary tests and expire inactive entries.",
+    "url": "https://leetcode.com/discuss/post/8535500/amazon-swe-new-grad-2026-usa-interview-e-oqe0/",
+    "kind": "LLD",
+    "date": "2026"
+  },
+  {
+    "id": "lc2",
+    "company": "Amazon",
+    "question": "Extend parking allocation across vehicle categories",
+    "answer": "Separate compatibility rules from slot selection. Maintain availability by category and choose the smallest fitting slot. Revalidate at reservation to handle races. Adding an accessible oversize category should need a new rule and tests, without changing ticket issuance.",
+    "url": "https://leetcode.com/discuss/post/8293563/amazon-sde-1-full-interview-loop-experie-n3xm/",
+    "kind": "LLD",
+    "date": "2026"
+  },
+  {
+    "id": "arc0",
+    "company": "ArcH IT",
+    "question": "Design a lecture hall check-in system during campus Wi-Fi outages",
+    "answer": "Issue class-bound attendance records with unique student and lecture keys. Store pending submissions locally. Reconcile once online and distinguish device time from server confirmation. Surface conflicts for review before publishing attendance.",
+    "url": "",
+    "date": "",
+    "kind": "HLD"
+  },
+  {
+    "id": "arc1",
+    "company": "ArcH IT",
+    "question": "Move one customer between regions while writes continue",
+    "answer": "Snapshot their partition, stream updates by position and compare record counts and checksums. Fence the old writer with an ownership epoch before switching routes. Keep a reverse replication plan until the new region is verified.",
+    "url": "",
+    "date": "",
+    "kind": "HLD"
+  },
+  {
+    "id": "arc2",
+    "company": "ArcH IT",
+    "question": "How would you retire a paid API used by unknown clients?",
+    "answer": "Instrument calls by version and owner. Offer migration fixtures and a compatibility layer. Notify users, progressively restrict legacy access with rollback, then retire credentials and confirm old dependencies are gone.",
+    "url": "",
+    "date": "",
+    "kind": "HLD"
+  },
+  {
+    "id": "arc3",
+    "company": "ArcH IT",
+    "question": "Design a feedback loop for an unreliable study assistant",
+    "answer": "Save consented feedback with model and corpus versions. Evaluate held-out questions for supported claims. Canary new versions and route uncertain answers to local reading. Keep sensitive notes out of telemetry.",
+    "url": "",
+    "date": "",
+    "kind": "HLD"
+  },
+  {
+    "id": "arc4",
+    "company": "ArcH IT",
+    "question": "Choose a build or buy path for a two-person platform team",
+    "answer": "Compare three-year operating costs including support and switching. Trial a managed option on a representative workload, rehearse data export and set thresholds for revisiting ownership. Reserve engineering time for product-specific differentiation.",
+    "url": "",
+    "date": "",
+    "kind": "HLD"
+  },
+  {
+    "id": "arc5",
+    "company": "ArcH IT",
+    "question": "Model a flashcard scheduler that reconciles two offline devices",
+    "answer": "Represent reviews as immutable events with stable identifiers. Merge unique events in deterministic order and recompute the interval. Separate calendar display from elapsed-time rules. Test replays, concurrent ratings and time zone changes.",
+    "url": "",
+    "date": "",
+    "kind": "LLD"
+  }
+]

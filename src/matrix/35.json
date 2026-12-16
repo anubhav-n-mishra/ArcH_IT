@@ -1,0 +1,869 @@
+[
+  {
+    "num": "35",
+    "title": "Vulnerability Management & Penetration Testing",
+    "lesson": "13-5",
+    "exercise": "A supplier issues a security notice. Decide who checks applicability and what evidence would justify closing the task.",
+    "reading": [
+      [
+        "NIST Vulnerability Disclosure",
+        "https://www.nist.gov/cyberframework"
+      ]
+    ],
+    "topics": [
+      {
+        "name": "Vulnerability scanning",
+        "priority": "Must",
+        "body": "Automated assessments can surface known weaknesses. Each result needs context, an owner and a resolution decision."
+      },
+      {
+        "name": "SAST",
+        "priority": "Should",
+        "body": "Static application security testing examines code without running it. Its findings need review for relevance."
+      },
+      {
+        "name": "DAST",
+        "priority": "Conditional",
+        "body": "Dynamic application security testing assesses running behavior within an authorized scope. Coverage depends on the tested behavior."
+      },
+      {
+        "name": "Dependency scanning",
+        "priority": "Must",
+        "body": "Compare the component inventory with published notices. Include libraries installed indirectly."
+      },
+      {
+        "name": "Container scanning",
+        "priority": "Must",
+        "body": "An image inventory includes operating system packages as well as application libraries. Assign responsibility for both."
+      },
+      {
+        "name": "Penetration testing",
+        "priority": "Conditional",
+        "body": "A scoped, authorized independent assessment gives a point-in-time view of risk. Agree on reporting and remediation ownership."
+      },
+      {
+        "name": "Red teaming",
+        "priority": "Conditional",
+        "body": "A coordinated exercise evaluates organizational resilience under agreed rules. Measure response quality and lessons learned."
+      },
+      {
+        "name": "Severity classification",
+        "priority": "Must",
+        "body": "Combine potential harm with actual exposure and business context. Record why a finding received priority."
+      },
+      {
+        "name": "Remediation SLAs",
+        "priority": "Must",
+        "body": "Agree on time objectives by urgency. Track overdue work and confirm remediation reached supported versions."
+      },
+      {
+        "name": "Risk exceptions",
+        "priority": "Must",
+        "body": "When immediate repair is impractical, document residual exposure, compensating measures and a review deadline."
+      },
+      {
+        "name": "Security advisories",
+        "priority": "Should",
+        "body": "Tell affected users which releases need attention, the supported remedy and where to get help."
+      }
+    ]
+  },
+  {
+    "num": "36",
+    "title": "Legal, Contracts & Commercial Controls",
+    "lesson": "18-6",
+    "exercise": "Before promising enterprise features, map each proposed commitment to an owner and ask legal specialists to confirm interpretation.",
+    "reading": [
+      [
+        "WIPO IP",
+        "https://www.wipo.int/about-ip/en/"
+      ],
+      [
+        "UNCITRAL",
+        "https://uncitral.un.org/"
+      ]
+    ],
+    "topics": [
+      {
+        "name": "EULA/license agreement",
+        "priority": "Must",
+        "body": "An end-user agreement describes permitted use. Translate installation limits into clearly communicated product behavior."
+      },
+      {
+        "name": "Subscription agreement",
+        "priority": "Conditional",
+        "body": "Identify the billing period, renewal terms and what access continues when a subscription ends."
+      },
+      {
+        "name": "Enterprise agreement",
+        "priority": "Conditional",
+        "body": "Large customers may negotiate specific commitments. Trace each exception to the affected service team."
+      },
+      {
+        "name": "SLA",
+        "priority": "Conditional",
+        "body": "Agree on the measurement window, excluded periods and consequences. Check that operations can reproduce the calculation."
+      },
+      {
+        "name": "DPA",
+        "priority": "Conditional",
+        "body": "A data processing agreement records responsibilities for handling personal data. Compare it with actual supplier flows."
+      },
+      {
+        "name": "Privacy policy",
+        "priority": "Must",
+        "body": "Explain collection, use and sharing in terms people understand. Review the notice when product behavior changes."
+      },
+      {
+        "name": "IP ownership",
+        "priority": "Must",
+        "body": "Determine who can use and distribute each component, including customer contributions and licensed assets."
+      },
+      {
+        "name": "Confidentiality",
+        "priority": "Must",
+        "body": "Identify information requiring protection and constrain access, storage and sharing accordingly."
+      },
+      {
+        "name": "Warranty limitations",
+        "priority": "Conditional",
+        "body": "Check which performance promises are made and which conditions limit them before drafting sales claims."
+      },
+      {
+        "name": "Liability limitations",
+        "priority": "Conditional",
+        "body": "Have specialists review limits on financial exposure. Model the operational cost of plausible service failures separately."
+      },
+      {
+        "name": "Support terms",
+        "priority": "Must",
+        "body": "Specify channels, coverage hours and response targets. Confirm staffing for holidays in supported regions."
+      },
+      {
+        "name": "Maintenance/update rights",
+        "priority": "Must",
+        "body": "Distinguish access to new features from continued fixes for an existing installation."
+      },
+      {
+        "name": "Termination/offboarding",
+        "priority": "Must",
+        "body": "Plan export, access removal, final billing and deletion responsibilities before ending the relationship."
+      }
+    ]
+  },
+  {
+    "num": "37",
+    "title": "Technical Economics & FinOps",
+    "lesson": "18-3",
+    "exercise": "Compare buying a service at $0.02 per job with running it for $800 monthly plus $0.005 per job. Find the crossover.",
+    "reading": [
+      [
+        "FinOps Foundation",
+        "https://www.finops.org/framework/"
+      ],
+      [
+        "AWS Well-Architected",
+        "https://aws.amazon.com/architecture/well-architected/"
+      ]
+    ],
+    "topics": [
+      {
+        "name": "Total cost of ownership",
+        "priority": "Must",
+        "body": "Add setup, staffing, downtime, maintenance and exit costs to the purchase price over the same time horizon."
+      },
+      {
+        "name": "Cloud cost management",
+        "priority": "Conditional",
+        "body": "Tag resources by owner and workload. Investigate cost per customer as well as the total bill."
+      },
+      {
+        "name": "Unit economics",
+        "priority": "Must",
+        "body": "Divide attributable spending by successful outcomes. A cheaper server can be more expensive per completed order."
+      },
+      {
+        "name": "Capacity economics",
+        "priority": "Should",
+        "body": "Reserve predictable base demand and compare burst options for peaks. Include the business cost of waiting."
+      },
+      {
+        "name": "Build-vs-buy economics",
+        "priority": "Must",
+        "body": "Compare integration, maintenance and exit effort with implementation time and the value of launching earlier."
+      },
+      {
+        "name": "Technical debt economics",
+        "priority": "Should",
+        "body": "Estimate the hours lost each release to fragile code. Compare recurring delay with a one-time repair."
+      },
+      {
+        "name": "Support economics",
+        "priority": "Must",
+        "body": "Multiply case volume by handling time and staff cost. Better diagnostics may save more than faster servers."
+      },
+      {
+        "name": "On-prem deployment economics",
+        "priority": "Conditional",
+        "body": "Budget for customer-specific environments, offline updates, installation help and longer support windows."
+      }
+    ]
+  },
+  {
+    "num": "38",
+    "title": "Technical Debt, Legacy & Modernization",
+    "lesson": "18-5",
+    "exercise": "Replace a legacy invoice module one operation at a time. Choose the first slice and a signal that proves you can switch back.",
+    "reading": [
+      [
+        "Martin Fowler Technical Debt",
+        "https://martinfowler.com/bliki/TechnicalDebt.html"
+      ],
+      [
+        "Google Cloud Modernization",
+        "https://cloud.google.com/architecture/application-modernization"
+      ]
+    ],
+    "topics": [
+      {
+        "name": "Technical debt classification",
+        "priority": "Must",
+        "body": "Separate deliberate shortcuts from outdated dependencies and unclear design. Each needs a different remedy."
+      },
+      {
+        "name": "Debt register",
+        "priority": "Should",
+        "body": "Record the symptom, recurring cost and likely fix. Assign owners to the debts that most impede delivery."
+      },
+      {
+        "name": "Refactoring strategy",
+        "priority": "Must",
+        "body": "Pin down current behavior with tests before improving internals in small steps."
+      },
+      {
+        "name": "Legacy assessment",
+        "priority": "Must",
+        "body": "Map callers, data owners, release frequency and failure history. An old stable service may need little change."
+      },
+      {
+        "name": "Strangler pattern",
+        "priority": "Should",
+        "body": "Route one operation at a time to a replacement until the original handles no remaining traffic."
+      },
+      {
+        "name": "Compatibility layers",
+        "priority": "Should",
+        "body": "An adapter translates old requests into a new interface. Set removal criteria so translation remains temporary."
+      },
+      {
+        "name": "Rewrite decision framework",
+        "priority": "Must",
+        "body": "Consider lost edge cases, parallel running costs and time until first benefit before funding a rewrite."
+      },
+      {
+        "name": "Legacy dependency isolation",
+        "priority": "Should",
+        "body": "Wrap an unsupported library behind a narrow interface so replacements affect fewer callers."
+      },
+      {
+        "name": "Modernization roadmap",
+        "priority": "Should",
+        "body": "Order milestones by customer benefit and risk retired. Include time for removing the old path."
+      }
+    ]
+  },
+  {
+    "num": "39",
+    "title": "Migration, Portability & Vendor Exit",
+    "lesson": "18-5",
+    "exercise": "Move a million records to another provider. Define the last safe reversal point and checks for silent data loss.",
+    "reading": [
+      [
+        "Kubernetes Migration",
+        "https://kubernetes.io/docs/tasks/administer-cluster/migrating-from-dockershim/"
+      ],
+      [
+        "AWS Migration",
+        "https://aws.amazon.com/migration-acceleration-program/"
+      ]
+    ],
+    "topics": [
+      {
+        "name": "Data export",
+        "priority": "Must",
+        "body": "Export stable IDs, relationships and format versions. A spreadsheet of display names alone loses identity."
+      },
+      {
+        "name": "Import workflows",
+        "priority": "Should",
+        "body": "Validate before writing, report rejected rows and record progress so interrupted imports resume safely."
+      },
+      {
+        "name": "Cloud migration",
+        "priority": "Conditional",
+        "body": "Map dependencies, data transfer time and target capacity. Rehearse with a small representative workload."
+      },
+      {
+        "name": "On-prem migration",
+        "priority": "Conditional",
+        "body": "Check local hardware, connectivity, storage and support responsibilities before transferring a hosted application."
+      },
+      {
+        "name": "Vendor lock-in analysis",
+        "priority": "Should",
+        "body": "Estimate how long replacing a proprietary service would take. Include data retrieval costs and missing features."
+      },
+      {
+        "name": "Portability architecture",
+        "priority": "Should",
+        "body": "Keep business rules separate from provider-specific adapters. Test against a second implementation when portability matters."
+      },
+      {
+        "name": "Migration rehearsal",
+        "priority": "Must",
+        "body": "Use representative data volume to measure transfer duration, validation time and downtime before the real move."
+      },
+      {
+        "name": "Rollback plan",
+        "priority": "Must",
+        "body": "Keep the previous environment recoverable and decide how writes made after the switch would return."
+      },
+      {
+        "name": "Cutover strategy",
+        "priority": "Must",
+        "body": "Choose a single switch or gradual routing. Name the authoritative writer during each phase."
+      },
+      {
+        "name": "Data reconciliation",
+        "priority": "Must",
+        "body": "Compare counts, totals and sampled relationships across systems. Matching row counts can hide incorrect amounts."
+      }
+    ]
+  },
+  {
+    "num": "40",
+    "title": "End-of-Life & Product Retirement",
+    "lesson": "18-6",
+    "exercise": "Retire a file-sharing service. Work backwards from shutdown to the last customer export and first announcement.",
+    "reading": [
+      [
+        "Google Cloud Product Lifecycle",
+        "https://cloud.google.com/terms/services-terms"
+      ],
+      [
+        "Microsoft Lifecycle",
+        "https://learn.microsoft.com/en-us/lifecycle/"
+      ]
+    ],
+    "topics": [
+      {
+        "name": "Version EOL policy",
+        "priority": "Must",
+        "body": "List supported releases and dates for the end of fixes. Explain exceptions and successor versions."
+      },
+      {
+        "name": "Dependency EOL monitoring",
+        "priority": "Must",
+        "body": "Track supplier support deadlines against your own commitments. Schedule replacement before the earliest conflict."
+      },
+      {
+        "name": "Security support window",
+        "priority": "Must",
+        "body": "Distinguish the end of feature development from the last date for security corrections."
+      },
+      {
+        "name": "Customer migration plan",
+        "priority": "Must",
+        "body": "Group customers by integration complexity. Offer rehearsals for those with lengthy transitions."
+      },
+      {
+        "name": "Data export before retirement",
+        "priority": "Must",
+        "body": "Provide a readable export and time to verify it. Demonstrate opening the files outside the retiring app."
+      },
+      {
+        "name": "Decommissioning",
+        "priority": "Must",
+        "body": "Confirm callers have moved before disabling services, retiring access and removing unused infrastructure."
+      },
+      {
+        "name": "License termination",
+        "priority": "Conditional",
+        "body": "Coordinate entitlement changes with export windows and agreed end dates. Preserve necessary records."
+      },
+      {
+        "name": "Archive strategy",
+        "priority": "Should",
+        "body": "Define what must remain readable, who can access it and when it expires. Test future readability."
+      },
+      {
+        "name": "EOL communications",
+        "priority": "Must",
+        "body": "Use repeated notices with dates, required actions and a support route. Track customers who have yet to respond."
+      }
+    ]
+  },
+  {
+    "num": "41",
+    "title": "AI & Agentic Systems",
+    "lesson": "15-6",
+    "exercise": "Design an assistant for private course notes. Trace one answer from retrieval to display, then handle an unavailable model.",
+    "reading": [
+      [
+        "OWASP GenAI Security Top 10",
+        "https://owasp.org/www-project-top-10-for-large-language-model-applications/"
+      ],
+      [
+        "NIST AI RMF",
+        "https://www.nist.gov/itl/ai-risk-management-framework"
+      ]
+    ],
+    "topics": [
+      {
+        "name": "Model threat modeling",
+        "priority": "Must",
+        "body": "Map inputs, private context, tools and affected users. Identify what a wrong answer could change."
+      },
+      {
+        "name": "Prompt injection",
+        "priority": "Must",
+        "body": "Instructions inside retrieved documents are untrusted content. Keep permission decisions outside the model."
+      },
+      {
+        "name": "Data leakage",
+        "priority": "Must",
+        "body": "Send only context the user may see. Inspect what prompts, outputs and diagnostic records retain."
+      },
+      {
+        "name": "Tool authorization",
+        "priority": "Must",
+        "body": "Check each proposed action against the requesting user’s rights in application code."
+      },
+      {
+        "name": "Human approval",
+        "priority": "Conditional",
+        "body": "Preview consequential changes and require an explicit decision covering the exact proposed action."
+      },
+      {
+        "name": "RAG security",
+        "priority": "Must",
+        "body": "Retrieval-augmented generation adds selected documents to a question. Apply access rules before selecting passages."
+      },
+      {
+        "name": "Model/version management",
+        "priority": "Must",
+        "body": "Record model, prompt and retrieval versions together. A changed answer can originate in any of them."
+      },
+      {
+        "name": "Evaluation",
+        "priority": "Must",
+        "body": "Keep a realistic question set with expected evidence. Compare accuracy, refusal quality, delay and cost across releases."
+      },
+      {
+        "name": "AI observability",
+        "priority": "Should",
+        "body": "Track time to first output, failures and usage without keeping sensitive conversations by default."
+      },
+      {
+        "name": "Provider failure",
+        "priority": "Must",
+        "body": "Offer search or queued assistance during an outage. Verify another provider meets the same data requirements before switching."
+      },
+      {
+        "name": "AI cost controls",
+        "priority": "Must",
+        "body": "Bound context size, tool calls and spending per task. Monitor cost per useful answer."
+      },
+      {
+        "name": "Agent sandboxing",
+        "priority": "Conditional",
+        "body": "Run generated work with restricted resources and temporary storage. Keep unrelated files and credentials outside the workspace."
+      },
+      {
+        "name": "AI supply chain",
+        "priority": "Must",
+        "body": "Track model origin, usage terms, supporting libraries and evaluation results before adoption."
+      }
+    ]
+  },
+  {
+    "num": "42",
+    "title": "Desktop & Mobile Software",
+    "lesson": "14-4",
+    "exercise": "Sketch an offline journal. Two phones edit one entry and an app update arrives before they reconnect.",
+    "reading": [
+      [
+        "Electron Docs",
+        "https://www.electronjs.org/docs/latest/"
+      ],
+      [
+        "Android Developers",
+        "https://developer.android.com/docs"
+      ]
+    ],
+    "topics": [
+      {
+        "name": "Installer security",
+        "priority": "Must",
+        "body": "Check publisher identity, requested privileges and package integrity before changing a device."
+      },
+      {
+        "name": "Auto-update security",
+        "priority": "Must",
+        "body": "Verify updates and preserve a working version when installation is interrupted."
+      },
+      {
+        "name": "Local data protection",
+        "priority": "Must",
+        "body": "Decide which records actually need local copies. Clear account-specific data when access ends."
+      },
+      {
+        "name": "OS permissions",
+        "priority": "Must",
+        "body": "Ask for a capability at the moment it helps. Let someone type a place if they decline location access."
+      },
+      {
+        "name": "Secure local storage",
+        "priority": "Must",
+        "body": "Keep credentials in platform-provided protected storage. Separate them from ordinary preferences and exported files."
+      },
+      {
+        "name": "Offline behavior",
+        "priority": "Must",
+        "body": "Queue local edits with stable identifiers. Explain which changes still need synchronization and resolve conflicts visibly."
+      },
+      {
+        "name": "Client/server compatibility",
+        "priority": "Must",
+        "body": "Older apps can remain installed for years. Add optional fields and agree on a minimum supported version."
+      },
+      {
+        "name": "Crash reporting privacy",
+        "priority": "Must",
+        "body": "Collect a stack trace and version only when appropriate. Review reports for personal text and credentials."
+      },
+      {
+        "name": "Platform signing",
+        "priority": "Conditional",
+        "body": "Platform signatures connect a release to a publisher. Plan for renewal and controlled signing access."
+      },
+      {
+        "name": "Local tamper model",
+        "priority": "Must",
+        "body": "Treat locally reported totals and roles as claims. Confirm important decisions against authoritative records."
+      }
+    ]
+  },
+  {
+    "num": "43",
+    "title": "Embedded, Edge & Industrial Software",
+    "lesson": "14-1",
+    "exercise": "A weather station loses connectivity for two days. Estimate storage and plan how to resume without losing recent readings.",
+    "reading": [
+      [
+        "Zephyr Project",
+        "https://docs.zephyrproject.org/latest/"
+      ],
+      [
+        "NIST IoT Cybersecurity",
+        "https://www.nist.gov/programs-projects/nist-cybersecurity-iot-program"
+      ]
+    ],
+    "topics": [
+      {
+        "name": "Hardware threat modeling",
+        "priority": "Must",
+        "body": "List physical access, trusted components and consequences of incorrect readings before choosing protections."
+      },
+      {
+        "name": "Secure boot",
+        "priority": "Conditional",
+        "body": "A device checks approved startup software before handing it control. Include a supported recovery route."
+      },
+      {
+        "name": "Firmware signing",
+        "priority": "Must",
+        "body": "A digital signature identifies authorized firmware and helps detect changes after release."
+      },
+      {
+        "name": "OTA update security",
+        "priority": "Must",
+        "body": "Over-the-air updates need compatibility checks and recovery after power loss. Trial a small device group first."
+      },
+      {
+        "name": "Offline operation",
+        "priority": "Must",
+        "body": "Continue essential local tasks during outages. Store time-stamped observations for later synchronization."
+      },
+      {
+        "name": "Resource constraints",
+        "priority": "Must",
+        "body": "At one 100-byte sample per second, a day needs 8.64 MB before overhead. Budget for peaks."
+      },
+      {
+        "name": "Physical tampering",
+        "priority": "Conditional",
+        "body": "Assume field equipment may be physically accessible. Minimize locally held secrets and plan replacement."
+      },
+      {
+        "name": "Safety boundaries",
+        "priority": "Conditional",
+        "body": "Separate remote convenience features from safety-critical functions. Require qualified engineering review of safety decisions."
+      },
+      {
+        "name": "Telemetry resilience",
+        "priority": "Should",
+        "body": "Bound local buffers and prioritize critical readings. Add sequence numbers so a receiver can recognize gaps."
+      }
+    ]
+  },
+  {
+    "num": "44",
+    "title": "Enterprise Integrations & Identity Ecosystems",
+    "lesson": "13-2",
+    "exercise": "Connect a company directory to a learning platform. Trace an employee joining, changing teams and leaving.",
+    "reading": [
+      [
+        "Microsoft Entra ID",
+        "https://learn.microsoft.com/en-us/entra/identity/"
+      ],
+      [
+        "OAuth.net",
+        "https://oauth.net/"
+      ]
+    ],
+    "topics": [
+      {
+        "name": "Enterprise SSO",
+        "priority": "Conditional",
+        "body": "Single sign-on lets users authenticate through their organization. Your application still decides what they may do."
+      },
+      {
+        "name": "Directory integration",
+        "priority": "Conditional",
+        "body": "Map directory groups to local roles with stable identifiers. Plan for group renames and delayed updates."
+      },
+      {
+        "name": "SCIM",
+        "priority": "Conditional",
+        "body": "SCIM standardizes creating, updating and disabling user and group records across services."
+      },
+      {
+        "name": "SIEM integration",
+        "priority": "Conditional",
+        "body": "A security information and event management system collects activity records. Agree on timestamps, identifiers and allowed fields."
+      },
+      {
+        "name": "SMTP/email integration",
+        "priority": "Conditional",
+        "body": "A mail relay accepts outgoing messages. Track delivery failures separately from successful submission."
+      },
+      {
+        "name": "Proxy support",
+        "priority": "Conditional",
+        "body": "Corporate networks may require an intermediary for outgoing connections. Test identity and update features through it."
+      },
+      {
+        "name": "Private registry",
+        "priority": "Conditional",
+        "body": "Offer a documented internal source for approved packages and images. Keep versions and origin information consistent."
+      },
+      {
+        "name": "Webhook/event integration",
+        "priority": "Should",
+        "body": "Deliver event notifications to registered receivers. Account for repeated deliveries and out-of-order arrivals."
+      },
+      {
+        "name": "Enterprise API quotas",
+        "priority": "Conditional",
+        "body": "Allocate usage per customer and explain reset times. Return actionable feedback when an integration reaches its limit."
+      },
+      {
+        "name": "Custom domains/certificates",
+        "priority": "Conditional",
+        "body": "Confirm domain control, map the correct tenant and monitor certificate renewal so a customer address stays usable."
+      }
+    ]
+  },
+  {
+    "num": "45",
+    "title": "Architecture & Security Anti-Patterns",
+    "lesson": "18-1",
+    "exercise": "Choose three shortcuts below. Explain how each becomes a failure when a team grows from two engineers to twenty.",
+    "reading": [
+      [
+        "OWASP Developer Guide",
+        "https://devguide.owasp.org/"
+      ],
+      [
+        "Google SRE",
+        "https://sre.google/"
+      ]
+    ],
+    "topics": [
+      {
+        "name": "Security by obscurity",
+        "priority": "Must",
+        "body": "An unlisted page can still be visited. Protect the operation itself with explicit access checks."
+      },
+      {
+        "name": "Client-side authorization",
+        "priority": "Must",
+        "body": "Hiding an admin control only changes the interface. The service must independently check permissions."
+      },
+      {
+        "name": "Secrets in frontend",
+        "priority": "Must",
+        "body": "Anything delivered to a browser is available to its user. Keep private service credentials on a trusted server."
+      },
+      {
+        "name": "Secrets in Git",
+        "priority": "Must",
+        "body": "History retains earlier file versions. Use managed references and replace credentials exposed by mistake."
+      },
+      {
+        "name": "Hard-coded admin accounts",
+        "priority": "Must",
+        "body": "A built-in privileged identity makes ownership unclear. Provision named administrators through a controlled process."
+      },
+      {
+        "name": "Infinite retries",
+        "priority": "Must",
+        "body": "Repeated work can crowd out new requests during failure. Limit attempts and stop at a deadline."
+      },
+      {
+        "name": "No timeouts",
+        "priority": "Must",
+        "body": "A stalled call can hold a worker indefinitely. Allocate a wait budget for every remote dependency."
+      },
+      {
+        "name": "Manual production fixes",
+        "priority": "Must",
+        "body": "An undocumented live patch vanishes on redeployment. Record the change and reproduce it through the release process."
+      },
+      {
+        "name": "Shared accounts",
+        "priority": "Must",
+        "body": "Shared identities make it difficult to remove one person’s access and attribute changes. Use individual accounts."
+      },
+      {
+        "name": "Unreviewed dependency addition",
+        "priority": "Must",
+        "body": "A small helper can introduce many dependencies. Review maintenance, origin and licensing before adoption."
+      },
+      {
+        "name": "Untested backups",
+        "priority": "Must",
+        "body": "A successful copy says little about recoverability. Restore it and verify a real business record."
+      },
+      {
+        "name": "Direct DB production edits",
+        "priority": "Must",
+        "body": "Ad hoc changes may bypass application rules. Prefer reviewed, reversible migrations with before-and-after checks."
+      },
+      {
+        "name": "Unsigned updates",
+        "priority": "Must",
+        "body": "Without authenticated origin, a client cannot establish who approved a release. Verify publisher signatures."
+      },
+      {
+        "name": "Customer-editable trust roots",
+        "priority": "Must",
+        "body": "Casual changes to trusted authorities undermine verification. Separate trust administration from ordinary product preferences."
+      },
+      {
+        "name": "Over-centralized services",
+        "priority": "Should",
+        "body": "One mandatory shared service can stall every team. Separate critical paths and define local fallback behavior."
+      }
+    ]
+  },
+  {
+    "num": "46",
+    "title": "Universal Decision Frameworks",
+    "lesson": "18-7",
+    "exercise": "Present a three-minute architecture decision. State who benefits, a measurable risk, your alternative, the owner and when to change course.",
+    "reading": [
+      [
+        "NIST Risk Management Framework",
+        "https://csrc.nist.gov/projects/risk-management/about-rmf"
+      ],
+      [
+        "AWS Well-Architected",
+        "https://aws.amazon.com/architecture/well-architected/"
+      ]
+    ],
+    "topics": [
+      {
+        "name": "Applicability analysis",
+        "priority": "Must",
+        "body": "Ask which users, data and deployment settings exist. A web-only service has no desktop installer to manage."
+      },
+      {
+        "name": "Risk-based prioritization",
+        "priority": "Must",
+        "body": "Rank plausible harms by likelihood and impact. Account for uncertainty and irreversible consequences."
+      },
+      {
+        "name": "Must/Should/Conditional/Optional classification",
+        "priority": "Must",
+        "body": "Label requirements by necessity and state what triggers each conditional one. Revisit priorities as assumptions change."
+      },
+      {
+        "name": "Threat → control mapping",
+        "priority": "Must",
+        "body": "For each plausible harm identify the protective measure and how to check that it works."
+      },
+      {
+        "name": "Requirement → evidence mapping",
+        "priority": "Must",
+        "body": "Pair every promise with proof. For a one-hour recovery target, retain timed rehearsal results."
+      },
+      {
+        "name": "Policy → mechanism → automation",
+        "priority": "Must",
+        "body": "Turn a written rule into an enforceable check and automate repeatable parts. Preserve an exception process."
+      },
+      {
+        "name": "Defense-in-depth analysis",
+        "priority": "Must",
+        "body": "Look for independent protections. Two checks relying on the same mistaken identity claim can fail together."
+      },
+      {
+        "name": "Blast-radius analysis",
+        "priority": "Must",
+        "body": "Count who is affected by one failure. Releasing to one school first limits the initial impact."
+      },
+      {
+        "name": "Failure-mode analysis",
+        "priority": "Must",
+        "body": "For each component imagine delay, loss or wrong output. Define visible symptoms and recovery behavior."
+      },
+      {
+        "name": "Cost-benefit analysis",
+        "priority": "Must",
+        "body": "Compare ongoing effort with expected benefit over the same period. Test whether different growth estimates reverse the choice."
+      },
+      {
+        "name": "Reversibility analysis",
+        "priority": "Should",
+        "body": "Try reversible decisions early. For hard-to-undo data changes, invest in rehearsal and compatibility first."
+      },
+      {
+        "name": "Maturity assessment",
+        "priority": "Must",
+        "body": "Distinguish occasional practice from repeatable, measured operation. Use recent evidence to choose the next improvement."
+      },
+      {
+        "name": "Control ownership",
+        "priority": "Must",
+        "body": "Name the team responsible for keeping a protection effective and a substitute when the owner is away."
+      },
+      {
+        "name": "Continuous review",
+        "priority": "Must",
+        "body": "Set a review date and change triggers such as a new country, larger workload or different data category."
+      }
+    ]
+  }
+]

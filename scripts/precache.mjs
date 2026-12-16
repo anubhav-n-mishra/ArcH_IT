@@ -1,5 +1,25 @@
 import { readdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { createHash } from 'node:crypto'
+const thirdParty = [
+  'react',
+  'react-dom',
+  'scheduler',
+  'lucide-react',
+  '@fontsource-variable/dm-sans',
+  '@fontsource-variable/jetbrains-mono',
+  '@flaticon/flaticon-uicons',
+].map(
+  (name) =>
+    name + '\n' + readFileSync('node_modules/' + name + '/LICENSE', 'utf8'),
+)
+writeFileSync(
+  'dist/notices.txt',
+  [
+    readFileSync('LICENSE', 'utf8'),
+    readFileSync('NOTICE.md', 'utf8'),
+    ...thirdParty,
+  ].join('\n\n'),
+)
 const files = readdirSync('dist', { recursive: true, withFileTypes: true })
   .filter((x) => x.isFile() && x.name !== 'sw.js')
   .map((x) =>

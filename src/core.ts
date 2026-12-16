@@ -1,4 +1,5 @@
 import { validBoard, type Board } from './boards.ts'
+import { validDrawing, type Drawing } from './simulator.ts'
 export interface Lesson {
   id: string
   unit: number
@@ -102,6 +103,10 @@ export const empty = () => ({
   motion: true,
   labWins: [] as string[],
   boards: {} as Record<string, Board>,
+  projects: {} as Record<string, Drawing>,
+  practice: {} as Record<string, string>,
+  mastered: [] as string[],
+  dark: false,
 })
 export type Progress = ReturnType<typeof empty>
 export function validate(value: unknown): Progress {
@@ -157,7 +162,26 @@ export function validate(value: unknown): Progress {
     motion,
     labWins,
     boards = {},
+    projects = {},
+    practice = {},
+    mastered = [],
+    dark = false,
   } = state
+  if (
+    !Array.isArray(mastered) ||
+    mastered.some((v) => typeof v !== 'string') ||
+    new Set(mastered).size !== mastered.length ||
+    typeof dark !== 'boolean' ||
+    !projects ||
+    typeof projects !== 'object' ||
+    Array.isArray(projects) ||
+    Object.values(projects).some((d) => !validDrawing(d)) ||
+    !practice ||
+    typeof practice !== 'object' ||
+    Array.isArray(practice) ||
+    Object.values(practice).some((v) => typeof v !== 'string')
+  )
+    throw Error()
   if (
     !boards ||
     typeof boards !== 'object' ||
@@ -177,5 +201,9 @@ export function validate(value: unknown): Progress {
     motion,
     labWins,
     boards,
+    projects,
+    practice,
+    mastered,
+    dark,
   }
 }

@@ -1,0 +1,362 @@
+[
+  {
+    "id": "q53",
+    "company": "Amazon",
+    "question": "Design a central logging service to collect and search fleet logs",
+    "url": "https://landthelab.com/questions/design-a-central-logging-service-to-collect-and-search-fleet-logs",
+    "kind": "HLD",
+    "date": "2026-05-22",
+    "answer": "Batch structured logs into a durable stream with stable IDs. Index recent fields by service and time and archive compressed originals. Bound agent buffers, expose lag and redact sensitive fields at the producer."
+  },
+  {
+    "id": "q54",
+    "company": "Google",
+    "question": "Design a chatbot over structured and unstructured company data",
+    "url": "https://landthelab.com/questions/design-a-chatbot-over-structured-and-unstructured-company-data",
+    "kind": "HLD",
+    "date": "2026-02-08",
+    "answer": "Route structured questions to authorized read-only views and document questions to permission-filtered retrieval. Combine evidence with timestamps and citations. Validate generated queries independently. Measure retrieval recall separately from correctness."
+  },
+  {
+    "id": "q56",
+    "company": "Google",
+    "question": "Design a CI/CD system",
+    "url": "https://landthelab.com/questions/design-a-ci-cd-system",
+    "kind": "HLD",
+    "date": "2026-09-21",
+    "answer": "A commit creates a build keyed by source and configuration. Run a dependency graph on isolated workers. Promote one signed artifact through environments. Release to cohorts and pause on excessive error-budget burn."
+  },
+  {
+    "id": "q57",
+    "company": "Microsoft",
+    "question": "Design a cloud console's main page after sign-in",
+    "url": "https://landthelab.com/questions/design-a-cloud-console-s-main-page-after-sign-in",
+    "kind": "HLD",
+    "date": "2025-12-15",
+    "answer": "Render identity and navigation first. Load dashboard widgets concurrently with separate deadlines. Scope cached results by tenant, permissions and region. A timed-out billing widget should show unavailable instead of a false zero."
+  },
+  {
+    "id": "q58",
+    "company": "Amazon",
+    "question": "Design a cloud database's write path and crash recovery",
+    "url": "https://landthelab.com/questions/design-a-cloud-database-s-write-path-and-crash-recovery",
+    "kind": "HLD",
+    "date": "2026-01-22",
+    "answer": "Append a versioned operation to a write-ahead log and replicate to the required quorum before acknowledging. Flush pages asynchronously. Recover from a checkpoint and replay committed entries by log position."
+  },
+  {
+    "id": "q59",
+    "company": "Meta",
+    "question": "Design a code review agent",
+    "url": "https://landthelab.com/questions/design-a-code-review-agent",
+    "kind": "HLD",
+    "date": "2026-03-17",
+    "answer": "Review a specific revision using the diff and relevant definitions. Run deterministic checks and request model findings with file references. Validate locations and suppress duplicates. Keep the review read-only and require human approval for changes."
+  },
+  {
+    "id": "q62",
+    "company": "Databricks",
+    "question": "Design a collaboratively edited playlist",
+    "url": "https://landthelab.com/questions/design-a-collaboratively-edited-playlist",
+    "kind": "HLD",
+    "date": "2026-07-30",
+    "answer": "Give each playlist occurrence its own ID. Sequence edits per playlist and broadcast versions. Reorders reference neighbor IDs even when tracks repeat. Define deletion precedence and replay missed edits from a cursor."
+  },
+  {
+    "id": "q65",
+    "company": "Meta",
+    "question": "Design a content moderation system",
+    "url": "https://landthelab.com/questions/design-a-content-moderation-system",
+    "kind": "HLD",
+    "date": "2026-02-12",
+    "answer": "Classify submissions asynchronously with a policy version. Hold uncertain cases for review, retain decision evidence and provide appeals. Measure false positives by language and propagate removals to cached views."
+  },
+  {
+    "id": "q66",
+    "company": "Snowflake",
+    "question": "Design a control plane for cloud clusters with host health checks",
+    "url": "https://landthelab.com/questions/design-a-control-plane-for-cloud-clusters-with-host-health-checks",
+    "kind": "HLD",
+    "date": "2026-09-15",
+    "answer": "Store desired membership durably. Version host heartbeats and reconcile observed state against the desired cluster. Limit simultaneous replacements. Fence obsolete workers and distinguish a shared network outage from mass node failure."
+  },
+  {
+    "id": "q67",
+    "company": "Nvidia",
+    "question": "Design a control plane that tracks hosts and assigns jobs",
+    "url": "https://landthelab.com/questions/design-a-control-plane-that-tracks-hosts-and-assigns-jobs",
+    "kind": "HLD",
+    "date": "2026-06-30",
+    "answer": "Workers advertise capabilities and free capacity. Assign tasks with atomic leases and generation numbers. Requeue expired work and reject stale completions. Team quotas and aging prevent starvation."
+  },
+  {
+    "id": "q68",
+    "company": "Amazon",
+    "question": "Design a core dump collection and analysis system",
+    "url": "https://landthelab.com/questions/design-a-core-dump-collection-and-analysis-system",
+    "kind": "HLD",
+    "date": "2026-06-04",
+    "answer": "Use restricted, short-lived upload grants for sensitive dumps. Index redacted metadata and group failures by build and stack fingerprint. Analyze asynchronously with matching symbols. Cap retention and audit every download."
+  },
+  {
+    "id": "q70",
+    "company": "Netflix",
+    "question": "Design a crash-resilient file system",
+    "url": "https://landthelab.com/questions/design-a-crash-resilient-file-system",
+    "kind": "HLD",
+    "date": "2025-12-16",
+    "answer": "Write new blocks before their metadata. Journal related directory and allocation changes together. Recover committed records and reclaim unfinished allocations. Simulate failure at each flush point and check contents and free space."
+  },
+  {
+    "id": "q73",
+    "company": "Airbnb",
+    "question": "Design a customer support ticketing system",
+    "url": "https://landthelab.com/questions/design-a-customer-support-ticketing-system",
+    "kind": "HLD",
+    "date": "2026-06-17",
+    "answer": "Represent status transitions and a durable conversation per ticket. Route by urgency, topic and capacity. Claim with version checks and schedule escalation deadlines. Authorize attachments independently and distinguish service delay from customer wait."
+  },
+  {
+    "id": "q74",
+    "company": "Uber",
+    "question": "Design a daily puzzle platform",
+    "url": "https://landthelab.com/questions/design-a-daily-puzzle-platform",
+    "kind": "HLD",
+    "date": "2026-04-19",
+    "answer": "Version each date’s puzzle and serve public assets from the edge. Keep solutions server-side and key attempts by user and puzzle. Deduplicate submissions and freeze scoring rules for that puzzle day."
+  },
+  {
+    "id": "q75",
+    "company": "Google",
+    "question": "Design a daily slowest-query report for a data warehouse",
+    "url": "https://landthelab.com/questions/design-a-daily-slowest-query-report-for-a-data-warehouse",
+    "kind": "HLD",
+    "date": "2026-11-10",
+    "answer": "Collect query ID, warehouse and duration. Merge bounded heaps of slow queries from partitions into a daily report. Allow corrections for late completions and redact query text. Decide whether queue time counts."
+  },
+  {
+    "id": "q76",
+    "company": "Nvidia",
+    "question": "Design a dashboard with two-way data sync",
+    "url": "https://landthelab.com/questions/design-a-dashboard-with-two-way-data-sync",
+    "kind": "HLD",
+    "date": "2026-02-09",
+    "answer": "Combine a versioned source of truth with pending local operations. Apply optimistic changes and send base versions. Stream confirmations back through a cursor, suppress echoes and surface incompatible concurrent field edits."
+  },
+  {
+    "id": "q77",
+    "company": "Microsoft",
+    "question": "Design a database that tracks changes to resources",
+    "url": "https://landthelab.com/questions/design-a-database-that-tracks-changes-to-resources",
+    "kind": "HLD",
+    "date": "2026-01-22",
+    "answer": "Commit each new resource version and change record together. Expose a durable cursor plus periodic snapshots. Retain tombstones for deletion. Require full resynchronization when a cursor predates the oldest retained event."
+  },
+  {
+    "id": "q78",
+    "company": "OpenAI",
+    "question": "Design a declarative infrastructure orchestrator",
+    "url": "https://landthelab.com/questions/design-a-declarative-infrastructure-orchestrator",
+    "kind": "HLD",
+    "date": "2026-08-02",
+    "answer": "Persist desired resources and compare observed provider state. Order actions by dependency and use idempotency keys. Record provider IDs, reconcile ambiguous results and preview destructive changes. Periodically check for drift."
+  },
+  {
+    "id": "q79",
+    "company": "Databricks",
+    "question": "Design a dependency-aware job scheduler",
+    "url": "https://landthelab.com/questions/design-a-dependency-aware-job-scheduler",
+    "kind": "HLD",
+    "date": "2026-01-05",
+    "answer": "Reject cycles before scheduling. Store unfinished prerequisite counts and enqueue only after the last success. Deduplicate completion events transactionally. Bound retries and explicitly mark descendants blocked by a failed dependency."
+  },
+  {
+    "id": "q80",
+    "company": "Amazon",
+    "question": "Design a deployment system for a large server fleet",
+    "url": "https://landthelab.com/questions/design-a-deployment-system-for-a-large-server-fleet",
+    "kind": "HLD",
+    "date": "2026-10-21",
+    "answer": "Publish desired artifact digests per cohort. Agents verify, drain traffic, update and report health. Limit concurrency by zone. Stop on increased errors, roll back compatible changes and persist rollout progress across controller restarts."
+  },
+  {
+    "id": "q81",
+    "company": "Microsoft",
+    "question": "Design a device telemetry pipeline for real-time and batch use",
+    "url": "https://landthelab.com/questions/design-a-device-telemetry-pipeline-for-real-time-and-batch-use",
+    "kind": "HLD",
+    "date": "2025-12-17",
+    "answer": "Send device ID, event time and sequence in a durable stream. Produce immediate alerts and an immutable archive. Deduplicate and use watermarks for delayed devices. Reconcile live totals against batch recomputations."
+  },
+  {
+    "id": "q82",
+    "company": "Databricks",
+    "question": "Design a digital game store backend",
+    "url": "https://landthelab.com/questions/design-a-digital-game-store-backend",
+    "kind": "HLD",
+    "date": "2025-12-10",
+    "answer": "Separate catalog, checkout, entitlement ledger and binary delivery. Sign manifests of immutable chunks and issue download grants for confirmed purchases. Resume interrupted downloads by chunk and process refunds as entitlement transitions."
+  },
+  {
+    "id": "q84",
+    "company": "Snowflake",
+    "question": "Design a disk-backed key-value store under heavy contention",
+    "url": "https://landthelab.com/questions/design-a-disk-backed-key-value-store-under-heavy-contention",
+    "kind": "HLD",
+    "date": "2026-03-01",
+    "answer": "Partition keys among writer queues. Group durable log appends before acknowledgment, index current values in memory and compact segments asynchronously. Use conditional versions for contested keys and measure hot-key waiting separately from I/O."
+  },
+  {
+    "id": "q85",
+    "company": "Anthropic",
+    "question": "Design a distributed AI model downloader",
+    "url": "https://landthelab.com/questions/design-a-distributed-ai-model-downloader",
+    "kind": "HLD",
+    "date": "2026-10-05",
+    "answer": "Publish a signed model manifest with chunk hashes. Download through regional caches using bounded concurrency. Verify all chunks before switching the active pointer. Keep a prior working model until workers pass health checks."
+  },
+  {
+    "id": "q86",
+    "company": "OpenAI",
+    "question": "Design a distributed crossword solver",
+    "url": "https://landthelab.com/questions/design-a-distributed-crossword-solver",
+    "kind": "HLD",
+    "date": "2026-08-13",
+    "answer": "Represent slots by candidate words and crossings by constraints. Propagate constraints, then branch on the smallest candidate set. Lease disjoint subtrees to workers. Verify results centrally and cancel unnecessary branches."
+  },
+  {
+    "id": "q87",
+    "company": "Uber",
+    "question": "Design a distributed file system for large structured datasets",
+    "url": "https://landthelab.com/questions/design-a-distributed-file-system-for-large-structured-datasets",
+    "kind": "HLD",
+    "date": "2026-09-09",
+    "answer": "Place immutable blocks across failure domains and store manifests in a consistent metadata service. Clients fetch blocks directly by location and verify checksums. Publish snapshots only after sufficient replication. Repair asynchronously."
+  },
+  {
+    "id": "q88",
+    "company": "Microsoft",
+    "question": "Design a distributed job scheduler",
+    "url": "https://landthelab.com/questions/design-a-distributed-job-scheduler",
+    "kind": "HLD",
+    "date": "2026-01-26",
+    "answer": "Persist recurring schedules separately from their attempts. Partition by due time, lease tasks and use stable execution keys on redelivery. Track oldest overdue task and define what to do with missed occurrences."
+  },
+  {
+    "id": "q89",
+    "company": "Airbnb",
+    "question": "Design a distributed key-value store",
+    "url": "https://landthelab.com/questions/design-a-distributed-key-value-store",
+    "kind": "HLD",
+    "date": "2026-05-08",
+    "answer": "Map keys to movable partitions with replicated logs across zones. Route writes to leaders by epoch and expose explicit stale-read options. Move partitions through snapshots, log catch-up and a versioned ownership switch."
+  },
+  {
+    "id": "q91",
+    "company": "Meta",
+    "question": "Design a distributed rate limiter",
+    "url": "https://landthelab.com/questions/design-a-distributed-rate-limiter",
+    "kind": "HLD",
+    "date": "2026-08-25",
+    "answer": "Clarify global precision. Lease small batches of tokens to regional buckets, bounding outstanding credits. Expire unused leases and define behavior when a region loses its coordinator. Compare overshoot with coordination latency."
+  },
+  {
+    "id": "q92",
+    "company": "Microsoft",
+    "question": "Design a distributed web crawler",
+    "url": "https://landthelab.com/questions/design-a-distributed-web-crawler",
+    "kind": "HLD",
+    "date": "2026-05-13",
+    "answer": "Maintain a durable frontier grouped by host. Normalize permitted URLs and respect published crawling rules and quotas. Deduplicate content by hash, parse links asynchronously and checkpoint progress. Limit traversal depth."
+  },
+  {
+    "id": "q93",
+    "company": "Amazon",
+    "question": "Design a distribution-center inventory update service",
+    "url": "https://landthelab.com/questions/design-a-distribution-center-inventory-update-service",
+    "kind": "HLD",
+    "date": "2026-09-14",
+    "answer": "Record stock movements by warehouse, SKU and unique scanner event. Update the balance atomically with each movement. Correct errors through new events and reconcile physical counts. Keep reserved and available quantities separate."
+  },
+  {
+    "id": "q94",
+    "company": "Uber",
+    "question": "Design a driver leaderboard based on reviews",
+    "url": "https://landthelab.com/questions/design-a-driver-leaderboard-based-on-reviews",
+    "kind": "HLD",
+    "date": "2026-06-02",
+    "answer": "Maintain rating sums and counts by driver. Use a minimum-sample adjustment to temper tiny samples. Merge regional rankings periodically. Apply review revisions once and recompute affected scores on removal."
+  },
+  {
+    "id": "q95",
+    "company": "Uber",
+    "question": "Design a driver location heatmap",
+    "url": "https://landthelab.com/questions/design-a-driver-location-heatmap",
+    "kind": "HLD",
+    "date": "2026-05-15",
+    "answer": "Convert fresh positions to grid cells and track one current cell per driver. Apply ordered cell transitions, expire silent devices and aggregate coarse zoom levels. Suppress sparse cells and protect exact coordinates."
+  },
+  {
+    "id": "q96",
+    "company": "Uber",
+    "question": "Design a driver queue for a pickup area",
+    "url": "https://landthelab.com/questions/design-a-driver-queue-for-a-pickup-area",
+    "kind": "HLD",
+    "date": "2026-02-22",
+    "answer": "Validate zone eligibility before joining an ordered queue. Atomically offer the first eligible driver a trip with a deadline. Check offer generation on acceptance. Explain fairness for missed offers and temporary disconnects."
+  },
+  {
+    "id": "q98",
+    "company": "Airbnb",
+    "question": "Design a duplicate listing detection system",
+    "url": "https://landthelab.com/questions/design-a-duplicate-listing-detection-system",
+    "kind": "AI",
+    "date": "",
+    "answer": "Find candidates using coarse geography and normalized addresses. Compare photographs and attributes only among plausible matches. Have people review uncertain duplicates. Preserve aliases and reversible decisions so legitimate neighbors can be separated again."
+  },
+  {
+    "id": "q100",
+    "company": "Airbnb",
+    "question": "Design a family-friendly listing ranking system",
+    "url": "https://landthelab.com/questions/design-a-family-friendly-listing-ranking-system",
+    "kind": "AI",
+    "date": "2026-04-28",
+    "answer": "Filter for availability and party size. Retrieve candidates by trip needs and amenities, then rank by relevance and prior satisfaction. Use property attributes for new listings. Compare cancellations and coverage across destinations."
+  },
+  {
+    "id": "q101",
+    "company": "Stripe",
+    "question": "Design a feature flag service",
+    "url": "https://landthelab.com/questions/design-a-feature-flag-service",
+    "kind": "HLD",
+    "date": "2026-10-10",
+    "answer": "Publish signed, versioned configuration to local evaluators. Hash stable subject and flag IDs for repeatable cohorts. Keep last-known-good defaults and audit changes. Separate emergency disable from gradual rollout."
+  },
+  {
+    "id": "q103",
+    "company": "Netflix",
+    "question": "Design a file backup system",
+    "url": "https://landthelab.com/questions/design-a-file-backup-system",
+    "kind": "HLD",
+    "date": "2026-04-11",
+    "answer": "Chunk and hash files, upload missing chunks and atomically publish a manifest. Retain prior versions with isolated encryption keys. Restore onto a clean machine during tests. Reclaim chunks only after every retained reference disappears."
+  },
+  {
+    "id": "q104",
+    "company": "Meta",
+    "question": "Design a fitness tracking app",
+    "url": "https://landthelab.com/questions/design-a-fitness-tracking-app",
+    "kind": "HLD",
+    "date": "2026-03-12",
+    "answer": "Upload sample batches with per-device sequence numbers. Merge offline workouts idempotently and choose a source for overlapping readings. Summarize by local day. Protect precise locations and propagate deletion to derived views."
+  },
+  {
+    "id": "q106",
+    "company": "Uber",
+    "question": "Design a food delivery platform",
+    "url": "https://landthelab.com/questions/design-a-food-delivery-platform",
+    "kind": "HLD",
+    "date": "2026-06-23",
+    "answer": "Freeze the cart and quote, reserve payment and request restaurant acceptance. Match nearby couriers at the appropriate stage. Persist versioned transitions. Release reservations on rejection and present one reconciled order timeline."
+  }
+]

@@ -1,3 +1,4 @@
+import { questions } from './catalog'
 import { useState } from 'react'
 import {
   ArrowRight,
@@ -18,6 +19,7 @@ import {
   Trophy,
   ArrowUpRight,
 } from 'lucide-react'
+import { City } from './City'
 import { Scene, Gem } from './Art'
 import {
   chapters,
@@ -97,7 +99,7 @@ export function ProgressBox({ detail = false }: { detail?: boolean }) {
           className="ring"
           style={{
             background:
-              'conic-gradient(var(--purple) ' + percent + '%, #2c2b38 0)',
+              'conic-gradient(var(--purple) ' + percent + '%, var(--edge) 0)',
           }}
         >
           <b>{percent}%</b>
@@ -204,12 +206,17 @@ export function Home() {
   const next = nextLesson(p)
   const [opened, setOpen] = useState<number[]>([next.unit])
   const [map, setMap] = useState(false)
+  const [alternate, swap] = useState(false)
   const [pause, setPause] = useState(false)
   const complete = p.done.length === lessons.length
   return (
     <>
-      <section className={'hero ' + (pause ? 'paused' : '')}>
-        <Scene />
+      <section
+        className={
+          'hero ' + (pause ? 'paused ' : '') + (alternate ? 'classic' : 'draft')
+        }
+      >
+        {alternate ? <Scene /> : <City />}
         <div className="hero-content">
           <div className="eyebrow">
             <span className="bar-icon">
@@ -218,12 +225,12 @@ export function Home() {
               <i />
               <i />
             </span>{' '}
-            Beginner to advanced
+            Interactive course
           </div>
           <h1>
             System Design<span>.</span>
           </h1>
-          <p>From first principles to planet-scale systems.</p>
+          <p>From your first request to systems that serve millions.</p>
           <div className="metadata">
             <span>
               <Layers />
@@ -240,15 +247,27 @@ export function Home() {
               {labData.length} labs
             </span>
           </div>
-          <a className="primary" href={link(next.id)}>
-            {complete
-              ? 'Revisit course'
-              : p.last || p.done.length
-                ? 'Continue learning'
-                : 'Start learning'}
-            <ArrowRight size={19} />
-          </a>
+          <div className="hero-actions">
+            <a className="primary" href={link(next.id)}>
+              {complete
+                ? 'Revisit course'
+                : p.last || p.done.length
+                  ? 'Continue learning'
+                  : 'Start learning'}
+              <ArrowRight size={19} />
+            </a>
+            <a href="#/start/0" className="zero">
+              New to coding? <b>Start here ↗</b>
+            </a>
+          </div>
         </div>
+        <button
+          className="icon swap"
+          title="Switch illustration"
+          onClick={() => swap(!alternate)}
+        >
+          <Layers size={15} />
+        </button>
         {p.motion && (
           <button
             title={pause ? 'Play animation' : 'Pause animation'}
@@ -258,6 +277,28 @@ export function Home() {
             {pause ? <Play size={14} /> : <Pause size={14} />}
           </button>
         )}
+      </section>
+      <section className="portals">
+        {[
+          ['matrix', 'grid-alt', 'Universal 46', '545 topics'],
+          ['playground', 'blueprint', 'Playground', 'Draw & simulate'],
+          [
+            'interviews',
+            'comments',
+            'Interviews',
+            questions.length + ' questions',
+          ],
+          ['glossary', 'books', 'Glossary', 'Look up a term'],
+        ].map(([path, icon, name, description]) => (
+          <a className="panel" key={path} href={'#/' + path}>
+            <i aria-hidden className={'fi-rr-' + icon} />
+            <span>
+              <strong>{name}</strong>
+              <small>{description}</small>
+            </span>
+            <ArrowUpRight size={18} />
+          </a>
+        ))}
       </section>
       <div className="dashboard">
         <div className="path">
@@ -348,7 +389,36 @@ export function Home() {
                     }
                   >
                     <span className="gem">
-                      <Gem index={i} />
+                      {p.dark ? (
+                        <Gem index={i} />
+                      ) : (
+                        <i
+                          className={
+                            'fi-rr-' +
+                            [
+                              'cubes',
+                              'cube',
+                              'code-branch',
+                              'diagram-project',
+                              'books',
+                              'diploma',
+                              'grid-alt',
+                              'cubes',
+                              'flask',
+                              'paper-plane',
+                              'blueprint',
+                              'diagram-project',
+                              'book-bookmark',
+                              'cube',
+                              'grid-alt',
+                              'edit-alt',
+                              'blueprint',
+                              'graduation-cap',
+                            ][i]
+                          }
+                          aria-hidden
+                        />
+                      )}
                     </span>
                     <span className="module-name">
                       <small>Module {pad(i + 1)}</small>

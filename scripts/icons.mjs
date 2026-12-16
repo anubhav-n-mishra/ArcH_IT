@@ -4,38 +4,37 @@ import gif from 'gifenc'
 for (const size of [192, 512]) {
   const png = new PNG({ width: size, height: size })
   for (let i = 0; i < size * size; i++) {
-    const x = Math.abs((i % size) / size - 0.5),
-      y = Math.floor(i / size) / size
-    const a = y - x * 0.54
+    const x = ((i % size) / size - 0.5) * 58 + 24,
+      y = (Math.floor(i / size) / size) * 58 - 5
     const c =
-      x > 0.33
-        ? [15, 14, 24]
-        : a > 0.536 && a < 0.626
-          ? [126, 76, 255]
-          : a > 0.394 && a < 0.484
-            ? [164, 120, 255]
-            : a > 0.16 && y < 0.52 - x * 0.54
-              ? [216 - y * 88, 198 - y * 96, 255]
-              : [15, 14, 24]
+      y >= 9 &&
+      y < 39 &&
+      ((x >= 20 - (14 * (y - 9)) / 30 && x <= 28 - (12 * (y - 9)) / 30) ||
+        (y >= 16 &&
+          x >= 29 - (9 * (y - 16)) / 23 &&
+          x <= 29 + (13 * (y - 16)) / 23 &&
+          Math.abs(x - 29) > (3 * (y - 32)) / 7))
+        ? [255, 255, 255]
+        : [240, 82, 36]
     png.data.set([...c, 255], i * 4)
   }
   writeFileSync('public/icon-' + size + '.png', PNG.sync.write(png))
 }
 // Small indexed animation. The static first frame doubles as a reduced-motion avatar.
 const palette = [
-  '211646',
-  '41327e',
-  '6850c6',
-  '8864ed',
-  'be8dfa',
-  'ffb2dd',
+  '1f3848',
+  '4e6473',
+  '71828c',
+  'b78a75',
+  'ed9367',
+  'ffb589',
   'ffdec5',
   'fff2cd',
-  '372562',
-  '3f337e',
-  '211a51',
-  '171234',
-  'a892ff',
+  '86574c',
+  '5d5051',
+  '29363c',
+  '182127',
+  'fe7441',
   'ffffff',
 ].map((x) => x.match(/../g).map((v) => parseInt(v, 16)))
 const avatar = gif.GIFEncoder()

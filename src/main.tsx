@@ -3,10 +3,8 @@ import { createRoot } from 'react-dom/client'
 import {
   ArrowRight,
   Search,
-  BookOpen,
-  FlaskConical,
-  GalleryVerticalEnd,
-  NotebookPen,
+  Sun,
+  Moon,
   Flame,
   ChevronDown,
   Coffee,
@@ -25,15 +23,24 @@ import {
   useProgress,
   link,
   storageWarning,
+  update,
 } from './store'
 import { streak } from './core'
 import './style.css'
 import './layout.css'
+import { Practice, Start } from './Practice'
+import { FloatingDefinition, GlossaryPage } from './Reader'
+import { questions, topics } from './catalog'
+import { Playground } from './Playground'
+import './arc.css'
 const nav = [
-  { name: 'Course', path: '', icon: BookOpen },
-  { name: 'Labs', path: 'labs', icon: FlaskConical },
-  { name: 'Flashcards', path: 'flashcards', icon: GalleryVerticalEnd },
-  { name: 'Notebook', path: 'notebook', icon: NotebookPen },
+  ['Learn', '', 'book-alt'],
+  ['Matrix', 'matrix', 'grid-alt'],
+  ['Playground', 'playground', 'blueprint'],
+  ['Interviews', 'interviews', 'comments'],
+  ['Labs', 'labs', 'flask'],
+  ['Flashcards', 'flashcards', 'books'],
+  ['Notebook', 'notebook', 'notebook'],
 ]
 function Finder({ close }: { close: () => void }) {
   const [query, set] = useState('')
@@ -41,7 +48,38 @@ function Finder({ close }: { close: () => void }) {
   useEffect(() => {
     dialog.current?.showModal()
   }, [])
-  const found = findTopics(query)
+  const word = query.trim().toLowerCase()
+  const found = [
+    ...findTopics(query).map((l) => ({
+      title: l.title,
+      url: link(l.id),
+      group: chapters[l.unit].title,
+    })),
+    ...topics
+      .filter((t) => word && t.name.toLowerCase().includes(word))
+      .slice(0, 10)
+      .map((t) => ({
+        title: t.name,
+        url: '#/matrix/' + t.id,
+        group: t.domain.title,
+      })),
+    ...questions
+      .filter(
+        (q) =>
+          word && (q.question + ' ' + q.company).toLowerCase().includes(word),
+      )
+      .slice(0, 8)
+      .map((q) => ({
+        title: q.question,
+        url: '#/interviews/' + q.id,
+        group: q.company + ' · Interview',
+      })),
+    {
+      title: word ? 'Search glossary for “' + query + '”' : 'Glossary',
+      url: '#/glossary?' + encodeURIComponent(query),
+      group: 'Technical terms',
+    },
+  ]
   return (
     <dialog
       ref={dialog}
@@ -61,7 +99,7 @@ function Finder({ close }: { close: () => void }) {
             onChange={(e) => set(e.target.value)}
             onKeyDown={(e) => {
               if (e.key === 'Enter' && found.length) {
-                location.hash = link(found[0].id)
+                location.hash = found[0].url
                 close()
               }
             }}
@@ -75,10 +113,10 @@ function Finder({ close }: { close: () => void }) {
             <p>No matches. Try “cache” or “consensus”.</p>
           ) : (
             found.map((l) => (
-              <a key={l.id} href={link(l.id)} onClick={close}>
+              <a key={l.url} href={l.url} onClick={close}>
                 <span>
                   {l.title}
-                  <small>{chapters[l.unit].title}</small>
+                  <small>{l.group}</small>
                 </span>
                 <ArrowRight size={17} />
               </a>
@@ -98,14 +136,16 @@ window.addEventListener('beforeinstallprompt', (e) => {
 })
 function App() {
   const [path, navigate] = useState(location.hash)
-  const [page, id] = path.replace(/^#\/?/, '').split('/')
+  const [page, id] = path.split('?')[0].replace(/^#\/?/, '').split('/')
   const p = useProgress()
+  const [more, expand] = useState(false)
   const [search, setSearch] = useState(false)
   const [offline, ready] = useState(false)
   const [online, setOnline] = useState(navigator.onLine)
   const [canInstall, enable] = useState(Boolean(promptEvent))
   useEffect(() => {
     function route() {
+      expand(false)
       navigate(location.hash)
       setSearch(false)
       window.scrollTo(0, 0)
@@ -132,8 +172,19 @@ function App() {
   useEffect(() => {
     document.documentElement.classList.toggle('still', !p.motion)
   }, [p.motion])
+  useEffect(() => {
+    document.documentElement.classList.toggle('dark', p.dark)
+  }, [p.dark])
   const route =
-    page === 'labs' ? (
+    page === 'matrix' || page === 'interviews' ? (
+      <Practice key={page} id={id} interviews={page === 'interviews'} />
+    ) : page === 'glossary' ? (
+      <GlossaryPage key={path} id={id} />
+    ) : page === 'start' ? (
+      <Start key={id} id={id} />
+    ) : page === 'playground' ? (
+      <Playground key={id} id={id} />
+    ) : page === 'labs' ? (
       <Labs key={id} id={id} />
     ) : page === 'lesson' ? (
       <Lesson key={id} id={id} />
@@ -165,24 +216,32 @@ function App() {
         <div className="wrap flex">
           <a className="brand" href="#/">
             <img alt="" src="/mark.svg" />
-            StackTrail
+            ArcH IT
           </a>
-          <nav>
-            {nav.map(({ name, path, icon: Icon }) => (
+          <nav className={more ? 'expanded' : ''}>
+            {nav.map(([name, path, icon]) => (
               <a
                 key={name}
                 aria-current={
                   page === path ||
-                  (!path && ['lesson', 'challenge'].includes(page))
+                  (!path && ['lesson', 'challenge', 'start'].includes(page))
                     ? 'page'
                     : undefined
                 }
                 href={'#/' + path}
               >
-                <Icon size={18} />
+                <i aria-hidden className={'fi-rr-' + icon} />
                 {name}
               </a>
             ))}
+            <button
+              className="more"
+              aria-expanded={more}
+              onClick={() => expand(!more)}
+            >
+              <ChevronDown size={16} />
+              {more ? 'Less' : 'More'}
+            </button>
           </nav>
           <div className="tools flex">
             <button
@@ -193,6 +252,13 @@ function App() {
               <Search size={17} />
               <span>Search</span>
               <kbd>Ctrl K</kbd>
+            </button>
+            <button
+              className="icon"
+              title={p.dark ? 'Light theme' : 'Dark theme'}
+              onClick={() => update({ dark: !p.dark })}
+            >
+              {p.dark ? <Sun size={18} /> : <Moon size={18} />}
             </button>
             <a className="streak flex" href="#/progress" title="Study streak">
               <Flame size={21} fill="#ff8346" color="#ffad69" />
@@ -226,9 +292,11 @@ function App() {
       <main className="wrap">{route}</main>
       <footer className="wrap">
         <span>
-          StackTrail · Built by{' '}
+          ArcH IT · Built by{' '}
           <a href="https://github.com/anubhav-n-mishra">Anubhav Mishra</a>
         </span>
+        <a href="https://www.flaticon.com/uicons">Uicons by Flaticon</a>
+        <a href="https://github.com/anubhav-n-mishra/ArcH_IT">Contribute ↗</a>
         <div className="flex">
           <a href={coffee} target="_blank" rel="noreferrer">
             <Coffee size={16} color="#ffc76e" />
@@ -239,6 +307,7 @@ function App() {
           </a>
         </div>
       </footer>
+      <FloatingDefinition />
       {search && <Finder close={() => setSearch(false)} />}
     </>
   )

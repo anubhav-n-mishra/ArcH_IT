@@ -1,0 +1,17 @@
+name: Improve the curriculum
+description: Suggest a correction, example, glossary entry or new exercise.
+title: "[Curriculum] "
+body:
+  - type: input
+    id: location
+    attributes:
+      label: Lesson, topic, question or route
+    validations:
+      required: true
+  - type: textarea
+    id: improvement
+    attributes:
+      label: What should a learner be able to explain or do?
+      description: Include a concrete example, suggested correction and public references. Use original prose.
+    validations:
+      required: true

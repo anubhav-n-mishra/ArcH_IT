@@ -1,0 +1,885 @@
+[
+  {
+    "num": "13",
+    "title": "Software Supply Chain",
+    "lesson": "13-5",
+    "exercise": "A library your checkout uses was recalled. Trace its journey from registry to customer and decide which versions to replace.",
+    "reading": [
+      [
+        "SLSA Supply Chain Security",
+        "https://slsa.dev/"
+      ],
+      [
+        "OpenSSF",
+        "https://openssf.org/"
+      ]
+    ],
+    "topics": [
+      {
+        "name": "Dependency inventory",
+        "priority": "Must",
+        "body": "List both chosen libraries and those they pull in. A PDF exporter might quietly depend on three image readers."
+      },
+      {
+        "name": "Dependency update strategy",
+        "priority": "Must",
+        "body": "Update one family at a time. A lockfile records exact versions so tests and releases see the same tree."
+      },
+      {
+        "name": "CVE monitoring",
+        "priority": "Must",
+        "body": "Match vulnerability notices to shipped versions. Assign an owner to assess exposure and confirm the fix reached users."
+      },
+      {
+        "name": "Malicious package defense",
+        "priority": "Must",
+        "body": "Require review for new packages. A familiar spelling alone tells you little about who maintains a library."
+      },
+      {
+        "name": "Trusted registries",
+        "priority": "Must",
+        "body": "Route approved packages through a managed catalog so teams know who supplied each build."
+      },
+      {
+        "name": "Package provenance",
+        "priority": "Should",
+        "body": "Provenance ties a file to its source revision and builder. Ask whether those claims can be verified independently."
+      },
+      {
+        "name": "Vendoring/mirroring",
+        "priority": "Conditional",
+        "body": "A local mirror can keep builds running during outages. Budget for synchronizing fixes and license notices."
+      },
+      {
+        "name": "SBOM formats",
+        "priority": "Should",
+        "body": "SPDX and CycloneDX describe software ingredients. Check whether a recipient can actually read your exported inventory."
+      },
+      {
+        "name": "Supply-chain threat modeling",
+        "priority": "Must",
+        "body": "Draw the handoffs from author to release. At each boundary ask who can change what ships."
+      },
+      {
+        "name": "Build isolation",
+        "priority": "Must",
+        "body": "Give each build a fresh workspace with limited privileges. Yesterday’s experiment should never change today’s release."
+      }
+    ]
+  },
+  {
+    "num": "14",
+    "title": "Containers, OS & Infrastructure Security",
+    "lesson": "14-2",
+    "exercise": "Sketch a deployment for uploading student photos. Which parts need to write files or reach the database?",
+    "reading": [
+      [
+        "Docker Docs",
+        "https://docs.docker.com/"
+      ],
+      [
+        "CIS Benchmarks",
+        "https://www.cisecurity.org/cis-benchmarks"
+      ]
+    ],
+    "topics": [
+      {
+        "name": "Minimal container images",
+        "priority": "Must",
+        "body": "A runtime image needs the application and its libraries. Leaving compilers behind reduces maintenance and download time."
+      },
+      {
+        "name": "Non-root containers",
+        "priority": "Must",
+        "body": "Run a service under an ordinary account. Grant access only to the directories its job requires."
+      },
+      {
+        "name": "Read-only filesystems",
+        "priority": "Should",
+        "body": "Keep application files fixed and reserve a small writable area for temporary work."
+      },
+      {
+        "name": "Resource limits",
+        "priority": "Must",
+        "body": "Bound memory and CPU per workload. One busy thumbnail job should leave capacity for checkout."
+      },
+      {
+        "name": "Network segmentation",
+        "priority": "Must",
+        "body": "Group components by communication needs. A public website rarely needs a direct connection to payroll."
+      },
+      {
+        "name": "Container image signing",
+        "priority": "Should",
+        "body": "A signature links an image digest to a signer. Define which identities are trusted for each environment."
+      },
+      {
+        "name": "Docker hardening",
+        "priority": "Must",
+        "body": "Treat access to the container manager as privileged. Review mounts, permissions and updates together."
+      },
+      {
+        "name": "Kubernetes security",
+        "priority": "Conditional",
+        "body": "Use separate service identities and scoped roles. A reporting job needs fewer rights than a deployment controller."
+      },
+      {
+        "name": "Host hardening",
+        "priority": "Must",
+        "body": "Keep the underlying machine patched and remove unused services. Every container relies on that shared foundation."
+      },
+      {
+        "name": "Infrastructure as Code",
+        "priority": "Should",
+        "body": "Describe infrastructure in reviewed files so another team can recreate the same network in a new region."
+      },
+      {
+        "name": "Infrastructure drift detection",
+        "priority": "Should",
+        "body": "Compare running settings with reviewed definitions. Record why a manual emergency change still exists."
+      },
+      {
+        "name": "Cloud IAM",
+        "priority": "Conditional",
+        "body": "Map people and services to roles. A backup writer may create archives without reading every customer record."
+      },
+      {
+        "name": "Network firewalling",
+        "priority": "Must",
+        "body": "Express allowed connections explicitly. Review the purpose and owner of each exception."
+      }
+    ]
+  },
+  {
+    "num": "15",
+    "title": "Configuration & Environment Management",
+    "lesson": "14-3",
+    "exercise": "Move a service from testing to production without copying secrets. Predict what happens if two settings disagree.",
+    "reading": [
+      [
+        "Twelve-Factor App",
+        "https://12factor.net/"
+      ],
+      [
+        "Docker Compose Docs",
+        "https://docs.docker.com/compose/"
+      ]
+    ],
+    "topics": [
+      {
+        "name": "Configuration schema",
+        "priority": "Must",
+        "body": "Give settings types, ranges and defaults. Reject a negative timeout before serving traffic."
+      },
+      {
+        "name": "Environment separation",
+        "priority": "Must",
+        "body": "Separate test accounts, stores and credentials so a rehearsal cannot send real invoices."
+      },
+      {
+        "name": "Configuration precedence",
+        "priority": "Must",
+        "body": "Document which source wins. If a launch option overrides a file, display the effective value safely."
+      },
+      {
+        "name": "Immutable infrastructure configuration",
+        "priority": "Should",
+        "body": "Roll out a new versioned configuration with replacement instances so old settings remain reproducible."
+      },
+      {
+        "name": "Customer-editable configuration",
+        "priority": "Must",
+        "body": "Expose bounded choices like invoice language. Validate changes and preview the result before saving."
+      },
+      {
+        "name": "Product-controlled configuration",
+        "priority": "Must",
+        "body": "Keep data format switches under release control because older readers may misunderstand new files."
+      },
+      {
+        "name": "Runtime validation",
+        "priority": "Must",
+        "body": "Check live changes before applying them. Retain the last working configuration when a refresh fails."
+      },
+      {
+        "name": "Configuration migration",
+        "priority": "Should",
+        "body": "Moving seconds to milliseconds requires a version marker. Multiply once and test previously saved settings."
+      },
+      {
+        "name": "Configuration audit",
+        "priority": "Should",
+        "body": "Record who changed a setting, when and why. Preserve history without storing sensitive values."
+      },
+      {
+        "name": "Secrets vs configuration",
+        "priority": "Must",
+        "body": "A region name can live in version control. A credential belongs in a protected store referenced by name."
+      }
+    ]
+  },
+  {
+    "num": "16",
+    "title": "Testing & Quality Engineering",
+    "lesson": "14-4",
+    "exercise": "Build a release checklist for a ticket reservation app. Pair each check with a failure it would catch.",
+    "reading": [
+      [
+        "Google Testing Blog",
+        "https://testing.googleblog.com/"
+      ],
+      [
+        "Martin Fowler Testing",
+        "https://martinfowler.com/testing/"
+      ]
+    ],
+    "topics": [
+      {
+        "name": "Unit testing",
+        "priority": "Must",
+        "body": "Test one rule alone. A refund calculator should reject an amount above the original payment."
+      },
+      {
+        "name": "Integration testing",
+        "priority": "Must",
+        "body": "Run the real storage adapter against a test database to catch mismatched column types."
+      },
+      {
+        "name": "Contract testing",
+        "priority": "Should",
+        "body": "Ask the provider to verify the response shape its mobile client depends on."
+      },
+      {
+        "name": "End-to-end testing",
+        "priority": "Must",
+        "body": "Walk through buying a ticket in a browser and verify the resulting confirmation in a test inbox."
+      },
+      {
+        "name": "Regression testing",
+        "priority": "Must",
+        "body": "Turn a fixed bug into a permanent example. Repeating a save once caused two tickets."
+      },
+      {
+        "name": "Security testing",
+        "priority": "Must",
+        "body": "Verify that a student role cannot approve grades. Use controlled fixtures with known permissions."
+      },
+      {
+        "name": "Performance testing",
+        "priority": "Should",
+        "body": "Measure response time and resource use under repeatable conditions so two builds can be compared."
+      },
+      {
+        "name": "Load testing",
+        "priority": "Should",
+        "body": "Model the expected mix of reads and purchases. Watch waiting time at normal peak demand."
+      },
+      {
+        "name": "Stress testing",
+        "priority": "Conditional",
+        "body": "In a simulator increase arrivals above capacity. Identify where work stops and whether recovery is clean."
+      },
+      {
+        "name": "Soak testing",
+        "priority": "Conditional",
+        "body": "Run a steady workload for hours. Slowly rising memory can reveal a leak short checks miss."
+      },
+      {
+        "name": "Chaos testing",
+        "priority": "Conditional",
+        "body": "In an isolated model remove a dependency and compare observed behavior with the recovery plan."
+      },
+      {
+        "name": "Migration testing",
+        "priority": "Must",
+        "body": "Convert old sample records. Verify totals and relationships as well as the number of rows."
+      },
+      {
+        "name": "Upgrade testing",
+        "priority": "Must",
+        "body": "Start with an installed older version and real settings. Check that preferences survive the upgrade."
+      },
+      {
+        "name": "Rollback testing",
+        "priority": "Must",
+        "body": "Run the previous release against data written by the new one. Can it still read orders?"
+      },
+      {
+        "name": "Installation testing",
+        "priority": "Must",
+        "body": "Begin on a clean machine. This exposes undocumented setup steps hidden on a developer’s laptop."
+      },
+      {
+        "name": "Backup/restore testing",
+        "priority": "Must",
+        "body": "Recover a sample archive into an empty environment and open a previously saved invoice."
+      },
+      {
+        "name": "Compatibility testing",
+        "priority": "Must",
+        "body": "Test an older phone against the new API. Optional fields may still confuse strict readers."
+      },
+      {
+        "name": "Accessibility testing",
+        "priority": "Must",
+        "body": "Complete checkout with a keyboard, screen reader and enlarged text. Check focus after errors."
+      }
+    ]
+  },
+  {
+    "num": "17",
+    "title": "Performance, Capacity & Scalability",
+    "lesson": "12-1",
+    "exercise": "Estimate the capacity for 600 orders per minute if each takes two seconds. What if the slowest tenth take ten seconds?",
+    "reading": [
+      [
+        "Google SRE Workbook",
+        "https://sre.google/workbook/"
+      ],
+      [
+        "Google Cloud Performance",
+        "https://cloud.google.com/architecture/framework/performance-optimization"
+      ]
+    ],
+    "topics": [
+      {
+        "name": "Performance budgets",
+        "priority": "Should",
+        "body": "Divide a one-second target among network, server and rendering. Keep room for unexpected waits."
+      },
+      {
+        "name": "Latency percentiles",
+        "priority": "Must",
+        "body": "A p99 of 900 ms means roughly 99 in 100 requests finish within that time. Averages hide the tail."
+      },
+      {
+        "name": "Throughput",
+        "priority": "Must",
+        "body": "Count completions per second. If arrivals exceed completions for long enough, unfinished work grows."
+      },
+      {
+        "name": "Capacity planning",
+        "priority": "Must",
+        "body": "At ten arrivals per second and two seconds on average, expect about twenty in flight at equilibrium."
+      },
+      {
+        "name": "Vertical scaling",
+        "priority": "Must",
+        "body": "A larger machine adds memory without redistributing work. Eventually the biggest available size becomes the ceiling."
+      },
+      {
+        "name": "Horizontal scaling",
+        "priority": "Must",
+        "body": "Add workers and divide jobs between them. Shared storage can still limit total throughput."
+      },
+      {
+        "name": "Database performance",
+        "priority": "Must",
+        "body": "Inspect the query plan before buying machines. An index may avoid scanning a million irrelevant rows."
+      },
+      {
+        "name": "Memory behavior",
+        "priority": "Must",
+        "body": "Separate temporary allocations from retained objects. A cache with no eviction policy grows with its audience."
+      },
+      {
+        "name": "Load shedding",
+        "priority": "Should",
+        "body": "Reject low-priority work early to preserve scarce capacity for existing payments."
+      },
+      {
+        "name": "Backpressure",
+        "priority": "Must",
+        "body": "When a consumer slows, make producers wait or send less. A larger buffer only buys time."
+      },
+      {
+        "name": "Performance regression detection",
+        "priority": "Should",
+        "body": "Compare the same workload across releases. Flag changes larger than normal run-to-run variation."
+      }
+    ]
+  },
+  {
+    "num": "18",
+    "title": "Reliability & Distributed Systems",
+    "lesson": "12-3",
+    "exercise": "A payment succeeds but the reply gets lost. Trace a retry, a delayed message and a regional partition.",
+    "reading": [
+      [
+        "Designing Data-Intensive Applications Resources",
+        "https://dataintensive.net/"
+      ],
+      [
+        "MIT Distributed Systems",
+        "https://pdos.csail.mit.edu/6.824/"
+      ]
+    ],
+    "topics": [
+      {
+        "name": "Timeouts",
+        "priority": "Must",
+        "body": "A deadline limits waiting. Pass the remaining time downstream so a late call cannot consume a fresh budget."
+      },
+      {
+        "name": "Retries",
+        "priority": "Must",
+        "body": "Repeat transient failures with increasing randomized delays and a cap. Check whether repeating is safe first."
+      },
+      {
+        "name": "Circuit breakers",
+        "priority": "Should",
+        "body": "Pause calls after sustained failures and allow a small recovery probe before resuming normal work."
+      },
+      {
+        "name": "Bulkheads",
+        "priority": "Should",
+        "body": "Reserve separate worker pools for payments and recommendations. A slow recommendation service cannot take every worker."
+      },
+      {
+        "name": "Graceful degradation",
+        "priority": "Must",
+        "body": "If personalization is unavailable, show popular items and keep the basket working."
+      },
+      {
+        "name": "Idempotency",
+        "priority": "Must",
+        "body": "Give one purchase attempt a stable key. Repeated submissions return the recorded outcome without charging twice."
+      },
+      {
+        "name": "Queue durability",
+        "priority": "Must",
+        "body": "Confirm acceptance only after the queue meets its persistence promise. A memory-only buffer disappears on restart."
+      },
+      {
+        "name": "Dead-letter queues",
+        "priority": "Should",
+        "body": "Move repeatedly failing messages aside with a reason so later work continues. Plan safe reprocessing."
+      },
+      {
+        "name": "Backpressure",
+        "priority": "Must",
+        "body": "A bounded queue tells senders when to slow down. Otherwise overload simply moves into memory."
+      },
+      {
+        "name": "Distributed locks",
+        "priority": "Conditional",
+        "body": "A lease can expire while a writer pauses. Increasing fencing numbers let storage reject obsolete writes."
+      },
+      {
+        "name": "Clock skew",
+        "priority": "Must",
+        "body": "Machines disagree on time. Use sequence numbers to order edits within one document."
+      },
+      {
+        "name": "Network partitions",
+        "priority": "Must",
+        "body": "A broken link can isolate healthy replicas. Decide which side may still accept updates."
+      },
+      {
+        "name": "Split brain",
+        "priority": "Conditional",
+        "body": "Two leaders can accept incompatible bookings. Requiring a majority to authorize writes limits that risk."
+      },
+      {
+        "name": "Cascading failure",
+        "priority": "Must",
+        "body": "One slow dependency occupies workers while retries multiply traffic. Bound concurrency and stop nonessential calls."
+      }
+    ]
+  },
+  {
+    "num": "19",
+    "title": "Observability & Operations",
+    "lesson": "12-2",
+    "exercise": "An order disappeared after checkout. Follow one request through three services and decide when to page a human.",
+    "reading": [
+      [
+        "OpenTelemetry Docs",
+        "https://opentelemetry.io/docs/"
+      ],
+      [
+        "Prometheus Docs",
+        "https://prometheus.io/docs/"
+      ]
+    ],
+    "topics": [
+      {
+        "name": "Structured logging",
+        "priority": "Must",
+        "body": "Store named fields like order ID and result so investigators can filter without parsing sentences."
+      },
+      {
+        "name": "Metrics",
+        "priority": "Must",
+        "body": "Counters measure totals and histograms group durations. Keep individual customer IDs out of metric labels."
+      },
+      {
+        "name": "Distributed tracing",
+        "priority": "Should",
+        "body": "A trace joins timed operations called spans, exposing which downstream call delayed the checkout."
+      },
+      {
+        "name": "Correlation IDs",
+        "priority": "Must",
+        "body": "Carry the same identifier through calls and messages so one request’s records can be found together."
+      },
+      {
+        "name": "Health checks",
+        "priority": "Must",
+        "body": "Readiness answers whether traffic should arrive. Liveness asks whether restarting the process could help."
+      },
+      {
+        "name": "Dashboards",
+        "priority": "Must",
+        "body": "Put customer success, delays and workload on one screen. Mark release times to explain sudden changes."
+      },
+      {
+        "name": "Alerting",
+        "priority": "Must",
+        "body": "Wake someone when action is urgent and useful. Send nonurgent trends to a work queue."
+      },
+      {
+        "name": "Audit logs",
+        "priority": "Must",
+        "body": "Record important actions with actor, target and outcome. Protect this history separately from debugging output."
+      },
+      {
+        "name": "Log retention",
+        "priority": "Must",
+        "body": "Keep records long enough to investigate incidents, then expire them according to an agreed policy."
+      },
+      {
+        "name": "Sensitive-data redaction",
+        "priority": "Must",
+        "body": "Allow only necessary fields into logs. Replace identifying details before sending records to a shared collector."
+      },
+      {
+        "name": "OpenTelemetry",
+        "priority": "Should",
+        "body": "A shared instrumentation standard lets services send traces and metrics through a collector to different analysis tools."
+      },
+      {
+        "name": "Operational runbooks",
+        "priority": "Must",
+        "body": "Write the first checks, decision points and escalation owner. Have a teammate rehearse the procedure."
+      }
+    ]
+  },
+  {
+    "num": "20",
+    "title": "SRE, SLOs & Incident Management",
+    "lesson": "12-6",
+    "exercise": "Write an incident update for customers, then calculate how many failures a 99.9% target permits per million requests.",
+    "reading": [
+      [
+        "Google SRE",
+        "https://sre.google/"
+      ],
+      [
+        "SRE Workbook",
+        "https://sre.google/workbook/"
+      ]
+    ],
+    "topics": [
+      {
+        "name": "SLI",
+        "priority": "Must",
+        "body": "A service level indicator measures actual experience, such as the fraction of uploads that finish successfully."
+      },
+      {
+        "name": "SLO",
+        "priority": "Must",
+        "body": "A service level objective sets a target and window, such as 99.9% successful uploads over thirty days."
+      },
+      {
+        "name": "SLA",
+        "priority": "Must",
+        "body": "A service level agreement describes a customer commitment and consequences if service misses it."
+      },
+      {
+        "name": "Error budgets",
+        "priority": "Should",
+        "body": "At 99.9% success, a million eligible requests allow 1,000 failures. Reconsider risky releases as that allowance disappears."
+      },
+      {
+        "name": "On-call",
+        "priority": "Conditional",
+        "body": "Rotate responsibility for urgent issues. Include handoff notes, a backup responder and time to recover."
+      },
+      {
+        "name": "Incident severity",
+        "priority": "Must",
+        "body": "Grade impact by affected customers and lost capabilities. A payment outage outranks a cosmetic defect."
+      },
+      {
+        "name": "Incident commander",
+        "priority": "Should",
+        "body": "One coordinator tracks decisions and assigns work while specialists investigate and another person handles updates."
+      },
+      {
+        "name": "Incident communications",
+        "priority": "Must",
+        "body": "State what customers experience, available workarounds and the next update time. Label uncertainty clearly."
+      },
+      {
+        "name": "Root-cause analysis",
+        "priority": "Must",
+        "body": "Build a timeline and look for contributing conditions. Ask why a single mistake could reach every region."
+      },
+      {
+        "name": "Postmortems",
+        "priority": "Must",
+        "body": "Review the incident without blame. Assign each improvement an owner and a way to verify it."
+      },
+      {
+        "name": "Toil reduction",
+        "priority": "Should",
+        "body": "Measure hours spent on repetitive manual tasks. Automate the most frequent safe action and check the time saved."
+      }
+    ]
+  },
+  {
+    "num": "21",
+    "title": "Backup, Disaster Recovery & Business Continuity",
+    "lesson": "12-5",
+    "exercise": "A region disappears at noon. Draw the timeline from last usable copy to the first verified order after recovery.",
+    "reading": [
+      [
+        "NIST Contingency Planning",
+        "https://csrc.nist.gov/publications/detail/sp/800-34/rev-1/final"
+      ],
+      [
+        "AWS Disaster Recovery",
+        "https://docs.aws.amazon.com/whitepapers/latest/disaster-recovery-workloads-on-aws/disaster-recovery-workloads-on-aws.html"
+      ]
+    ],
+    "topics": [
+      {
+        "name": "Backup strategy",
+        "priority": "Must",
+        "body": "Combine periodic full copies with a change history. Specify what happens when either piece is missing."
+      },
+      {
+        "name": "RPO",
+        "priority": "Must",
+        "body": "The recovery point objective limits acceptable data loss. A fifteen-minute target requires recoverable history that recent."
+      },
+      {
+        "name": "RTO",
+        "priority": "Must",
+        "body": "The recovery time objective limits disruption. Include detection, decisions and verification in your two-hour allowance."
+      },
+      {
+        "name": "Restore testing",
+        "priority": "Must",
+        "body": "Recover into an isolated environment. Check sample reads and balances before declaring success."
+      },
+      {
+        "name": "Off-site backups",
+        "priority": "Must",
+        "body": "Store a copy outside the original failure area. Two disks in one building share the same flood risk."
+      },
+      {
+        "name": "Immutable backups",
+        "priority": "Should",
+        "body": "Prevent alteration during a defined retention period. Confirm that accidental deletions leave usable recovery points."
+      },
+      {
+        "name": "Encryption of backups",
+        "priority": "Must",
+        "body": "Protect archives in storage and transit. Rehearse recovery of the keys alongside the data."
+      },
+      {
+        "name": "Disaster recovery runbooks",
+        "priority": "Must",
+        "body": "List decision authority, dependency order, checks and the route back to normal operation."
+      },
+      {
+        "name": "Failover",
+        "priority": "Conditional",
+        "body": "Redirect work to a healthy standby after confirming its data freshness and preventing conflicting writers."
+      },
+      {
+        "name": "Business continuity",
+        "priority": "Must",
+        "body": "Plan how people keep serving customers while software is unavailable. Reconcile temporary records after recovery."
+      },
+      {
+        "name": "Regional disaster planning",
+        "priority": "Conditional",
+        "body": "Check spare capacity, data location constraints and shared dependencies. Two regions can rely on one identity service."
+      }
+    ]
+  },
+  {
+    "num": "22",
+    "title": "Release, Versioning & Change Management",
+    "lesson": "14-4",
+    "exercise": "Replace a public API field. Plan how old clients continue working, how adoption is measured and when support ends.",
+    "reading": [
+      [
+        "Semantic Versioning",
+        "https://semver.org/"
+      ],
+      [
+        "GitHub Releases",
+        "https://docs.github.com/en/repositories/releasing-projects-on-github/about-releases"
+      ]
+    ],
+    "topics": [
+      {
+        "name": "Semantic versioning",
+        "priority": "Should",
+        "body": "For a stable public contract, major versions signal breaks, minor versions add compatible features and patches fix bugs."
+      },
+      {
+        "name": "Release branches",
+        "priority": "Conditional",
+        "body": "Maintain fixes for a supported release separately from upcoming features. Carry important corrections forward too."
+      },
+      {
+        "name": "Release notes",
+        "priority": "Must",
+        "body": "Explain user impact, required steps and known limits. Give a before-and-after example for changed behavior."
+      },
+      {
+        "name": "Deprecation policy",
+        "priority": "Must",
+        "body": "Announce the replacement and removal date. Measure remaining use before switching an old endpoint off."
+      },
+      {
+        "name": "EOL policy",
+        "priority": "Must",
+        "body": "Publish when fixes and support stop for each version. Offer a tested migration path."
+      },
+      {
+        "name": "Feature flags",
+        "priority": "Should",
+        "body": "Switch a feature separately from deploying code. Give every temporary switch a removal date."
+      },
+      {
+        "name": "Canary releases",
+        "priority": "Conditional",
+        "body": "Try a release on a small representative group. Compare errors and delay with the unchanged group."
+      },
+      {
+        "name": "Blue/green deployment",
+        "priority": "Conditional",
+        "body": "Maintain two environments and switch routing between them. Shared data changes still need backwards compatibility."
+      },
+      {
+        "name": "Rolling deployments",
+        "priority": "Conditional",
+        "body": "Replace instances in batches while maintaining enough healthy capacity for incoming work."
+      },
+      {
+        "name": "Change approval",
+        "priority": "Must",
+        "body": "Match review depth to risk. A data conversion deserves explicit recovery evidence and an accountable reviewer."
+      },
+      {
+        "name": "Emergency changes",
+        "priority": "Must",
+        "body": "Define a fast review path during incidents. Record decisions and follow up on skipped checks."
+      }
+    ]
+  },
+  {
+    "num": "23",
+    "title": "Automatic Updates & On-Premise Lifecycle",
+    "lesson": "14-5",
+    "exercise": "Design a safe upgrade for a hospital with intermittent connectivity. Rehearse losing power halfway through the change.",
+    "reading": [
+      [
+        "Kubernetes Updating Applications",
+        "https://kubernetes.io/docs/tutorials/kubernetes-basics/update/update-intro/"
+      ],
+      [
+        "The Update Framework",
+        "https://theupdateframework.io/"
+      ]
+    ],
+    "topics": [
+      {
+        "name": "Update agent",
+        "priority": "Conditional",
+        "body": "A local updater checks eligibility, retrieves releases and records progress so interrupted steps can resume."
+      },
+      {
+        "name": "Signed update packages",
+        "priority": "Must",
+        "body": "Verify that a trusted publisher approved the package before installing it. Protect signing authority separately."
+      },
+      {
+        "name": "Release manifests",
+        "priority": "Must",
+        "body": "A manifest lists version, compatible systems, file identities and prerequisites for a release."
+      },
+      {
+        "name": "Artifact hashes",
+        "priority": "Must",
+        "body": "Compare the file’s computed fingerprint with a trusted expected value to detect damaged downloads."
+      },
+      {
+        "name": "Update channels",
+        "priority": "Should",
+        "body": "Separate early adopters from stable installations. Promote a tested version only after reviewing outcomes."
+      },
+      {
+        "name": "Staged downloads",
+        "priority": "Should",
+        "body": "Download into temporary storage and verify completeness before changing the running installation."
+      },
+      {
+        "name": "Customer approval modes",
+        "priority": "Must",
+        "body": "Let administrators choose automatic installation, scheduled approval or a manual maintenance step."
+      },
+      {
+        "name": "Maintenance windows",
+        "priority": "Should",
+        "body": "Reserve enough time for installation, validation and recovery. Display the schedule in the customer’s time zone."
+      },
+      {
+        "name": "Database migration during upgrade",
+        "priority": "Must",
+        "body": "Introduce compatible fields first. Keep old readers working until every node has upgraded."
+      },
+      {
+        "name": "Post-update health checks",
+        "priority": "Must",
+        "body": "Check that the new version can open stored data and complete a representative operation."
+      },
+      {
+        "name": "Automatic rollback",
+        "priority": "Must",
+        "body": "Revert on a failed readiness check only if the previous release can still understand current data."
+      },
+      {
+        "name": "Downgrade protection",
+        "priority": "Must",
+        "body": "Track the oldest safe version so an ordinary update cannot silently restore obsolete behavior."
+      },
+      {
+        "name": "Release revocation",
+        "priority": "Should",
+        "body": "Mark a faulty release ineligible for future installs and notify sites already using it."
+      },
+      {
+        "name": "Offline/air-gapped updates",
+        "priority": "Conditional",
+        "body": "Carry a signed bundle and verification information through an approved transfer process for disconnected systems."
+      },
+      {
+        "name": "Update-server outage behavior",
+        "priority": "Must",
+        "body": "Keep the installed product working when update checks fail. Retry later and surface stale status."
+      },
+      {
+        "name": "Update audit trail",
+        "priority": "Must",
+        "body": "Record previous version, new version, approval, timestamps and result so support can reconstruct a failed upgrade."
+      }
+    ]
+  }
+]

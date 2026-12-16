@@ -1,0 +1,810 @@
+[
+  {
+    "num": "24",
+    "title": "Licensing, Entitlements & Activation",
+    "lesson": "18-3",
+    "exercise": "Choose a pricing model for a classroom tool used on shared computers. Explain what should happen during exam-day downtime.",
+    "reading": [
+      [
+        "SPDX",
+        "https://spdx.dev/"
+      ],
+      [
+        "OAuth 2.0 Resources",
+        "https://oauth.net/"
+      ]
+    ],
+    "topics": [
+      {
+        "name": "License models",
+        "priority": "Must",
+        "body": "Per-seat plans count people while usage plans count work. Compare a quiet month with exam week."
+      },
+      {
+        "name": "Entitlements",
+        "priority": "Must",
+        "body": "Translate a purchased plan into specific rights, such as twenty editors and unlimited readers."
+      },
+      {
+        "name": "Feature gating",
+        "priority": "Must",
+        "body": "Check plan rules where the action executes. A disabled button is useful feedback but cannot enforce a quota."
+      },
+      {
+        "name": "Activation",
+        "priority": "Conditional",
+        "body": "Associate a purchase with a particular installation. Plan a transfer process when a laptop is replaced."
+      },
+      {
+        "name": "License signing",
+        "priority": "Must",
+        "body": "A publisher’s signature lets an offline app check that issued rights have not been changed."
+      },
+      {
+        "name": "License server",
+        "priority": "Conditional",
+        "body": "A central service can allocate concurrent seats. Decide how to reclaim a seat after a device disappears."
+      },
+      {
+        "name": "Offline licensing",
+        "priority": "Conditional",
+        "body": "A time-limited local grant lets a train crew work through tunnels. Renewal needs a later connection."
+      },
+      {
+        "name": "Grace periods",
+        "priority": "Must",
+        "body": "Allow temporary continued use after renewal fails. Show the remaining time and a clear recovery path."
+      },
+      {
+        "name": "License revocation",
+        "priority": "Conditional",
+        "body": "Withdrawing a grant takes effect only when a device learns about it or the grant expires."
+      },
+      {
+        "name": "Maintenance/update rights",
+        "priority": "Must",
+        "body": "Track eligibility for new releases separately from the right to keep running an older one."
+      },
+      {
+        "name": "License outage behavior",
+        "priority": "Must",
+        "body": "Define which actions remain available if verification is unreachable. Preserve access to already created work."
+      },
+      {
+        "name": "Clock tampering",
+        "priority": "Conditional",
+        "body": "Local time can be unreliable. Use trusted renewal records and provide support for legitimate clock corrections."
+      },
+      {
+        "name": "License audit",
+        "priority": "Should",
+        "body": "Record grants, changes and assigned seats. Reconcile totals without tracking every user action."
+      }
+    ]
+  },
+  {
+    "num": "25",
+    "title": "Intellectual Property & Code Protection",
+    "lesson": "18-6",
+    "exercise": "A client wants offline deployment of a proprietary model. List what must ship and what you can reasonably protect.",
+    "reading": [
+      [
+        "OWASP Code Obfuscation",
+        "https://owasp.org/www-community/controls/Code_Obfuscation"
+      ],
+      [
+        "WIPO IP Resources",
+        "https://www.wipo.int/about-ip/en/"
+      ]
+    ],
+    "topics": [
+      {
+        "name": "Source distribution policy",
+        "priority": "Must",
+        "body": "Document which customers receive readable source, including third-party notices and the process for requesting it."
+      },
+      {
+        "name": "Binary distribution",
+        "priority": "Conditional",
+        "body": "Compiled releases still contain useful information about behavior. Review included files before distributing them."
+      },
+      {
+        "name": "Code signing",
+        "priority": "Must",
+        "body": "Signing identifies the publisher and protects integrity. A signed program can still contain defects."
+      },
+      {
+        "name": "Obfuscation",
+        "priority": "Optional",
+        "body": "Making code harder to read adds friction but also complicates debugging. Never rely on it to keep credentials secret."
+      },
+      {
+        "name": "Server-side IP placement",
+        "priority": "Must",
+        "body": "Keeping sensitive logic on a service limits distribution but creates a network requirement and operating cost."
+      },
+      {
+        "name": "Tamper detection",
+        "priority": "Conditional",
+        "body": "Compare installed components with authenticated release records and offer a supported repair path for unexpected changes."
+      },
+      {
+        "name": "Watermarking/fingerprinting",
+        "priority": "Optional",
+        "body": "Distinct build markers can help identify a distribution channel. Consider privacy and possible misattribution."
+      },
+      {
+        "name": "Employee IP ownership",
+        "priority": "Must",
+        "body": "Document how employment agreements address created work and pre-existing projects. Refer ownership questions to counsel."
+      },
+      {
+        "name": "Contractor IP ownership",
+        "priority": "Must",
+        "body": "Clarify deliverables, rights and third-party contributions in writing before integrating outside work."
+      },
+      {
+        "name": "Reverse-engineering threat model",
+        "priority": "Must",
+        "body": "Assume recipients can study locally distributed behavior. Choose boundaries based on what disclosure would actually cost."
+      }
+    ]
+  },
+  {
+    "num": "26",
+    "title": "Privacy & Data Governance",
+    "lesson": "13-6",
+    "exercise": "Map every copy of a student’s email address. Follow a deletion request through search, analytics and recovery.",
+    "reading": [
+      [
+        "NIST Privacy Framework",
+        "https://www.nist.gov/privacy-framework"
+      ],
+      [
+        "ICO Guide to Data Protection",
+        "https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/"
+      ]
+    ],
+    "topics": [
+      {
+        "name": "Data inventory",
+        "priority": "Must",
+        "body": "List fields, owners, destinations and copies. A customer’s email may also appear in receipts and logs."
+      },
+      {
+        "name": "Data classification",
+        "priority": "Must",
+        "body": "Group data by potential harm. Public catalog entries and private medical records need different handling."
+      },
+      {
+        "name": "Data minimization",
+        "priority": "Must",
+        "body": "An age check might need only an eligibility result. Avoid storing a full birth date without a purpose."
+      },
+      {
+        "name": "Purpose limitation",
+        "priority": "Must",
+        "body": "Evaluate a new advertising use separately from the original reason for collecting delivery addresses."
+      },
+      {
+        "name": "Retention policy",
+        "priority": "Must",
+        "body": "Set an expiry rule per category and test it. Include exports and temporary files in the inventory."
+      },
+      {
+        "name": "Deletion workflows",
+        "priority": "Must",
+        "body": "Track removal across primary stores, indexes and replicas. Prevent a later restore from resurrecting removed accounts."
+      },
+      {
+        "name": "Data export",
+        "priority": "Should",
+        "body": "Package an authenticated user’s records in a readable format while protecting information about other people."
+      },
+      {
+        "name": "Data residency",
+        "priority": "Conditional",
+        "body": "Map where storage, processing and support access happen. A regional database may still feed global logs."
+      },
+      {
+        "name": "Data processing records",
+        "priority": "Conditional",
+        "body": "Keep an accountable record of purposes, affected people, data flows and retention decisions."
+      },
+      {
+        "name": "Privacy by design",
+        "priority": "Must",
+        "body": "Review collection before building a form. Default to the least exposure that still supports the task."
+      },
+      {
+        "name": "Privacy incident response",
+        "priority": "Must",
+        "body": "Limit further exposure, preserve facts and involve privacy specialists early to assess impact and communication duties."
+      }
+    ]
+  },
+  {
+    "num": "27",
+    "title": "Compliance & Control Frameworks",
+    "lesson": "18-6",
+    "exercise": "Take one control, such as reviewing access, and identify its owner, test, evidence and next review. Confirm scope with specialists.",
+    "reading": [
+      [
+        "NIST Cybersecurity Framework",
+        "https://www.nist.gov/cyberframework"
+      ],
+      [
+        "CIS Controls",
+        "https://www.cisecurity.org/controls"
+      ]
+    ],
+    "topics": [
+      {
+        "name": "Control mapping",
+        "priority": "Must",
+        "body": "Translate an objective into an operating practice and proof. Link one review record to multiple relevant requirements."
+      },
+      {
+        "name": "ISO/IEC 27001",
+        "priority": "Conditional",
+        "body": "This standard describes managing information security through scoped risks, controls, evaluation and continual improvement."
+      },
+      {
+        "name": "SOC 2",
+        "priority": "Conditional",
+        "body": "An independent examination reports on controls against selected trust criteria. Read its scope and covered period."
+      },
+      {
+        "name": "NIST CSF/SSDF",
+        "priority": "Should",
+        "body": "The cybersecurity framework organizes risk outcomes. The secure development framework focuses on practices for building software."
+      },
+      {
+        "name": "CIS Benchmarks",
+        "priority": "Should",
+        "body": "Benchmarks give technology-specific configuration recommendations. Test compatibility and document justified deviations."
+      },
+      {
+        "name": "OWASP guidance",
+        "priority": "Must",
+        "body": "Community resources describe recurring application risks and verification expectations. Use them during design and review."
+      },
+      {
+        "name": "PCI DSS",
+        "priority": "Conditional",
+        "body": "Payment card data flows help determine scope. Ask the payment specialist what remains after using hosted checkout."
+      },
+      {
+        "name": "HIPAA",
+        "priority": "Conditional",
+        "body": "For US health information, first establish the organizations’ roles and which records are protected."
+      },
+      {
+        "name": "GDPR",
+        "priority": "Conditional",
+        "body": "For personal data in scope under EU rules, map processing purposes, legal bases and ways to handle rights requests."
+      },
+      {
+        "name": "India DPDP framework",
+        "priority": "Conditional",
+        "body": "For digital personal data in India, check applicable commencement dates, notices and responsibilities with qualified advisers."
+      },
+      {
+        "name": "FedRAMP",
+        "priority": "Conditional",
+        "body": "US federal cloud authorization considers a defined service boundary and continuing assessment. Identify inherited responsibilities."
+      },
+      {
+        "name": "Evidence collection",
+        "priority": "Must",
+        "body": "Collect dated records of actual operation. A policy alone cannot show whether last quarter’s review happened."
+      },
+      {
+        "name": "Risk acceptance",
+        "priority": "Must",
+        "body": "Document remaining exposure, alternatives, decision owner and expiry. Revisit the choice when conditions change."
+      }
+    ]
+  },
+  {
+    "num": "28",
+    "title": "Customer & Enterprise Administration",
+    "lesson": "13-3",
+    "exercise": "Sketch an admin console for a university. Walk through onboarding a lecturer, investigating a fault and revoking access.",
+    "reading": [
+      [
+        "Microsoft Entra ID Docs",
+        "https://learn.microsoft.com/en-us/entra/identity/"
+      ],
+      [
+        "SCIM RFC",
+        "https://www.rfc-editor.org/rfc/rfc7644"
+      ]
+    ],
+    "topics": [
+      {
+        "name": "Admin console",
+        "priority": "Must",
+        "body": "Put organization identity and action scope next to powerful controls. Preview the affected users before applying changes."
+      },
+      {
+        "name": "Role management",
+        "priority": "Must",
+        "body": "Bundle permissions by job. Preview what a person gains and loses when moving from editor to reviewer."
+      },
+      {
+        "name": "User lifecycle",
+        "priority": "Must",
+        "body": "Track invitation, activation, suspension and removal. Decide who inherits documents when their owner leaves."
+      },
+      {
+        "name": "Tenant administration",
+        "priority": "Conditional",
+        "body": "Let delegated admins manage only their organization. Keep operator-wide controls separate and clearly identified."
+      },
+      {
+        "name": "Audit viewer",
+        "priority": "Must",
+        "body": "Filter activity by actor, time and resource so an administrator can explain who changed a setting."
+      },
+      {
+        "name": "Diagnostics",
+        "priority": "Must",
+        "body": "Show component versions and recent check results. Hide secrets and unnecessary personal details."
+      },
+      {
+        "name": "Health status",
+        "priority": "Must",
+        "body": "Distinguish unavailable, degraded and unknown. A green check from yesterday can mislead someone today."
+      },
+      {
+        "name": "Configuration UI",
+        "priority": "Should",
+        "body": "Display units, valid ranges and defaults. Show a proposed change before saving it."
+      },
+      {
+        "name": "Backup management",
+        "priority": "Conditional",
+        "body": "Show the last successful backup and last verified restore separately. They answer different recovery questions."
+      },
+      {
+        "name": "Update management",
+        "priority": "Conditional",
+        "body": "Report installed and eligible versions, prerequisites and the next maintenance window."
+      },
+      {
+        "name": "License management",
+        "priority": "Conditional",
+        "body": "Show assigned and remaining seats with renewal dates and a way to reclaim unused seats."
+      },
+      {
+        "name": "Support bundle",
+        "priority": "Should",
+        "body": "Package selected diagnostic records with a preview. Let customers inspect what they are about to share."
+      }
+    ]
+  },
+  {
+    "num": "29",
+    "title": "Multi-Tenancy & Isolation",
+    "lesson": "13-3",
+    "exercise": "Two schools both create class 42. Trace one school’s request through cache, storage and background processing.",
+    "reading": [
+      [
+        "OWASP Multi-Tenant Cheat Sheet",
+        "https://cheatsheetseries.owasp.org/"
+      ],
+      [
+        "AWS SaaS Factory",
+        "https://aws.amazon.com/partners/programs/saas-factory/"
+      ]
+    ],
+    "topics": [
+      {
+        "name": "Tenant isolation model",
+        "priority": "Must",
+        "body": "Shared tables save resources. Separate databases simplify independent recovery while multiplying operational work."
+      },
+      {
+        "name": "Tenant-aware authorization",
+        "priority": "Must",
+        "body": "Check membership and action rights for the current organization on every access to a shared resource."
+      },
+      {
+        "name": "Tenant-aware caching",
+        "priority": "Must",
+        "body": "Include the organization in keys. Class 42 at one school must never reuse another school’s result."
+      },
+      {
+        "name": "Tenant-aware queues",
+        "priority": "Must",
+        "body": "Carry verified organization context to background workers. Allocate processing fairly when one client creates many jobs."
+      },
+      {
+        "name": "Tenant-aware storage",
+        "priority": "Must",
+        "body": "Scope indexes, uniqueness rules and file paths to their owner. Test restores at the same boundary."
+      },
+      {
+        "name": "Cross-tenant testing",
+        "priority": "Must",
+        "body": "Use two test organizations with overlapping local IDs. Check that exports contain only the intended records."
+      },
+      {
+        "name": "Tenant provisioning",
+        "priority": "Must",
+        "body": "Create defaults, roles and storage in repeatable steps. Retrying setup should still produce one organization."
+      },
+      {
+        "name": "Tenant deletion",
+        "priority": "Must",
+        "body": "Track cleanup across files, search, scheduled jobs and copies. Respect applicable retention holds."
+      },
+      {
+        "name": "Tenant migration",
+        "priority": "Conditional",
+        "body": "Copy one organization, reconcile changes, verify counts and switch routing with a recovery window."
+      },
+      {
+        "name": "Noisy-neighbor controls",
+        "priority": "Should",
+        "body": "Cap expensive work per customer and reserve shared capacity. One large export should leave interactive requests responsive."
+      }
+    ]
+  },
+  {
+    "num": "30",
+    "title": "Customer Support, SLA & Service Operations",
+    "lesson": "12-6",
+    "exercise": "Draft a support plan for a weekend launch. What if a single customer loses access while overall uptime stays high?",
+    "reading": [
+      [
+        "Google SRE",
+        "https://sre.google/"
+      ],
+      [
+        "Atlassian Incident Management",
+        "https://www.atlassian.com/incident-management"
+      ]
+    ],
+    "topics": [
+      {
+        "name": "Support tiers",
+        "priority": "Should",
+        "body": "Define coverage hours, contact methods and response objectives for each plan. Distinguish acknowledgement from resolution."
+      },
+      {
+        "name": "Severity definitions",
+        "priority": "Must",
+        "body": "Rate cases using business impact, reach and available workarounds so responders prioritize consistently."
+      },
+      {
+        "name": "SLA/SLO alignment",
+        "priority": "Must",
+        "body": "An internal recovery target needs margin for diagnosis and customer communication before an external commitment is missed."
+      },
+      {
+        "name": "Escalation process",
+        "priority": "Must",
+        "body": "Set time or impact triggers for bringing in specialists. Keep one named person responsible for customer updates."
+      },
+      {
+        "name": "Maintenance communication",
+        "priority": "Must",
+        "body": "Give affected customers dates with time zones, expected disruption, workarounds and a completion message."
+      },
+      {
+        "name": "Knowledge base",
+        "priority": "Should",
+        "body": "Turn recurring questions into searchable articles using the language customers use. Assign a review date."
+      },
+      {
+        "name": "Troubleshooting guides",
+        "priority": "Must",
+        "body": "Start with symptoms and safe checks. Provide expected results and a stopping point for escalation."
+      },
+      {
+        "name": "Secure remote support",
+        "priority": "Conditional",
+        "body": "Require customer consent, temporary scoped access and an activity record. End the session when the task finishes."
+      },
+      {
+        "name": "Customer incident communication",
+        "priority": "Must",
+        "body": "Explain impact in plain language. Continue scheduled updates even when the investigation has no new conclusion."
+      },
+      {
+        "name": "Support data handling",
+        "priority": "Must",
+        "body": "Collect the smallest useful sample and limit who can see it. Remove it when no longer required."
+      }
+    ]
+  },
+  {
+    "num": "31",
+    "title": "Documentation & Knowledge Management",
+    "lesson": "18-1",
+    "exercise": "Hand an unfamiliar teammate a new service. Observe where they get stuck starting, deploying and restoring it.",
+    "reading": [
+      [
+        "Diátaxis Documentation",
+        "https://diataxis.fr/"
+      ],
+      [
+        "Write the Docs",
+        "https://www.writethedocs.org/guide/"
+      ]
+    ],
+    "topics": [
+      {
+        "name": "README",
+        "priority": "Must",
+        "body": "Give readers the purpose, quickest working example, expected result and links to deeper material."
+      },
+      {
+        "name": "Developer guide",
+        "priority": "Must",
+        "body": "Explain setup, project layout and how to run one focused test. Verify instructions from a clean checkout."
+      },
+      {
+        "name": "Architecture documentation",
+        "priority": "Must",
+        "body": "Pair a system context drawing with component responsibilities and the reasons behind important boundaries."
+      },
+      {
+        "name": "API documentation",
+        "priority": "Must",
+        "body": "Show one successful request and a recoverable error. Specify authentication, limits and version compatibility."
+      },
+      {
+        "name": "Deployment documentation",
+        "priority": "Must",
+        "body": "List prerequisites, rollout steps, success checks and how to return to a known working version."
+      },
+      {
+        "name": "Operations runbooks",
+        "priority": "Must",
+        "body": "Write action-oriented steps for a known symptom. Include expected output and escalation criteria."
+      },
+      {
+        "name": "Security documentation",
+        "priority": "Must",
+        "body": "Explain trust boundaries, supported releases and how to report a concern privately."
+      },
+      {
+        "name": "Disaster recovery runbook",
+        "priority": "Must",
+        "body": "Identify who declares a disaster, the restore order and how to verify that service is safe to reopen."
+      },
+      {
+        "name": "Upgrade guide",
+        "priority": "Must",
+        "body": "State supported starting versions, prerequisites, backup requirements and incompatible changes."
+      },
+      {
+        "name": "Administrator guide",
+        "priority": "Must",
+        "body": "Organize around recurring tasks like adding a team, assigning rights and checking usage."
+      },
+      {
+        "name": "Customer/user documentation",
+        "priority": "Must",
+        "body": "Start with the outcome someone wants. Show the shortest path and what success looks like."
+      },
+      {
+        "name": "Decision records",
+        "priority": "Must",
+        "body": "Capture context, options, choice and consequences. Link later decisions when assumptions change."
+      },
+      {
+        "name": "Documentation ownership",
+        "priority": "Should",
+        "body": "Name a maintainer and review trigger for each guide. Update affected instructions alongside code changes."
+      }
+    ]
+  },
+  {
+    "num": "32",
+    "title": "Governance, Ownership & Decision Making",
+    "lesson": "18-6",
+    "exercise": "A team wants to bypass a release rule for a week. Record who decides, the remaining risk and when to revisit it.",
+    "reading": [
+      [
+        "NIST Risk Management Framework",
+        "https://csrc.nist.gov/projects/risk-management/about-rmf"
+      ],
+      [
+        "ADR GitHub",
+        "https://adr.github.io/"
+      ]
+    ],
+    "topics": [
+      {
+        "name": "Ownership matrix",
+        "priority": "Must",
+        "body": "Map each service to a team, backup team and contact route. Check that shared dependencies have owners too."
+      },
+      {
+        "name": "RACI",
+        "priority": "Should",
+        "body": "Separate who performs work, who is accountable, who gives advice and who needs an update."
+      },
+      {
+        "name": "Approval roles",
+        "priority": "Must",
+        "body": "Specify who can authorize which changes and who substitutes during absence. Avoid informal bottlenecks."
+      },
+      {
+        "name": "Separation of duties",
+        "priority": "Must",
+        "body": "For sensitive actions, split proposing and approving between independent people so mistakes receive a second look."
+      },
+      {
+        "name": "Change management",
+        "priority": "Must",
+        "body": "Track a proposal from impact assessment through rollout and verification. Match ceremony to reversibility."
+      },
+      {
+        "name": "Exception management",
+        "priority": "Must",
+        "body": "Give temporary departures an owner, compensating measures and expiry. Review before renewing."
+      },
+      {
+        "name": "Policy lifecycle",
+        "priority": "Should",
+        "body": "Draft, review, communicate and periodically revise organizational rules. Retire instructions that no longer apply."
+      },
+      {
+        "name": "Risk register",
+        "priority": "Must",
+        "body": "Track likelihood, impact, owner and mitigation for each concern. Update estimates as evidence changes."
+      },
+      {
+        "name": "Auditability",
+        "priority": "Must",
+        "body": "Preserve the link between request, approval, deployed change and observed outcome so decisions can be reconstructed."
+      }
+    ]
+  },
+  {
+    "num": "33",
+    "title": "Internal Company Security",
+    "lesson": "13-2",
+    "exercise": "An engineer joins, changes teams and leaves. Trace their laptop, accounts and privileged roles through each step.",
+    "reading": [
+      [
+        "CISA Cyber Guidance",
+        "https://www.cisa.gov/topics/cybersecurity-best-practices"
+      ],
+      [
+        "NIST Cybersecurity",
+        "https://www.nist.gov/cyberframework"
+      ]
+    ],
+    "topics": [
+      {
+        "name": "Employee onboarding",
+        "priority": "Must",
+        "body": "Start from a job-specific access bundle and assigned device. Confirm the new teammate can use approved tools."
+      },
+      {
+        "name": "Employee offboarding",
+        "priority": "Must",
+        "body": "Revoke active access, recover equipment and transfer ownership of shared resources when someone leaves."
+      },
+      {
+        "name": "Privileged access management",
+        "priority": "Must",
+        "body": "Issue elevated rights for a defined task and limited time. Review the record after use."
+      },
+      {
+        "name": "MFA",
+        "priority": "Must",
+        "body": "Combine independent ways to verify identity. Plan recovery for someone who loses an enrolled device."
+      },
+      {
+        "name": "Password manager",
+        "priority": "Must",
+        "body": "A managed vault generates distinct credentials and controls sharing. Establish a tested account recovery process."
+      },
+      {
+        "name": "Endpoint security",
+        "priority": "Must",
+        "body": "Maintain device inventory, supported software and managed protection. Have a response plan for a missing laptop."
+      },
+      {
+        "name": "Cloud access reviews",
+        "priority": "Must",
+        "body": "Compare cloud role assignments with actual responsibilities. Remove obsolete grants and document exceptions."
+      },
+      {
+        "name": "Production access reviews",
+        "priority": "Must",
+        "body": "Ask who still needs live customer access and whether a narrower support workflow would suffice."
+      },
+      {
+        "name": "Vendor risk management",
+        "priority": "Should",
+        "body": "Identify which suppliers handle sensitive information. Evaluate their controls, dependencies and exit options."
+      },
+      {
+        "name": "Security training",
+        "priority": "Should",
+        "body": "Use role-specific practice. Have a support agent rehearse verifying identity before changing an account."
+      }
+    ]
+  },
+  {
+    "num": "34",
+    "title": "Incident Response & Security Operations",
+    "lesson": "12-6",
+    "exercise": "Rehearse a mistaken public file share with fictional records. Assign coordination, recovery and communication roles.",
+    "reading": [
+      [
+        "NIST Incident Response",
+        "https://csrc.nist.gov/publications/detail/sp/800-61/rev-2/final"
+      ],
+      [
+        "CISA Incident Response",
+        "https://www.cisa.gov/topics/cyber-threats-and-advisories"
+      ]
+    ],
+    "topics": [
+      {
+        "name": "Incident response plan",
+        "priority": "Must",
+        "body": "Agree on contacts, authority, secure communication and response phases before an incident begins."
+      },
+      {
+        "name": "Security incident classification",
+        "priority": "Must",
+        "body": "Classify by affected information, scope and ongoing impact. Reassess as facts emerge."
+      },
+      {
+        "name": "Detection",
+        "priority": "Must",
+        "body": "Compare observed activity with expected behavior and investigate meaningful changes. Keep sensitive records protected."
+      },
+      {
+        "name": "Triage",
+        "priority": "Must",
+        "body": "Confirm the signal, identify likely impact and assign a response owner. Separate observations from guesses."
+      },
+      {
+        "name": "Containment",
+        "priority": "Must",
+        "body": "Limit further harm while preserving evidence. Choose a reversible restriction when its scope is uncertain."
+      },
+      {
+        "name": "Eradication",
+        "priority": "Must",
+        "body": "Address the underlying cause across affected environments. Verify the corrective change independently."
+      },
+      {
+        "name": "Recovery",
+        "priority": "Must",
+        "body": "Restore operations in stages and watch critical indicators before returning to normal service."
+      },
+      {
+        "name": "Evidence preservation",
+        "priority": "Must",
+        "body": "Preserve original records with timestamps, access history and documented handling. Work from authorized copies."
+      },
+      {
+        "name": "Customer notification",
+        "priority": "Conditional",
+        "body": "Coordinate factual notices with responsible specialists. Explain who is affected and what assistance is available."
+      },
+      {
+        "name": "Security postmortem",
+        "priority": "Must",
+        "body": "Review the timeline, delayed decisions and recovery gaps. Track improvements through a follow-up exercise."
+      },
+      {
+        "name": "Vulnerability disclosure",
+        "priority": "Should",
+        "body": "Publish a private reporting route, acknowledge submissions and coordinate disclosure after responsible review."
+      }
+    ]
+  }
+]

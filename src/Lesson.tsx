@@ -1,3 +1,4 @@
+import { CopyPrompt, Terms, definitionFor } from './Reader'
 import { useEffect, useRef, useState } from 'react'
 import {
   ArrowLeft,
@@ -126,7 +127,9 @@ function Quiz({ l, daily = false }: { l: Topic; daily?: boolean }) {
         <Brain size={17} />
         {daily ? 'Daily challenge' : 'Check your intuition'}
       </div>
-      <h2>{l.question}</h2>
+      <h2>
+        <Terms>{l.question}</Terms>
+      </h2>
       {order.map((ok, i) => (
         <button
           key={i}
@@ -149,7 +152,9 @@ function Quiz({ l, daily = false }: { l: Topic; daily?: boolean }) {
                 : 'Lesson complete · Added to review'
               : 'Try another approach'}
           </strong>
-          <p>{l.why}</p>
+          <p>
+            <Terms>{l.why}</Terms>
+          </p>
           {correct ? (
             <a
               className="primary small"
@@ -251,7 +256,8 @@ function Guide({ l }: { l: Topic }) {
   }, [thread])
   function ask(q: string, a?: string) {
     if (!q.trim()) return
-    const topic = a ? undefined : findTopics(q)[0]
+    const definition = definitionFor(q)
+    const topic = a || definition ? undefined : findTopics(q)[0]
     const terms = matchingTerms(q)
     const term =
       terms.length === 1 && words(q).length <= 2
@@ -264,6 +270,7 @@ function Guide({ l }: { l: Topic }) {
         topic,
         a:
           a ??
+          definition ??
           term ??
           topic?.idea ??
           'I couldn’t match that to the course. Try a term like quorum, DNS or replication.',
@@ -283,7 +290,7 @@ function Guide({ l }: { l: Topic }) {
           <div key={i}>
             <div className="you">{q}</div>
             <div className="reply">
-              {a}
+              <Terms>{a}</Terms>
               {topic && <a href={link(topic.id)}>{topic.title} →</a>}
             </div>
           </div>
@@ -337,7 +344,10 @@ function Guide({ l }: { l: Topic }) {
   )
 }
 function Glossary({ l }: { l: Topic }) {
-  const terms = matchingTerms([l.hook, l.idea, l.example, l.title].join(' '), true)
+  const terms = matchingTerms(
+    [l.hook, l.idea, l.example, l.title].join(' '),
+    true,
+  )
   const [active, set] = useState('')
   if (!terms.length) return null
   return (
@@ -354,7 +364,17 @@ function Glossary({ l }: { l: Topic }) {
           </button>
         ))}
       </div>
-      {active && <p role="status">{definitions[active]}</p>}
+      {active && (
+        <p role="status">
+          {definitions[active]}{' '}
+          <a
+            className="text-link"
+            href={'#/glossary/' + encodeURIComponent(active.toLowerCase())}
+          >
+            Full explanation →
+          </a>
+        </p>
+      )}
     </div>
   )
 }
@@ -383,7 +403,7 @@ export function Lesson({ id }: { id: string }) {
         <h1>{l.title}</h1>
         <div className="hook">
           <CircleHelp size={21} />
-          {l.hook}
+          <Terms>{l.hook}</Terms>
         </div>
         {l.studio && (
           <>
@@ -402,7 +422,9 @@ export function Lesson({ id }: { id: string }) {
         {show && (
           <>
             <h2>{l.studio ? 'Reference design' : 'The idea'}</h2>
-            <p>{l.idea}</p>
+            <p>
+              <Terms>{l.idea}</Terms>
+            </p>
             <Glossary l={l} />
             {l.studio && <Diagram id={l.id} solution />}
             <section className="example">
@@ -410,20 +432,27 @@ export function Lesson({ id }: { id: string }) {
                 <Lightbulb size={18} />
                 {l.studio ? 'Pressure test' : 'In practice'}
               </h3>
-              <p>{l.example}</p>
+              <p>
+                <Terms>{l.example}</Terms>
+              </p>
             </section>
           </>
         )}
         {l.lab && <Simulation key={id} id={l.lab} />}
+        <CopyPrompt title={l.title} context={l.hook + ' ' + l.question} />
         <Watch id={id} />
         {review && (
           <section className="panel block review">
             <div className="eyebrow">Module challenge</div>
             <h3>{review[0]}</h3>
-            <p>{review[1]}</p>
+            <p>
+              <Terms>{review[1]}</Terms>
+            </p>
             <details>
               <summary>See a worked answer</summary>
-              <p>{review[2]}</p>
+              <p>
+                <Terms>{review[2]}</Terms>
+              </p>
             </details>
           </section>
         )}

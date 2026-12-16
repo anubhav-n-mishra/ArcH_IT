@@ -1,0 +1,154 @@
+system design|Choosing the parts of a product, their responsibilities, how they communicate and what happens when something fails.
+architecture|The main structure of a system and the decisions that shape how it can change.
+HLD|High-level design describes major components, the data they own and the journeys between them.
+LLD|Low-level design describes objects, functions, state changes and rules inside a component.
+UML|Unified Modeling Language. Shared drawing conventions for classes, interactions and other views of software.
+class|A description of a kind of object, the information it holds and the actions it offers.
+object|One particular instance of a type, such as the order you just placed.
+method|An action defined by a class or object. Calling order.total() asks an order for its total.
+attribute|A named property of something, such as the color of a product.
+function|A named or reusable set of instructions that can take input and produce a result.
+variable|A name used to refer to a value in a program.
+data|Information a computer can represent, such as an ordered list of seat numbers.
+program|A set of instructions for a computer to carry out.
+HTML|HyperText Markup Language describes the structure of a web page using tags such as <h1> for a heading.
+browser|An app that retrieves and displays web pages and runs their interactive code.
+JavaScript|A programming language that can make a page respond to actions such as a click.
+UI|User interface. The controls and information a person interacts with.
+ID|An identifier distinguishes an item from other items in a particular collection.
+byte|Eight binary digits. The letter A takes one byte in the UTF-8 text encoding.
+MB|A megabyte is one million bytes. A mebibyte is 1,048,576 bytes.
+GB|A gigabyte is one billion bytes, or 1,000 megabytes.
+ms|Milliseconds. One thousand milliseconds make one second.
+service|A program offering a particular capability to callers, such as confirming bookings.
+request|A message asking a component to perform work or return information.
+response|The result sent back to the caller, including any error.
+network|Connections and rules that let computers exchange information.
+protocol|An agreement about how messages are formatted and exchanged.
+packet|A small unit of information sent across a network with addressing information.
+routing|Choosing the destination or next step for a message.
+router|A device or program that forwards packets between networks.
+endpoint|A point of interaction with a service. An HTTP endpoint typically has a method and a path.
+port|A number distinguishing network endpoints on a host, such as 443 for HTTPS.
+NAT|Network address translation rewrites network addresses, allowing devices to share a public address.
+CNAME|A DNS record that points an alias to its canonical name.
+AAAA|A DNS record that associates a name with an IPv6 address.
+QUIC|A secure transport protocol over UDP supporting multiple independent streams in a connection.
+PUT|An HTTP method asking to create or replace the state at a chosen address.
+DELETE|An HTTP method asking to remove the association between a resource and its address.
+URI|Uniform Resource Identifier. A string identifying a resource. A URL is one kind of URI.
+GraphQL|An API query language that lets a caller specify which related fields to return.
+serialization|Converting an in-memory value to a format that can be stored or sent.
+polling|Asking repeatedly whether anything has changed.
+WebSocket|A long-lived two-way channel that lets either side send messages.
+webhook|An HTTP callback sent to a registered receiver when an event occurs.
+pagination|Returning results in groups small enough to display or transfer efficiently.
+cursor|A position marker used to request the next group of results.
+availability|How often a service is usable when its customers need it.
+durability|The ability to preserve accepted data through failures.
+reliability|How consistently a system performs its intended job under specified conditions.
+scaling|Changing resources or distribution of work to meet demand.
+load balancer|A component that selects a destination for each request from a group of servers.
+proxy|An intermediary that forwards requests on behalf of another participant.
+gateway|An entry point that can route and apply shared rules to incoming requests.
+rate limiting|Bounding the work accepted from a caller over time to protect capacity.
+token bucket|A rate limit with a replenishing allowance. Saved tokens allow short bursts.
+fan-out|One action creates work for multiple downstream destinations.
+autoscaling|Adjusting the number or size of running instances in response to demand.
+affinity|A routing preference that keeps related requests on the same destination.
+DDoS|Distributed denial of service. Traffic from many sources can exhaust a service’s resources. The lab models excess arrivals locally.
+operating system|Software managing a computer’s hardware and providing services to other programs.
+process|A running program with its own resources and memory space.
+thread|One sequence of execution inside a process, potentially sharing its memory with others.
+concurrency|Several tasks make progress during overlapping periods, even if they take turns.
+parallelism|Different tasks execute at the same instant using multiple resources.
+event loop|A dispatcher that picks up ready tasks, runs their handlers and returns for more.
+deadlock|Two or more tasks each wait for a resource another holds and none can proceed.
+lock|A coordination mechanism restricting simultaneous access to a resource.
+race|A situation where timing between operations can change the result.
+garbage collection|Automatic recovery of memory that a program can no longer reach.
+Little’s law|In a stable system the average number inside equals the arrival rate times average time spent inside.
+storage|Where a computer keeps information for later use.
+schema|The expected shape of data, including field names, types and constraints.
+record|A set of related values representing one item, such as an order.
+query|A request to retrieve or manipulate data in a store.
+NoSQL|A broad family of stores including document, key-value, graph and column-oriented databases.
+normalization|Organizing related facts into separate tables to reduce contradictory duplicates.
+B-tree|A balanced search tree that keeps many sorted keys per node to reduce storage reads.
+LSM|Log-structured merge. Collect changes in memory and merge sorted runs on storage over time.
+write-ahead log|A durable history written before the corresponding data pages so interrupted changes can be recovered.
+Bloom filter|A compact membership test that can rule out absent items but may report false positives.
+ACID|Atomicity, consistency, isolation and durability. Four properties used to reason about transaction guarantees.
+BASE|Basically available, soft state and eventual consistency. A design approach allowing temporary disagreement.
+MVCC|Multi-version concurrency control retains multiple record versions so readers can see a consistent snapshot.
+snapshot|A view of data at a particular point in time.
+isolation|Rules governing how concurrent operations can observe one another’s changes.
+serializability|A result equivalent to running complete transactions one at a time in some order.
+write skew|Concurrent transactions read overlapping facts and change different records, breaking a joint rule.
+two-phase commit|A coordinator asks participants to prepare before communicating the final commit or abort decision.
+saga|A sequence of local transactions with follow-up actions to compensate for earlier steps if needed.
+deduplication|Identifying repeated work or data and keeping one intended effect.
+eviction|Removing an entry to make room, often using how recently it was accessed.
+invalidation|Marking a cached value unusable because the source has changed.
+hot key|One identifier that receives a disproportionate share of requests.
+stampede|Many callers refill the same missing cache entry at once, overloading its source.
+consistent hashing|A placement scheme that limits how many keys move when nodes join or leave.
+node|An individual participant or component in a network or diagram.
+replication|Maintaining copies of data across multiple locations for availability or read capacity.
+sharding|Dividing data among stores so each owns a subset.
+consistency|Rules for which version a reader may observe after updates.
+eventual consistency|If updates stop and communication continues, copies eventually converge.
+PACELC|During a partition consider availability versus consistency. Elsewhere also consider latency versus consistency.
+Merkle tree|A tree of fingerprints used to locate differences between large sets efficiently.
+gossip|Nodes periodically exchange information with peers so updates spread through a group.
+consensus|A process for agreeing on a value or sequence despite some failures.
+Raft|A consensus algorithm with an elected leader coordinating replication of a log.
+Paxos|A family of consensus protocols using intersecting voting groups to preserve earlier agreements.
+lease|A temporary right that expires unless renewed. A paused owner may outlive its lease.
+fencing|Rejecting obsolete operations using a monotonically increasing ownership number.
+heartbeat|A periodic signal indicating recent activity. Absence can mean delay or failure.
+synchronous|The caller waits for an operation to return before continuing dependent work.
+asynchronous|Work can continue while the result of another operation is pending.
+pub/sub|Publishers send messages to a topic and independent subscribers receive them.
+outbox|A record of messages to send saved in the same transaction as the business change.
+watermark|An estimate of progress in event time used to decide when a stream window can close.
+monolith|An application whose parts are released together as a single unit.
+microservice|An independently deployable service with a focused responsibility.
+SOLID|Five design principles covering responsibility, extension, substitution, focused interfaces and dependency direction.
+composition|Building an object by combining collaborators rather than inheriting all their behavior.
+CQRS|Command query responsibility segregation separates how updates and reads are handled.
+event sourcing|Representing state by a history of facts that can be replayed.
+timeout|A limit on how long an operation may wait before the caller gives up.
+retry|A new attempt after a failure. Its safety depends on whether the previous attempt took effect.
+jitter|Small randomized timing differences that spread work across time.
+metric|A numerical observation recorded over time, such as successful requests per minute.
+trace|A connected record of work caused by a single request across multiple components.
+CIA|Confidentiality protects access, integrity protects correctness, and availability protects use.
+authentication|Establishing who or what is making a request.
+authorization|Deciding whether a particular action is allowed.
+OAuth|A framework for granting limited access to resources without sharing a user’s password.
+OpenID Connect|An identity layer on OAuth 2.0 for signing in.
+RBAC|Role-based access control assigns permissions through roles such as teacher or student.
+ABAC|Attribute-based access control evaluates properties of people, resources and context.
+tenant|An organization or customer sharing an application with other independently managed groups.
+encryption|Transforming readable data into a protected form that requires a key to recover.
+container|An isolated application environment that shares an operating system kernel with its host.
+virtual machine|A software-defined computer running its own operating system on shared hardware.
+Kubernetes|A system that schedules and manages groups of containers across machines.
+deployment|Putting a particular version of an application into an environment where it can run.
+CI|Continuous integration frequently combines changes and verifies them with automated checks.
+CD|Continuous delivery keeps tested changes ready for release. Continuous deployment also releases automatically.
+migration|A controlled change to where or how information or software is stored or operated.
+OLTP|Online transaction processing handles short business operations such as creating one purchase.
+OLAP|Online analytical processing scans and combines data to answer analytical questions.
+MapReduce|A batch approach that maps inputs into intermediate pairs and combines groups by key.
+BM25|A ranking method using term frequency, rarity and document length to estimate relevance.
+HNSW|Hierarchical navigable small world graphs organize vectors in layers for approximate nearest-neighbor lookup.
+AI|Artificial intelligence refers to software performing tasks such as recognizing images or generating language.
+embedding|A numeric representation of an item whose position can reflect similarity to others.
+vector|An ordered list of numbers, often used to represent an item in a search system.
+inference|Using a trained model to produce an output for new input.
+token|A unit used by a system. A language model processes pieces of text called tokens. Other systems use tokens for permissions or quotas.
+bottleneck|The part whose limited capacity constrains the entire path.
+capacity|The most work a component can handle in a given period under stated conditions.
+FinOps|A shared practice for engineering, finance and business teams to understand and manage technology spending.
