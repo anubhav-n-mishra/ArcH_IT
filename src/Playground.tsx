@@ -1,4 +1,9 @@
-import { useState, useRef } from 'react'
+import { Fields, Controls, Dashboard, useLive } from './Experiment'
+import { profiles, settings, linkOptions, kinds } from './profiles'
+import { template, templates } from './scenarios'
+import { Library, Roles, layout, zones, png } from './DrawingTools'
+import { migrate } from './simulator'
+import { useState, useRef, useEffect } from 'react'
 import {
   block,
   defaults,
@@ -95,7 +100,7 @@ function Traffic({ drawing: d }: { drawing: Drawing }) {
   return (
     <section className="panel sheet traffic">
       <div className="eyebrow">60 seconds · Local model</div>
-      <h2>Load simulator</h2>
+      <h2>Load simulator · Classic</h2>
       <p>
         Predict the first bottleneck, then change one setting. Results update
         live after your first run. All traffic is imaginary.
@@ -304,6 +309,23 @@ export function Playground({ id }: { id?: string }) {
   const [d, set] = useState<Drawing>(() => p.projects[key] ?? seed(lld))
   const [selected, pick] = useState(d.blocks[0]?.id ?? -1),
     [history, past] = useState<Drawing[]>([])
+  const live = useLive(d)
+  const [redo, future] = useState<Drawing[]>([]),
+    [extra, multi] = useState<number[]>([]),
+    [zoom, magnify] = useState(1),
+    [snap, grid] = useState(false),
+    [collapsed, fold] = useState<string[]>([])
+  const viewport = useRef<HTMLDivElement>(null)
+  const [view, pan] = useState({ x: 0, y: 0, w: 850, h: 540 })
+  const groups = zones(d.blocks)
+  const height = Math.max(
+    540,
+    Math.ceil(d.blocks.length / 5) * 135,
+    ...d.blocks.map((b) => b.y + 110),
+  )
+  const hidden = (b: Block) =>
+    groups.find((g) => collapsed.includes(g.path) && g.members.includes(b))
+  const chosen = (b: Block) => b.id === selected || extra.includes(b.id)
   const svg = useRef<SVGSVGElement>(null)
   const drag = useRef<{
     id: number
@@ -313,40 +335,134 @@ export function Playground({ id }: { id?: string }) {
   } | null>(null)
   const n = d.blocks.find((b) => b.id === selected)
   function save(next: Drawing, old = d) {
+    next = { ...next, version: 2 }
     if (!validDrawing(next)) {
       alert(
         'Check the diagram. Use up to 40 blocks, 120 unique arrows and valid settings.',
       )
       return
     }
+    future([])
     past((h) => [...h.slice(-29), old])
     set(next)
     update({ projects: { ...p.projects, [key]: next } }, true)
   }
+  function travel(back: boolean) {
+    const stack = back ? history : redo,
+      prev = stack.at(-1)
+    if (!prev) return
+    if (back) {
+      past(stack.slice(0, -1))
+      future([...redo, d])
+    } else {
+      future(stack.slice(0, -1))
+      past([...history, d])
+    }
+    set(prev)
+    pick(prev.blocks[0]?.id ?? -1)
+    multi([])
+    update({ projects: { ...p.projects, [key]: prev } })
+  }
+  function duplicate() {
+    const ids = new Map<number, number>()
+    let next = Math.max(-1, ...d.blocks.map((b) => b.id))
+    const copies = d.blocks.filter(chosen).map((b) => {
+      ids.set(b.id, ++next)
+      return {
+        ...b,
+        id: next,
+        x: b.x > 650 ? b.x - 30 : b.x + 30,
+        y: b.y > 400 ? b.y - 30 : b.y + 30,
+      }
+    })
+    if (!copies.length || copies.length + d.blocks.length > 40) return
+    save({
+      ...d,
+      blocks: [...d.blocks, ...copies],
+      wires: [
+        ...d.wires,
+        ...d.wires
+          .filter((w) => ids.has(w.from) && ids.has(w.to))
+          .map((w) => ({ ...w, from: ids.get(w.from)!, to: ids.get(w.to)! })),
+      ],
+    })
+    pick(copies[0].id)
+    multi(copies.slice(1).map((b) => b.id))
+  }
+  function remove() {
+    const ids = new Set(d.blocks.filter(chosen).map((b) => b.id))
+    save({
+      ...d,
+      blocks: d.blocks.filter((b) => !ids.has(b.id)),
+      wires: d.wires.filter((w) => !ids.has(w.from) && !ids.has(w.to)),
+    })
+    pick(-1)
+    multi([])
+  }
+  function syncView() {
+    const el = viewport.current
+    if (el) {
+      const scale = 850 / el.scrollWidth
+      pan({
+        x: el.scrollLeft * scale,
+        y: el.scrollTop * scale,
+        w: Math.min(850, el.clientWidth * scale),
+        h: Math.min(height, el.clientHeight * scale),
+      })
+    }
+  }
+  useEffect(() => {
+    syncView()
+    window.addEventListener('resize', syncView)
+    return () => window.removeEventListener('resize', syncView)
+  }, [zoom, height])
+  useEffect(() => {
+    function keydown(e: KeyboardEvent) {
+      if (
+        (e.target as Element)?.closest(
+          'input,select,textarea,[contenteditable]',
+        )
+      )
+        return
+      const k = e.key.toLowerCase()
+      if (e.ctrlKey || e.metaKey) {
+        if (k === 'z') travel(!e.shiftKey)
+        else if (k === 'y') travel(false)
+        else if (k === 'd') duplicate()
+        else return
+        e.preventDefault()
+      } else if (k === 'delete' && n) remove()
+      else if (k === 'escape') multi([])
+    }
+    window.addEventListener('keydown', keydown)
+    return () => window.removeEventListener('keydown', keydown)
+  })
   function modify(change: Partial<Block>) {
     save({
       ...d,
       blocks: d.blocks.map((b) => (b === n ? { ...b, ...change } : b)),
     })
   }
-  function point(e: React.PointerEvent) {
+  function point(e: { clientX: number; clientY: number }) {
     return new DOMPoint(e.clientX, e.clientY).matrixTransform(
       svg.current!.getScreenCTM()!.inverse(),
     )
   }
-  function add(kind: Kind) {
+  function add(kind: Kind, drop?: { x: number; y: number }) {
     const id = Math.max(-1, ...d.blocks.map((b) => b.id)) + 1
-    const spots = Array.from({ length: 20 }, (_, i) => ({
+    const spots = Array.from({ length: 40 }, (_, i) => ({
       x: 8 + (i % 5) * 166,
       y: 10 + Math.floor(i / 5) * 132,
     }))
-    const pos = spots.find((s) =>
-      d.blocks.every(
-        (b) => Math.abs(b.x - s.x) > 160 || Math.abs(b.y - s.y) > 102,
-      ),
-    ) ?? { x: 320, y: 30 }
+    const pos = drop ??
+      spots.find((s) =>
+        d.blocks.every(
+          (b) => Math.abs(b.x - s.x) > 160 || Math.abs(b.y - s.y) > 102,
+        ),
+      ) ?? { x: 320, y: 30 }
     save({ ...d, blocks: [...d.blocks, block(id, pos.x, pos.y, kind)] })
     pick(id)
+    multi([])
   }
   const title =
     q?.question ??
@@ -437,6 +553,116 @@ export function Playground({ id }: { id?: string }) {
         </div>
       </div>
       <section className="panel editor">
+        <Controls d={d} save={save} live={live} />
+        <Library add={add} />
+        <div className="toolbar">
+          <select
+            value=""
+            aria-label="Architecture templates"
+            onChange={(e) => {
+              save(template(+e.target.value))
+              pick(0)
+              multi([])
+              fold([])
+            }}
+          >
+            <option disabled value="">
+              Architecture templates
+            </option>
+            {templates.map((x, i) => (
+              <option value={i} key={x}>
+                {x}
+              </option>
+            ))}
+          </select>
+          <button
+            onClick={() => duplicate()}
+            disabled={
+              !n || d.blocks.filter(chosen).length + d.blocks.length > 40
+            }
+          >
+            Duplicate
+          </button>
+          <button onClick={() => save(layout(d))}>Auto layout</button>
+          <button
+            disabled={!n || !extra.length}
+            onClick={() =>
+              save({
+                ...d,
+                blocks: d.blocks.map((b) =>
+                  chosen(b) ? { ...b, y: n!.y } : b,
+                ),
+              })
+            }
+          >
+            Align row
+          </button>
+          <button
+            disabled={!n}
+            onClick={() => {
+              const name = prompt(
+                'Boundary path, e.g. Region / Zone / Network. Clear to ungroup.',
+                n?.group ?? '',
+              )
+              if (name !== null)
+                save({
+                  ...d,
+                  blocks: d.blocks.map((b) =>
+                    chosen(b)
+                      ? {
+                          ...b,
+                          group: name
+                            .split('/')
+                            .map((x) => x.trim())
+                            .filter(Boolean)
+                            .join('/'),
+                        }
+                      : b,
+                  ),
+                })
+            }}
+          >
+            Group
+          </button>
+          <label>
+            <input
+              type="checkbox"
+              checked={snap}
+              onChange={(e) => grid(e.target.checked)}
+            />{' '}
+            Snap
+          </label>
+          <label>
+            Zoom{' '}
+            <select value={zoom} onChange={(e) => magnify(+e.target.value)}>
+              {[0.75, 1, 1.5, 2, 3].map((x) => (
+                <option key={x} value={x}>
+                  {100 * x}%
+                </option>
+              ))}
+            </select>
+          </label>
+        </div>
+        <div className="toolbar">
+          <small>
+            Shift-click to select several · scroll to pan · Ctrl/Cmd Z, Shift Z,
+            D · Delete
+          </small>
+          {groups.map((g) => (
+            <button
+              key={g.path}
+              onClick={() =>
+                fold(
+                  collapsed.includes(g.path)
+                    ? collapsed.filter((x) => x !== g.path)
+                    : [...collapsed, g.path],
+                )
+              }
+            >
+              {collapsed.includes(g.path) ? '＋' : '−'} {g.path}
+            </button>
+          ))}
+        </div>
         <div className="toolbar">
           <select
             value=""
@@ -446,26 +672,20 @@ export function Playground({ id }: { id?: string }) {
             <option value="" disabled>
               ＋ Add block
             </option>
-            {Object.keys(defaults).map((k) => (
-              <option key={k}>{k}</option>
-            ))}
+            <Roles />
           </select>
-          <button
-            disabled={!history.length}
-            onClick={() => {
-              const prev = history.at(-1)!
-              past(history.slice(0, -1))
-              set(prev)
-              pick(prev.blocks[0]?.id ?? -1)
-              update({ projects: { ...p.projects, [key]: prev } })
-            }}
-          >
+          <button disabled={!history.length} onClick={() => travel(true)}>
             <Undo2 size={15} /> Undo
+          </button>
+          <button disabled={!redo.length} onClick={() => travel(false)}>
+            Redo
           </button>
           <button
             onClick={() => {
               save(seed(!!lld))
               pick(0)
+              multi([])
+              fold([])
             }}
           >
             Reset template
@@ -480,8 +700,32 @@ export function Playground({ id }: { id?: string }) {
           >
             <Download size={15} /> SVG
           </button>
-          <button onClick={() => download(JSON.stringify(d, null, 2), 'json')}>
+          <button
+            onClick={() =>
+              download(JSON.stringify(migrate(d), null, 2), 'json')
+            }
+          >
             Save JSON
+          </button>
+          <button
+            onClick={() =>
+              png(svg.current!).catch(() => alert('PNG export failed'))
+            }
+          >
+            PNG
+          </button>
+          <button
+            onClick={async () => {
+              const text = JSON.stringify(migrate(d))
+              try {
+                await navigator.clipboard.writeText(text)
+                alert('Diagram copied. Share as a JSON file.')
+              } catch {
+                download(text, 'json')
+              }
+            }}
+          >
+            Copy JSON
           </button>
           <label className="file">
             Import JSON
@@ -496,8 +740,10 @@ export function Playground({ id }: { id?: string }) {
                   if (f.size > 500000) throw Error()
                   const value = JSON.parse(await f.text())
                   if (!validDrawing(value)) throw Error()
-                  save(value)
+                  save(migrate(value))
                   pick(value.blocks[0]?.id ?? -1)
+                  multi([])
+                  fold([])
                 } catch {
                   alert('Choose an ArcH IT diagram JSON file.')
                 }
@@ -506,165 +752,336 @@ export function Playground({ id }: { id?: string }) {
           </label>
         </div>
         <div className="workspace">
-          <div className="canvas scroll">
-            <svg
-              viewBox="0 0 850 540"
-              ref={svg}
-              xmlns="http://www.w3.org/2000/svg"
-              fontFamily="Arial, sans-serif"
-              onPointerMove={(e) => {
-                const move = drag.current
-                if (!move) return
-                const pt = point(e)
-                set({
-                  ...d,
-                  blocks: d.blocks.map((b) =>
-                    b.id === move.id
-                      ? {
-                          ...b,
-                          x: Math.min(
-                            680,
-                            Math.max(0, Math.round(pt.x - move.x)),
-                          ),
-                          y: Math.min(
-                            430,
-                            Math.max(0, Math.round(pt.y - move.y)),
-                          ),
-                        }
-                      : b,
-                  ),
-                })
-              }}
-              onLostPointerCapture={() => {
-                const move = drag.current
-                if (move && move.old !== d) save(d, move.old)
-                drag.current = null
-              }}
-            >
-              <defs>
-                <pattern
-                  id="dots"
-                  width="18"
-                  height="18"
-                  patternUnits="userSpaceOnUse"
-                >
-                  <circle cx="3" cy="3" r="1" fill="#d4d4cd" />
-                </pattern>
-                <marker
-                  id="arrowhead"
-                  viewBox="0 0 10 10"
-                  refX="9"
-                  refY="5"
-                  markerWidth="6"
-                  markerHeight="6"
-                  orient="auto"
-                >
-                  <path fill="#303634" d="M0 0L10 5L0 10Z" />
-                </marker>
-              </defs>
-              <rect width="850" height="540" fill="#f8f8f4" />
-              <rect width="850" height="540" fill="url(#dots)" />
-              {!d.blocks.length && (
-                <text textAnchor="middle" x="425" y="265">
-                  Choose “Add block” to start drawing.
-                </text>
-              )}
-              {d.wires.map((w) => {
-                const a = d.blocks.find((b) => b.id === w.from)!,
-                  b = d.blocks.find((b) => b.id === w.to)!
-                const dx = b.x - a.x,
-                  dy = b.y - a.y,
-                  t = Math.min(
-                    0.49,
-                    1 / Math.max(Math.abs(dx) / 82, Math.abs(dy) / 51),
-                  )
-                return (
-                  <g key={a.id + '-' + b.id}>
-                    <line
-                      x1={a.x + 80 + t * dx}
-                      y1={a.y + 50 + t * dy}
-                      x2={b.x + 80 - t * dx}
-                      y2={b.y + 50 - t * dy}
-                      stroke="#303634"
-                      strokeWidth="2"
-                      markerEnd="url(#arrowhead)"
-                    />
-                    <text
-                      x={a.x + 80 + dx / 2}
-                      y={a.y + 42 + dy / 2}
-                      textAnchor="middle"
-                      fontSize="13"
-                      stroke="#f8f8f4"
-                      strokeWidth="5"
-                      paintOrder="stroke"
-                    >
-                      {w.label}
-                    </text>
-                  </g>
-                )
-              })}
-              {d.blocks.map((b) => (
-                <g
-                  key={b.id}
-                  transform={'translate(' + b.x + ' ' + b.y + ')'}
-                  style={{ cursor: 'grab', touchAction: 'none' }}
+          <div className="canvas scroll" ref={viewport} onScroll={syncView}>
+            <div style={{ width: zoom * 100 + '%', minWidth: zoom * 620 }}>
+              <svg
+                viewBox={`0 0 850 ${height}`}
+                ref={svg}
+                onDragOver={(e) => e.preventDefault()}
+                onDrop={(e) => {
+                  e.preventDefault()
+                  const k = e.dataTransfer.getData('application/arch') as Kind
+                  if (kinds.includes(k)) {
+                    const pt = point(e)
+                    add(k, {
+                      x: Math.max(0, Math.min(680, Math.round(pt.x - 80))),
+                      y: Math.max(
+                        0,
+                        Math.min(height - 110, Math.round(pt.y - 50)),
+                      ),
+                    })
+                  }
+                }}
+                xmlns="http://www.w3.org/2000/svg"
+                fontFamily="Arial, sans-serif"
+                onPointerMove={(e) => {
+                  const move = drag.current
+                  if (!move) return
+                  const pt = point(e)
+                  set({
+                    ...d,
+                    blocks: move.old.blocks.map((b) => {
+                      const origin = move.old.blocks.find(
+                        (x) => x.id === move.id,
+                      )!
+                      const round = (x: number) =>
+                        snap ? Math.round(x / 10) * 10 : Math.round(x)
+                      return b.id === move.id || extra.includes(b.id)
+                        ? {
+                            ...b,
+                            x: Math.min(
+                              680,
+                              Math.max(
+                                0,
+                                round(b.x + pt.x - move.x - origin.x),
+                              ),
+                            ),
+                            y: Math.min(
+                              height - 110,
+                              Math.max(
+                                0,
+                                round(b.y + pt.y - move.y - origin.y),
+                              ),
+                            ),
+                          }
+                        : b
+                    }),
+                  })
+                }}
+                onLostPointerCapture={() => {
+                  const move = drag.current
+                  if (move && move.old !== d) save(d, move.old)
+                  drag.current = null
+                }}
+              >
+                <defs>
+                  <pattern
+                    id="dots"
+                    width="18"
+                    height="18"
+                    patternUnits="userSpaceOnUse"
+                  >
+                    <circle cx="3" cy="3" r="1" fill="#d4d4cd" />
+                  </pattern>
+                  <marker
+                    id="arrowhead"
+                    viewBox="0 0 10 10"
+                    refX="9"
+                    refY="5"
+                    markerWidth="6"
+                    markerHeight="6"
+                    orient="auto"
+                  >
+                    <path fill="#303634" d="M0 0L10 5L0 10Z" />
+                  </marker>
+                </defs>
+                <rect width="850" height={height} fill="#f8f8f4" />
+                <rect
+                  width="850"
+                  height={height}
+                  fill="url(#dots)"
+                  style={{ cursor: 'grab' }}
                   onPointerDown={(e) => {
                     e.currentTarget.setPointerCapture(e.pointerId)
-                    const pt = point(e)
-                    drag.current = {
-                      id: b.id,
-                      x: pt.x - b.x,
-                      y: pt.y - b.y,
-                      old: d,
-                    }
-                    pick(b.id)
                   }}
-                >
-                  <rect
-                    width="160"
-                    height="100"
-                    rx="9"
-                    fill="white"
-                    stroke={n === b ? '#ee5423' : '#393d39'}
-                    strokeWidth={n === b ? 3 : 1.5}
-                  />
-                  <text x="11" y="21" fill="#b3431a" fontSize="12">
-                    {b.kind.toUpperCase()} · {b.copies}×
-                  </text>
-                  <text
-                    x="11"
-                    y="44"
-                    fontSize="16"
-                    fontWeight="bold"
-                    textLength={b.name.length > 16 ? 139 : undefined}
-                    lengthAdjust="spacingAndGlyphs"
-                  >
-                    {b.name}
-                  </text>
-                  <path d="M0 54H160" stroke="#dfdfda" />
-                  {(b.details || count(b.capacity) + ' / s each')
-                    .split('\n')
-                    .slice(0, 2)
-                    .map((s, i) => (
+                  onPointerMove={(e) => {
+                    if (e.currentTarget.hasPointerCapture(e.pointerId))
+                      viewport.current?.scrollBy(-e.movementX, -e.movementY)
+                  }}
+                />
+                {groups.map((g) => {
+                  const closed = collapsed.includes(g.path)
+                  if (
+                    groups.some(
+                      (x) =>
+                        collapsed.includes(x.path) &&
+                        g.path.startsWith(x.path + '/'),
+                    )
+                  )
+                    return null
+                  return (
+                    <g key={g.path} pointerEvents="none">
+                      <rect
+                        x={g.x - 5}
+                        y={g.y - 7}
+                        width={closed ? 160 : g.width + 10}
+                        height={closed ? 42 : g.height + 14}
+                        fill="#dae9e7"
+                        fillOpacity=".45"
+                        stroke="#468877"
+                        strokeDasharray="6 4"
+                        rx="10"
+                      />
                       <text
-                        key={i}
-                        x="10"
-                        y={72 + 17 * i}
-                        fontSize="13"
-                        textLength={s.length > 20 ? 139 : undefined}
-                        lengthAdjust="spacingAndGlyphs"
+                        x={g.x}
+                        y={closed ? g.y + 18 : Math.max(11, g.y - 12)}
+                        fontSize="11"
+                        fill="#22645a"
                       >
-                        {s}
+                        {g.path}
+                        {closed ? ' · ' + g.members.length : ''}
                       </text>
-                    ))}
-                </g>
-              ))}
-            </svg>
+                    </g>
+                  )
+                })}
+                {!d.blocks.length && (
+                  <text textAnchor="middle" x="425" y="265">
+                    Choose “Add block” to start drawing.
+                  </text>
+                )}
+                {d.wires.map((w) => {
+                  const a = d.blocks.find((b) => b.id === w.from)!,
+                    b = d.blocks.find((b) => b.id === w.to)!
+                  if (hidden(a) || hidden(b)) return null
+                  const link = live.frame?.links[a.id + '-' + b.id]
+                  const dx = b.x - a.x,
+                    dy = b.y - a.y,
+                    t = Math.min(
+                      0.49,
+                      1 / Math.max(Math.abs(dx) / 82, Math.abs(dy) / 51),
+                    )
+                  return (
+                    <g key={a.id + '-' + b.id}>
+                      <path
+                        d={`M${a.x + 80 + t * dx} ${a.y + 50 + t * dy} ${w.options?.bend === 'elbow' ? 'H' + (b.x + 80 - t * dx) + ' V' : 'L' + (b.x + 80 - t * dx) + ' '}${b.y + 50 - t * dy}`}
+                        className={
+                          link?.rps && live.status === 'playing' && p.motion
+                            ? 'movingFlow'
+                            : ''
+                        }
+                        fill="none"
+                        stroke={link?.rps ? '#13806b' : '#303634'}
+                        strokeWidth="2"
+                        markerEnd="url(#arrowhead)"
+                      />
+                      <text
+                        x={a.x + 80 + dx / 2}
+                        y={a.y + 42 + dy / 2}
+                        textAnchor="middle"
+                        fontSize="13"
+                        stroke="#f8f8f4"
+                        strokeWidth="5"
+                        paintOrder="stroke"
+                      >
+                        <tspan>
+                          {[w.label, w.options?.protocol]
+                            .filter(Boolean)
+                            .join(' ')}
+                        </tspan>
+                        {link && (
+                          <tspan x={a.x + 80 + dx / 2} dy="16" fontSize="10">
+                            {count(link.percent)}% · {count(link.rps)}/s ·{' '}
+                            {count(link.ms)}ms
+                          </tspan>
+                        )}
+                      </text>
+                    </g>
+                  )
+                })}
+                {d.blocks
+                  .filter((b) => !hidden(b))
+                  .map((b) => {
+                    const stat = live.frame?.stats.find((x) => x.id === b.id)
+                    return (
+                      <g
+                        key={b.id}
+                        transform={'translate(' + b.x + ' ' + b.y + ')'}
+                        style={{ cursor: 'grab', touchAction: 'none' }}
+                        onPointerDown={(e) => {
+                          if (e.shiftKey && n && b !== n) {
+                            multi(
+                              extra.includes(b.id)
+                                ? extra.filter((x) => x !== b.id)
+                                : [...extra, b.id],
+                            )
+                            return
+                          }
+                          if (b !== n) multi([])
+                          e.currentTarget.setPointerCapture(e.pointerId)
+                          const pt = point(e)
+                          drag.current = {
+                            id: b.id,
+                            x: pt.x - b.x,
+                            y: pt.y - b.y,
+                            old: d,
+                          }
+                          pick(b.id)
+                        }}
+                      >
+                        <rect
+                          width="160"
+                          height="100"
+                          rx="9"
+                          fill="white"
+                          stroke={chosen(b) ? '#ee5423' : '#393d39'}
+                          strokeWidth={chosen(b) ? 3 : 1.5}
+                        />
+                        {live.frame && (
+                          <circle
+                            cx="147"
+                            cy="16"
+                            r="6"
+                            fill={stat?.health ?? 'grey'}
+                          />
+                        )}
+                        <text
+                          x="11"
+                          y="21"
+                          fill="#b3431a"
+                          fontSize="12"
+                          textLength={b.kind.length > 13 ? 120 : undefined}
+                          lengthAdjust="spacingAndGlyphs"
+                        >
+                          {b.kind.toUpperCase()} · {b.copies}×
+                        </text>
+                        <text
+                          x="11"
+                          y="44"
+                          fontSize="16"
+                          fontWeight="bold"
+                          textLength={b.name.length > 16 ? 139 : undefined}
+                          lengthAdjust="spacingAndGlyphs"
+                        >
+                          {b.name}
+                        </text>
+                        <path d="M0 54H160" stroke="#dfdfda" />
+                        {(stat
+                          ? count(stat.processed) +
+                            '/s · ' +
+                            count(stat.cpu) +
+                            '% CPU\n' +
+                            (stat.reason ||
+                              count(stat.ms) +
+                                ' ms · ' +
+                                stat.instances +
+                                ' active')
+                          : b.details || count(b.capacity) + ' / s each'
+                        )
+                          .split('\n')
+                          .slice(0, 2)
+                          .map((s, i) => (
+                            <text
+                              key={i}
+                              x="10"
+                              y={72 + 17 * i}
+                              fontSize="13"
+                              textLength={s.length > 20 ? 139 : undefined}
+                              lengthAdjust="spacingAndGlyphs"
+                            >
+                              {s}
+                            </text>
+                          ))}
+                      </g>
+                    )
+                  })}
+              </svg>
+            </div>
           </div>
           <div className="inspector">
+            <svg
+              className="minimap"
+              viewBox={`0 0 850 ${height}`}
+              aria-label="Minimap"
+              onClick={(e) => {
+                const r = e.currentTarget.getBoundingClientRect(),
+                  el = viewport.current!
+                el.scrollTo(
+                  ((e.clientX - r.left) / r.width) * el.scrollWidth -
+                    el.clientWidth / 2,
+                  ((e.clientY - r.top) / r.height) * el.scrollHeight -
+                    el.clientHeight / 2,
+                )
+              }}
+            >
+              {d.blocks.map((b) => (
+                <rect
+                  key={b.id}
+                  x={b.x}
+                  y={b.y}
+                  width="160"
+                  height="100"
+                  fill={chosen(b) ? '#ee5423' : '#78928d'}
+                />
+              ))}
+              <rect
+                x={view.x}
+                y={view.y}
+                width={view.w}
+                height={view.h}
+                stroke="#228572"
+                strokeWidth="12"
+                fill="none"
+              />
+            </svg>
             <label>
               Selected block
-              <select value={selected} onChange={(e) => pick(+e.target.value)}>
+              <select
+                value={selected}
+                onChange={(e) => {
+                  pick(+e.target.value)
+                  multi([])
+                }}
+              >
                 <option value="-1">Select a block</option>
                 {d.blocks.map((b) => (
                   <option key={b.id} value={b.id}>
@@ -689,20 +1106,64 @@ export function Playground({ id }: { id?: string }) {
                     value={n.kind}
                     onChange={(e) => {
                       const kind = e.target.value as Kind
-                      modify({ kind, capacity: defaults[kind] })
+                      modify({
+                        kind,
+                        capacity: defaults[kind],
+                        options: undefined,
+                      })
                     }}
                   >
-                    {Object.keys(defaults).map((k) => (
-                      <option key={k}>{k}</option>
-                    ))}
+                    <Roles />
                   </select>
                 </label>
+                <button
+                  onClick={() =>
+                    live.inject(
+                      live.manual.includes(n.id)
+                        ? live.manual.filter((x) => x !== n.id)
+                        : [...live.manual, n.id],
+                    )
+                  }
+                >
+                  {live.manual.includes(n.id) ? 'Recover' : 'Inject failure'} ·
+                  ID {n.id}
+                </button>
+                {live.frame?.stats
+                  .filter((x) => x.id === n.id)
+                  .map((x) => (
+                    <details key={n.id}>
+                      <summary>
+                        {x.health} · {x.reason || 'Live metrics'}
+                      </summary>
+                      {Object.entries(x).map(([k, v]) => (
+                        <div key={k}>
+                          {k} ·{' '}
+                          {typeof v === 'number'
+                            ? Math.round(v * 100) / 100
+                            : v}
+                        </div>
+                      ))}
+                    </details>
+                  ))}
+                <details>
+                  <summary>Resources, routing & resilience</summary>
+                  <p>
+                    Capacity is per unit. Blue green selects the highest link
+                    weight. Wait for all joins matching branch counts within a
+                    step. Scaling thresholds use CPU %, requests/s or queue
+                    depth.
+                  </p>
+                  <Fields
+                    values={{ ...settings(n.kind), ...n.options }}
+                    change={(v) => modify({ options: { ...n.options, ...v } })}
+                  />
+                </details>
                 <div className="pair">
                   {(
                     [
                       'capacity',
                       'copies',
-                      ...(n.kind === 'Cache' ? ['hit'] : []),
+                      ...(profiles[n.kind][1] === 'cache' ? ['hit'] : []),
                     ] as const
                   ).map((k) => {
                     const key = k as 'capacity' | 'copies' | 'hit'
@@ -785,7 +1246,7 @@ export function Playground({ id }: { id?: string }) {
                 {d.wires
                   .filter((w) => w.from === n.id)
                   .map((w) => (
-                    <label key={w.to}>
+                    <div key={w.to}>
                       → {d.blocks.find((b) => b.id === w.to)?.name}
                       <span className="flex">
                         <input
@@ -813,20 +1274,29 @@ export function Playground({ id }: { id?: string }) {
                           ×
                         </button>
                       </span>
-                    </label>
+                      <details>
+                        <summary>Link settings</summary>
+                        <p>
+                          Use canary or weighted round robin to split traffic by
+                          relative weights. Zero disables this route.
+                        </p>
+                        <Fields
+                          values={{ ...linkOptions, ...w.options }}
+                          change={(v) =>
+                            save({
+                              ...d,
+                              wires: d.wires.map((x) =>
+                                x === w
+                                  ? { ...w, options: { ...w.options, ...v } }
+                                  : x,
+                              ),
+                            })
+                          }
+                        />
+                      </details>
+                    </div>
                   ))}
-                <button
-                  className="text-link"
-                  onClick={() => {
-                    save({
-                      blocks: d.blocks.filter((b) => b !== n),
-                      wires: d.wires.filter(
-                        (w) => w.from !== n.id && w.to !== n.id,
-                      ),
-                    })
-                    pick(-1)
-                  }}
-                >
+                <button className="text-link" onClick={remove}>
                   <Trash2 size={15} /> Remove block
                 </button>
               </>
@@ -834,6 +1304,7 @@ export function Playground({ id }: { id?: string }) {
           </div>
         </div>
       </section>
+      <Dashboard d={d} live={live} />
       <Traffic drawing={d} />
       <CopyPrompt
         title={title}

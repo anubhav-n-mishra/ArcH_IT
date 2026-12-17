@@ -27,9 +27,15 @@ An installable system design course by [Anubhav Mishra](https://github.com/anubh
 
 Study chat looks up terms and retrieves explanations from the local course. It uses no remote model or API key. The prompt button only writes text to your clipboard.
 
-## How the load model works
+## Advanced playground
 
-Open **Playground → HLD**. Run 600 units per second. The product store handles 400 per second and loses 12,000 operations over a minute. Select the store, change its copy count to two and compare the result. Now try the flash sale.
+Choose **Playground → HLD** or **LLD**, open the component library or choose one of 18 templates. **Play** starts a seeded local simulation. Select a block to edit resources, inject an outage or inspect metrics. **Analytics** shows the historical charts. **Stop** generates an assessment. Save a baseline, change the design and compare the next run. Use **Print / PDF** to save a report through your browser.
+
+Read the [model guide, audit and implementation roadmap](docs/playground.md) for units, routing semantics, approximation limits and challenges. Architecture JSON includes simulation settings. Existing diagrams and progress backups remain supported.
+
+## Classic load simulator
+
+Open **Playground → HLD** and scroll to **Load simulator · Classic**. Run 600 units per second. The product store handles 400 per second and loses 12,000 operations over a minute. Select the store, change its copy count to two and compare the result. Now try the flash sale.
 
 The browser computes 60 one-second steps with synthetic demand. The first client is the source. Each block processes its capacity times its copy count. A balancer splits work evenly, caches finish a share of reads and a queue can hold ten seconds of work. Every ordinary outgoing branch gets a copy. A DDoS scenario changes the simulated demand number only. No targets, probes or network traffic are involved.
 
@@ -81,7 +87,7 @@ The build hashes the release and lists every static file in its service worker. 
 - `src/course.txt` holds the original course. A chapter starts with a hash, title and objective. Pipe-separated lesson fields are title, opening problem, principle, example, quiz, correct answer, distractor, feedback and optional lab ID. Lesson IDs are one-based chapter and row positions. Preserve IDs or migrate saved progress before reordering.
 - `src/models.ts` contains the lab math. `src/boards.ts` contains reference paths and fault scenarios. `src/terms.ts` and `src/vocabulary.txt` supply glossary definitions.
 - `src/matrix/`, `src/worked.txt` and `src/questions/` hold topic notes, worked exercises and the interview bank. `src/Practice.tsx` connects them to the notebook and review deck.
-- `src/Playground.tsx` handles drawing and export. `src/simulator.ts` contains the pure load model.
+- `src/Playground.tsx` handles drawing and export. `src/simulator.ts` contains the classic model and drawing schema. The advanced model lives in src/engine.ts, src/behaviors.ts and src/profiles.ts. The scenarios module provides templates, assessments and scoring.
 - `src/core.ts` and `src/store.ts` manage progress, validation and review schedules.
 - `src/City.tsx` and `src/Art.tsx` draw the two animated illustrations. Run `node scripts/icons.mjs` to regenerate the icons and pixel-art avatar.
 - `scripts/precache.mjs` and `scripts/worker.js` build the cache manifest and worker. The site is designed for the root of a dedicated origin.

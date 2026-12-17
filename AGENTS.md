@@ -1,0 +1,1 @@
+Use Node 24 and npm ci. Run npm run verify before delivery. Follow CONTRIBUTING.md for theme, formatting and offline checks. Keep diagram migrations additive and exercise both project JSON and progress backups. Keep simulation logic independent of React, deterministic, bounded and free of real network traffic. Test conservation and units when changing routing or time steps.

@@ -1,17 +1,14 @@
 import type { Board } from './boards.ts'
-export const defaults = {
-  Client: 1000000,
-  Gateway: 5000,
-  Balancer: 10000,
-  Service: 800,
-  Database: 400,
-  Cache: 3000,
-  Queue: 600,
-  Worker: 150,
-  Class: 500,
-  Interface: 500,
-}
-export type Kind = keyof typeof defaults
+import {
+  defaults,
+  settings,
+  linkOptions,
+  traffic,
+  validOptions,
+  type Kind,
+  type Settings,
+} from './profiles.ts'
+export { defaults, type Kind }
 export type Block = {
   id: number
   x: number
@@ -21,10 +18,22 @@ export type Block = {
   capacity: number
   copies: number
   hit: number
+  options?: Settings
+  group?: string
   details: string
 }
-export type Wire = { from: number; to: number; label: string }
-export type Drawing = { blocks: Block[]; wires: Wire[] }
+export type Wire = {
+  from: number
+  to: number
+  label: string
+  options?: Settings
+}
+export type Drawing = {
+  version?: 1 | 2
+  simulation?: Partial<typeof traffic>
+  blocks: Block[]
+  wires: Wire[]
+}
 export function block(
   id: number,
   x: number,
@@ -78,6 +87,8 @@ const short = (s: string, n = 80) => typeof s === 'string' && s.length <= n
 export function validDrawing(d: Drawing) {
   if (
     !Array.isArray(d?.blocks) ||
+    (d.version !== undefined && d.version !== 1 && d.version !== 2) ||
+    !validOptions(d.simulation, traffic) ||
     !Array.isArray(d.wires) ||
     d.blocks.length > 40 ||
     d.wires.length > 120
@@ -89,9 +100,11 @@ export function validDrawing(d: Drawing) {
         n &&
         between(n.id, 0, 1e6) &&
         between(n.x, 0, 680) &&
-        between(n.y, 0, 430) &&
+        between(n.y, 0, d.version === 2 ? 970 : 430) &&
         typeof n.kind === 'string' &&
         Object.hasOwn(defaults, n.kind) &&
+        validOptions(n.options, settings(n.kind)) &&
+        (n.group === undefined || short(n.group)) &&
         short(n.name, 40) &&
         short(n.details, 160) &&
         between(n.capacity, 1, 1e6) &&
@@ -109,10 +122,15 @@ export function validDrawing(d: Drawing) {
         ids.has(w.from) &&
         ids.has(w.to) &&
         w.from !== w.to &&
+        validOptions(w.options, linkOptions) &&
         short(w.label),
     ) &&
     new Set(d.wires.map((w) => w.from + '-' + w.to)).size === d.wires.length
   )
+}
+export function migrate(d: Drawing): Drawing {
+  if (!validDrawing(d)) throw Error('Invalid diagram or unsupported version')
+  return { ...d, version: 2, simulation: { ...traffic, ...d.simulation } }
 }
 export const scenarios = [
   'Steady',
