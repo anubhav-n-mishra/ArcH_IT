@@ -1,3 +1,4 @@
+import { RotateCcw, Square, ChartColumn } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
 import { bounds, choices, traffic, type Settings } from './profiles'
 import { type Drawing } from './simulator'
@@ -224,6 +225,7 @@ function load(): Saved[] {
   }
 }
 export function Controls({
+  onAnalytics,
   d,
   save,
   live,
@@ -231,6 +233,7 @@ export function Controls({
   d: Drawing
   save: (d: Drawing) => void
   live: Live
+  onAnalytics: () => void
 }) {
   const o = { ...traffic, ...d.simulation }
   const { frame: f, status, set, start, speed, pace, error } = live
@@ -238,7 +241,8 @@ export function Controls({
     <div className="labControls">
       <div className="toolbar">
         <strong>
-          Experiment · {status} · {fmt(f?.time ?? 0)} / {o.duration} s
+          <span>Experiment · {status} · </span> {fmt(f?.time ?? 0)} /{' '}
+          {o.duration} s
         </strong>
         {status === 'playing' ? (
           <button onClick={() => set('paused')}>Pause</button>
@@ -248,19 +252,29 @@ export function Controls({
           </button>
         ) : (
           <button className="primary" onClick={start}>
-            ▶ Play
+            Play
           </button>
         )}
-        <button onClick={start}>Restart</button>
+        <button aria-label="Restart" title="Restart" onClick={start}>
+          <RotateCcw size={16} />
+          <span>Restart</span>
+        </button>
         <button
+          aria-label="Stop"
+          title="Stop"
           disabled={!['playing', 'paused'].includes(status)}
           onClick={() => set('stopped')}
         >
-          Stop
+          <Square size={15} />
+          <span>Stop</span>
         </button>
         <label>
-          Speed
-          <select value={speed} onChange={(e) => pace(+e.target.value)}>
+          <span>Speed</span>
+          <select
+            aria-label="Speed"
+            value={speed}
+            onChange={(e) => pace(+e.target.value)}
+          >
             {[0.5, 1, 2, 5, 10, 25, 50].map((x) => (
               <option key={x} value={x}>
                 {x}×
@@ -270,12 +284,18 @@ export function Controls({
         </label>
         <a
           href="#metrics"
+          aria-label="Analytics"
+          title="Analytics"
           onClick={(e) => {
             e.preventDefault()
-            document.getElementById('metrics')?.scrollIntoView()
+            onAnalytics()
+            requestAnimationFrame(() =>
+              document.getElementById('metrics')?.scrollIntoView(),
+            )
           }}
         >
-          Analytics ↓
+          <ChartColumn size={18} />
+          <span>Analytics ↓</span>
         </a>
       </div>
       <details>
@@ -283,16 +303,18 @@ export function Controls({
           Traffic & failures · {o.pattern} ·{' '}
           {fmt(o.users ? o.users * o.requestsPerUser : o.rps)}/s
         </summary>
-        <p>
-          Users × requests per user per second overrides RPS when users &gt; 0.
-          Remaining traffic is writes. Custom rates repeat once per second.
-          Target uses the block ID. Region applies to regional outages. Restart
-          to reseed. Topology edits reset the experiment.
-        </p>
-        <Fields
-          values={o}
-          change={(v) => save({ ...d, simulation: { ...o, ...v } })}
-        />
+        <div className="trafficSettings">
+          <p>
+            Users × requests per user per second overrides RPS when users &gt;
+            0. Remaining traffic is writes. Custom rates repeat once per second.
+            Target uses the block ID. Region applies to regional outages.
+            Restart to reseed. Topology edits reset the experiment.
+          </p>
+          <Fields
+            values={o}
+            change={(v) => save({ ...d, simulation: { ...o, ...v } })}
+          />
+        </div>
       </details>
       {error && <p role="alert">{error}</p>}
       {f?.excluded.length ? (

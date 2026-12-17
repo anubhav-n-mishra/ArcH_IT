@@ -40,19 +40,6 @@
   color: var(--teal);
   border-color: currentColor;
 }
-.editor .canvas {
-  display: block;
-  max-height: 650px;
-  min-width: 0;
-  overflow: auto;
-  align-self: stretch;
-}
-.editor .canvas svg {
-  display: block;
-  min-width: 0;
-  width: 100%;
-  height: auto;
-}
 .editor .inspector {
   max-height: 650px;
   overflow: auto;
@@ -137,21 +124,6 @@
   }
 }
 @media (max-width: 700px) {
-  .editor .inspector {
-    max-height: 470px;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-  .editor .inspector details,
-  .editor .inspector > div {
-    grid-column: 1/-1;
-  }
-  .editor .canvas {
-    max-height: 380px;
-  }
-  .editor .toolbar {
-    gap: 6px;
-    padding: 9px;
-  }
   .charts {
     grid-template-columns: 1fr 1fr;
   }
@@ -176,14 +148,6 @@
   }
   .editor .workspace {
     display: block;
-  }
-  .editor .canvas {
-    overflow: visible;
-    max-height: none;
-  }
-  .editor .canvas > div {
-    width: 100% !important;
-    min-width: 0 !important;
   }
   .charts {
     grid-template-columns: repeat(4, 1fr);

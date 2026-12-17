@@ -16,6 +16,14 @@ simulator.ts uses one caller, DFS ordering, six 60-second scenarios, uniform bal
 4. Connect playback, fault injection and inspection to the SVG. Keep simulation time independent of rendering speed. Record scalar history for charts, comparison and export. Avoid synchronous full-run loops in React.
 5. Extend drawing controls, layout, portable exports and responsive styling. Exercise old and new projects through Node tests, production offline checks and browser smoke tests. Keep the model local and avoid external runtime dependencies.
 
+## Canvas controls
+
+Use **Expand** to fill the window and **Exit** or Escape to return. Drag the background to pan. Scroll or pinch over a point to zoom there. The plus and minus buttons zoom around the center. Tap the percentage for actual size, or **Fit** to bring every block back into view. With the canvas focused, use +, −, 0 and F for zoom, fit and expansion.
+
+**Add** opens the searchable component library. **Tools** contains templates, layout, grouping, import and export. On a phone, tap a block to inspect it and close the sheet to keep drawing. Use **Tools → Select multiple**, tap additional blocks and choose **Done**. Drag a selected block to move the selection. New portrait phone diagrams start with a narrower layout. Existing saved positions are preserved.
+
+Zoom and pan only affect the view. Version 2 block coordinates can range from −4096 to 4096 on each axis. Saved diagrams that use the extended area require the updated playground. SVG and PNG exports frame the complete diagram regardless of zoom.
+
 ## Running an experiment
 
 - Search, tap or drag a block onto the board. Select a source, choose a destination and expand Link settings. Shift-click adds blocks to a selection. Drag the primary selection to move them. Group paths such as Production/West/Zone A/Private network create nested visual boundaries. The region setting independently controls regional faults and delay.

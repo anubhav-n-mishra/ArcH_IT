@@ -1,3 +1,4 @@
+import { limit } from './viewport.ts'
 import type { Board } from './boards.ts'
 import {
   defaults,
@@ -99,8 +100,16 @@ export function validDrawing(d: Drawing) {
       (n) =>
         n &&
         between(n.id, 0, 1e6) &&
-        between(n.x, 0, 680) &&
-        between(n.y, 0, d.version === 2 ? 970 : 430) &&
+        between(
+          n.x,
+          d.version === 2 ? -limit : 0,
+          d.version === 2 ? limit : 680,
+        ) &&
+        between(
+          n.y,
+          d.version === 2 ? -limit : 0,
+          d.version === 2 ? limit : 430,
+        ) &&
         typeof n.kind === 'string' &&
         Object.hasOwn(defaults, n.kind) &&
         validOptions(n.options, settings(n.kind)) &&

@@ -17,8 +17,8 @@ export function Roles() {
 export function Library({ add }: { add: (k: Kind) => void }) {
   const [query, search] = useState('')
   return (
-    <details className="componentShelf">
-      <summary>Component library · {kinds.length}</summary>
+    <div className="componentShelf">
+      <strong>Component library · {kinds.length}</strong>
       <input
         className="field"
         type="search"
@@ -50,7 +50,7 @@ export function Library({ add }: { add: (k: Kind) => void }) {
           </div>
         ) : null
       })}
-    </details>
+    </div>
   )
 }
 export function layout(d: Drawing) {
@@ -113,8 +113,10 @@ export async function png(svg: SVGSVGElement) {
     img.src = url
     await img.decode()
     const c = document.createElement('canvas')
-    c.width = 1700
-    c.height = svg.viewBox.baseVal.height * 2
+    const { width, height } = svg.viewBox.baseVal
+    const ratio = Math.min(2, 4096 / Math.max(width, height))
+    c.width = Math.round(width * ratio)
+    c.height = Math.round(height * ratio)
     c.getContext('2d')!.drawImage(img, 0, 0, c.width, c.height)
     c.toBlob((blob) => {
       if (blob) downloadFile(blob, 'design.png')

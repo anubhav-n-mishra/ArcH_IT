@@ -1,0 +1,560 @@
+/* The drawing viewport stays the same size as its parent at every zoom. */
+.studio {
+  --stage: clamp(420px, 63dvh, 760px);
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  isolation: isolate;
+}
+.studio .workspace {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 278px;
+  gap: 0;
+  height: var(--stage);
+  min-height: 0;
+  align-items: stretch;
+  position: relative;
+}
+.studio .workspace .canvas,
+.studio .workspace .inspector {
+  height: 100%;
+  max-height: none;
+  min-height: 0;
+}
+.studio .workspace .canvas {
+  position: relative;
+  overflow: hidden;
+  display: block;
+}
+.studio .workspace .canvas > svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  touch-action: none;
+  cursor: grab;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.studio .canvas > svg:active {
+  cursor: grabbing;
+}
+.studio .canvas > svg:focus-visible {
+  outline: 2px solid var(--teal);
+  outline-offset: -3px;
+}
+.studio .canvas > svg.overview .nodeName {
+  font-size: 19px;
+}
+.studio .workspace .inspector {
+  grid-template-columns: minmax(0, 1fr);
+  padding: 0 16px 18px;
+  overscroll-behavior: contain;
+}
+.studio .inspector .minimap {
+  display: block;
+  max-height: 96px;
+  width: 100%;
+  height: 82px;
+  grid-row: auto;
+  grid-column: auto;
+  position: static;
+  margin: 0;
+  border-radius: 7px;
+}
+.canvasBar,
+.zoomBar,
+.studio .trayHeader,
+.studio .labControls .toolbar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.canvasBar {
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--edge);
+  background: var(--surface);
+}
+.barGap {
+  flex: 1;
+}
+.studio :is(.canvasBar, .zoomBar, .trayHeader, .labControls) button,
+.studio .many,
+.studio .manyDone,
+.studio .labControls a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-width: 40px;
+  height: 40px;
+  padding: 0 10px;
+  border-radius: 9px;
+  font-size: 14px;
+  font-weight: 600;
+  touch-action: manipulation;
+}
+.studio .canvasBar button:disabled {
+  opacity: 0.34;
+}
+.studio button svg,
+.studio .labControls a svg {
+  flex: none;
+}
+.studio :is(.canvasBar, .zoomBar) button:hover:not(:disabled),
+.studio .canvasBar [aria-expanded='true'],
+.studio .many[aria-pressed='true'] {
+  color: var(--lav);
+  background: var(--wash);
+}
+.studio .canvasBar .addBlock {
+  background: var(--ink);
+  color: var(--surface);
+  padding: 0 14px;
+}
+.studio .canvasBar .inspectToggle {
+  display: none;
+}
+.zoomBar,
+.canvasMenu,
+.manyDone {
+  position: absolute;
+  background: var(--surface);
+  color: var(--ink);
+  border: 1px solid var(--edge);
+  box-shadow: 0 3px 14px #17252617;
+  border-radius: 12px;
+  z-index: 1;
+}
+.zoomBar {
+  bottom: 14px;
+  left: 14px;
+  padding: 3px;
+  gap: 0;
+}
+.zoomBar .zoomValue {
+  font-variant-numeric: tabular-nums;
+  width: 62px;
+}
+.zoomBar button:last-child {
+  border-left: 1px solid var(--edge);
+  border-radius: 0 8px 8px 0;
+}
+.canvasMenu {
+  z-index: 3;
+  top: 8px;
+  left: 8px;
+  max-height: calc(100% - 16px);
+  width: min(400px, 100% - 16px);
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+.studio .trayHeader {
+  position: sticky;
+  top: 0;
+  background: var(--surface);
+  z-index: 2;
+  justify-content: space-between;
+  min-height: 46px;
+  font-weight: 700;
+  font-size: 15px;
+  border-bottom: 1px solid var(--edge);
+}
+.studio .canvasMenu .trayHeader {
+  padding: 2px 8px 2px 16px;
+}
+.studio .canvasMenu .toolbar {
+  padding: 12px;
+  margin: 0;
+  border-top: 1px solid var(--edge);
+  gap: 8px;
+}
+.studio .canvasMenu .toolbar select,
+.studio .componentShelf .field {
+  width: 100%;
+  min-height: 42px;
+}
+.studio .componentShelf strong {
+  display: block;
+  margin: 8px 0 6px;
+}
+.studio .componentShelf button {
+  min-height: 38px;
+}
+.many {
+  margin: 6px;
+}
+.manyDone {
+  top: 12px;
+  right: 12px;
+}
+.studio .labControls {
+  border-top: 1px solid var(--edge);
+  border-bottom: none;
+  padding: 10px 14px 12px;
+  background: var(--surface);
+  max-height: 36dvh;
+  overflow: auto;
+}
+.studio .labControls .toolbar {
+  margin: 0 0 6px;
+  gap: 8px;
+}
+.studio .labControls .toolbar label {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.studio .labControls .toolbar select {
+  padding: 6px;
+  height: 40px;
+}
+.studio .labControls .toolbar .primary {
+  height: 40px;
+  min-height: 40px;
+  padding: 0 15px;
+}
+.studio .labControls summary {
+  padding: 5px 0;
+}
+.studio .labControls .trafficSettings {
+  max-height: 42dvh;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+@media screen {
+  body:has(.studio.expanded) {
+    overflow: hidden;
+  }
+  .studio.expanded {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    height: 100dvh;
+    background: var(--surface);
+    border: 0;
+    border-radius: 0;
+    padding: env(safe-area-inset-top) env(safe-area-inset-right)
+      env(safe-area-inset-bottom) env(safe-area-inset-left);
+  }
+  .studio.expanded .workspace {
+    flex: 1;
+    height: auto;
+  }
+  .studio.expanded .labControls {
+    flex-shrink: 0;
+  }
+}
+@media (max-width: 1000px) {
+  .studio .workspace {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .studio .workspace .inspector {
+    display: none;
+  }
+  .studio .canvasBar .inspectToggle {
+    display: inline-flex;
+  }
+  .studio .canvasBar .desktopInspect {
+    display: none;
+  }
+  .studio.inspecting .workspace .inspector {
+    display: grid;
+    position: absolute;
+    z-index: 4;
+    bottom: 0;
+    right: 0;
+    width: min(370px, 100%);
+    background: var(--surface);
+    border-top: 1px solid var(--edge);
+    box-shadow: 0 -6px 22px #17252619;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 12px;
+  }
+  .studio
+    .inspector
+    :is(.trayHeader, details, div, label:has(textarea), label:has(select)) {
+    grid-column: 1/-1;
+  }
+  .studio .inspector .minimap {
+    display: none;
+  }
+  .studio .inspector .blockName,
+  .studio .inspector .injectButton {
+    grid-column: 1/-1;
+  }
+  .studio .inspector button.injectButton {
+    margin: 0;
+  }
+  .studio .canvasMenu .toolbar > label:not(.file) {
+    display: flex;
+    align-items: center;
+  }
+  .studio .inspector .trayHeader {
+    margin: 0 -4px 0 0;
+  }
+  .studio .inspector :is(input, select, button),
+  .studio .canvasMenu :is(button, select),
+  .studio .paramGrid :is(input, select) {
+    min-height: 44px;
+  }
+  .studio :is(input, select, textarea) {
+    font-size: 16px;
+  }
+  .studio .labControls .toolbar :is(button, a, strong, label) span {
+    display: none;
+  }
+}
+@media (max-width: 700px) {
+  main.wrap:has(.studio) {
+    margin-top: 0;
+  }
+  .playgroundHead.pageHead {
+    margin: 14px 0 10px;
+  }
+  .playgroundHead.pageHead h1 {
+    font-size: 25px;
+    margin: 4px 0 8px;
+    line-height: 1.15;
+  }
+  .playgroundHead.pageHead p {
+    display: none;
+  }
+  .playgroundHead .eyebrow {
+    font-size: 9px;
+  }
+  .playgroundHead.pageHead .toolbar {
+    display: flex;
+    gap: 6px;
+    margin: 0;
+    flex-wrap: nowrap;
+    overflow: auto;
+    scrollbar-width: none;
+  }
+  .playgroundHead.pageHead .toolbar > * {
+    flex: none;
+    font-size: 12px;
+    min-height: 38px;
+    padding: 6px 9px;
+    white-space: nowrap;
+  }
+  .playgroundHead.pageHead .toolbar select {
+    min-width: 90px;
+    flex: 1;
+    max-width: 180px;
+  }
+  .playgroundHead .toolbar .text-link {
+    display: none;
+  }
+  .studio {
+    --stage: clamp(345px, 53dvh, 560px);
+  }
+  .studio .canvasBar {
+    gap: 2px;
+    padding: 6px;
+  }
+  .studio .canvasBar button span {
+    display: none;
+  }
+  .studio :is(.canvasBar, .zoomBar, .trayHeader, .labControls) button,
+  .studio .labControls a {
+    min-width: 42px;
+    height: 44px;
+    padding: 0 7px;
+  }
+  .studio .canvasBar .addBlock {
+    padding: 0 10px;
+  }
+  .studio .zoomBar {
+    left: 50%;
+    bottom: 10px;
+    transform: translateX(-50%);
+    width: max-content;
+  }
+  .studio.inspecting .workspace .inspector {
+    height: min(78%, 440px);
+    border-radius: 14px 14px 0 0;
+  }
+  .studio .labControls {
+    padding: 6px 8px;
+  }
+  .studio .labControls .toolbar {
+    gap: 3px;
+    justify-content: space-between;
+    margin: 0;
+    flex-wrap: nowrap;
+  }
+  .studio .labControls .toolbar strong {
+    white-space: nowrap;
+    font-size: 12px;
+    margin-right: auto;
+  }
+  .studio .labControls .toolbar button:not(.primary) {
+    padding: 0;
+    border: 0;
+  }
+  .studio .labControls .toolbar .primary {
+    padding: 0 9px;
+    font-size: 13px;
+  }
+  .studio .labControls .toolbar select {
+    font-size: 14px;
+    padding: 4px;
+  }
+  .studio .labControls summary {
+    padding: 9px 3px;
+    font-size: 13px;
+  }
+  .studio .labControls .trafficSettings {
+    max-height: none;
+  }
+  .studio .labControls details[open] summary {
+    position: sticky;
+    top: -6px;
+    background: var(--surface);
+    z-index: 1;
+  }
+  .studio .canvasMenu .componentShelf button {
+    min-height: 44px;
+  }
+}
+@media (max-width: 365px) {
+  .studio .canvasBar {
+    gap: 0;
+    padding-inline: 2px;
+  }
+  .studio .canvasBar button,
+  .studio .labControls .toolbar button:not(.primary),
+  .studio .labControls a {
+    min-width: 38px;
+  }
+  .studio .labControls .toolbar strong {
+    font-size: 10px;
+  }
+  .studio .canvasBar .addBlock {
+    padding-inline: 7px;
+  }
+}
+@media (max-height: 500px) and (orientation: landscape) {
+  .studio.expanded .labControls {
+    position: absolute;
+    right: 10px;
+    bottom: 8px;
+    padding: 2px;
+    border: 1px solid var(--edge);
+    border-radius: 9px;
+  }
+  .studio.expanded .labControls > :not(.toolbar),
+  .studio.expanded .labControls .toolbar > :is(strong, label, a) {
+    display: none;
+  }
+  .studio.expanded .labControls .toolbar {
+    margin: 0;
+    gap: 2px;
+  }
+  .studio.expanded .labControls .toolbar button:not(.primary) span {
+    display: none;
+  }
+
+  .studio.expanded.inspecting .labControls {
+    visibility: hidden;
+  }
+  .studio .canvasBar {
+    padding-block: 2px;
+  }
+}
+@media print {
+  .studio .canvasBar,
+  .studio .zoomBar,
+  .studio .canvasMenu,
+  .studio .manyDone,
+  .studio .labControls {
+    display: none;
+  }
+  .studio .workspace {
+    height: 440px;
+  }
+}
+
+.studio .canvas .zoomBar svg,
+.studio .canvasMenu svg {
+  width: 18px;
+  height: 18px;
+  min-width: 0;
+}
+.studio .gestureHint {
+  color: var(--muted);
+  font-size: 12px;
+  margin-right: 10px;
+}
+.studio .mobileGuide {
+  display: none;
+}
+@media (max-width: 700px) {
+  .studio .gestureHint {
+    display: none;
+  }
+  .studio .mobileGuide {
+    display: inline-block;
+    margin: 12px;
+    font-size: 14px;
+  }
+}
+
+@media (min-width: 1001px) {
+  .studio.hideInspector .workspace {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .studio.hideInspector .inspector {
+    display: none;
+  }
+}
+@media (max-width: 700px) and (max-height: 500px) and (orientation: landscape) {
+  .studio.expanded .zoomBar {
+    left: 10px;
+    transform: none;
+  }
+}
+
+@media screen {
+  .dark .studio .canvas,
+  .dark .studio .minimap {
+    background: var(--bg);
+  }
+  .dark .studio .canvas > svg text {
+    fill: var(--ink);
+  }
+  .dark .studio .canvas > svg .paper {
+    fill: var(--bg);
+  }
+  .dark .studio .canvas pattern circle {
+    fill: #414747;
+  }
+  .dark .studio .canvas [data-block] rect {
+    fill: var(--surface);
+  }
+  .dark .studio .canvas [data-block] text:first-of-type {
+    fill: var(--lav);
+  }
+  .dark .studio .canvas [data-block] > path {
+    stroke: var(--edge);
+  }
+  .dark .studio .canvas [data-block] rect[stroke-width='1.5'] {
+    stroke: #85918e;
+  }
+  .dark .studio .canvas .connection text {
+    stroke: var(--bg);
+  }
+  .dark .studio .canvas .connection path {
+    stroke: #afbbb7;
+  }
+  .dark .studio .canvas .connection .movingFlow {
+    stroke: var(--teal);
+  }
+  .dark .studio .canvas marker path {
+    fill: #afbbb7;
+  }
+  .dark .studio .canvas g[pointer-events='none'] rect {
+    fill: #25413b;
+  }
+}

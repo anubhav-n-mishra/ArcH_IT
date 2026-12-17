@@ -738,9 +738,8 @@ details[open] > summary {
   display: grid;
   align-items: center;
 }
-.canvas svg {
+.canvas > svg {
   width: 100%;
-  min-width: 660px;
   user-select: none;
 }
 .inspector {
@@ -970,9 +969,6 @@ footer {
   .inspector {
     padding: 13px;
     gap: 10px;
-  }
-  .canvas svg {
-    min-width: 565px;
   }
   footer {
     display: grid;
