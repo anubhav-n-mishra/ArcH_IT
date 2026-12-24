@@ -35,6 +35,6 @@
     "prettier": "^3.10.3",
     "rollup": "npm:@rollup/wasm-node@^4.71.1",
     "typescript": "^7.0.2",
-    "vite": "^7.3.8"
+    "vite": "^8.4.4"
   }
 }
